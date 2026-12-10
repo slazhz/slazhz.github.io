@@ -238,5 +238,11 @@
     "subscriptions": 128,
     "favorited": 16,
     "lifetime_subscriptions": 195
+  },
+  {
+    "t": "2026-12-10T09:38:23.098Z",
+    "subscriptions": 133,
+    "favorited": 17,
+    "lifetime_subscriptions": 200
   }
 ]
