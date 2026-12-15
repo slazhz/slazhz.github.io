@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N1 Hacker Challenge</title>
+<meta name="claude:search" content="เกมภารกิจไซเบอร์ 3 ด่านสำหรับ Open House เล่นจบในประมาณ 4 นาที มีระดับ Rookie และ Pro จับเวลาและจัดอันดับ ผู้เล่นจับผิดข้อความหลอกลวง เรียงความแข็งแรงของรหัสผ่าน และถอดรหัสเปิดหีบสมบัติ หน้าตาสีเขียวเหลือง Cybersecurity quiz game, capture the flag, kiosk.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#1f6b52;--gd:#124536;--gl:#dcefe5;--y:#f2b632;--ink:#17231e;--mut:#4d5f57;--red:#b3261e;--line:#b9cfc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{font-size:17px}@media(min-width:1500px){html{font-size:21px}}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:hidden}
+h1,h2,h3,button,.k{font-family:Kanit,Thonburi,sans-serif}h1,h2,h3,p{margin:0}h1,h2{line-height:1.15}h2{font-size:1.8rem;font-weight:600}
+button{font-size:1.05rem;font-weight:600;min-height:48px;padding:.6rem 1.2rem;border:2px solid var(--g);border-radius:12px;background:#fff;color:var(--gd);cursor:pointer}
+button:hover{background:var(--gl)}button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--y);border-color:var(--y);color:#241a00}button.p:hover{background:#ffca54}
+:focus-visible{outline:4px solid #1668d6;outline-offset:2px}
+.mono{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.mut{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto auto 1fr}main{grid-row:3}
+header{background:var(--g);color:#fff;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;grid-gap:1rem;padding:.6rem 4vw}
+header .k{font-weight:800;font-size:1.3rem}header #steps{font-size:.95rem}
+#clock{font:600 1.5rem Kanit,sans-serif;font-variant-numeric:tabular-nums}
+header button{background:transparent;color:#fff;border-color:#8dc0ab;padding:.3rem .9rem;min-height:44px;font-size:.95rem}header button:hover{background:var(--gd)}
+main{padding:2rem 4vw 3rem}.wrap{max-width:1180px;margin:0 auto;display:grid;grid-gap:1.4rem}
+main.home{padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero{background:var(--g);color:#fff;padding:3vw 4vw;display:grid;align-content:center;justify-items:center;text-align:center}
+.hero svg{width:100%;max-width:560px}.hero h1{font-weight:800;font-size:3rem}
+.form{padding:3vw 4vw;display:grid;align-content:center;grid-gap:1.2rem}
+label{font:600 1.05rem Kanit,sans-serif;display:block;margin-bottom:.4rem}
+input{width:100%;font:1.2rem Sarabun,sans-serif;padding:.7rem 1rem;min-height:52px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
+.lv{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}
+.lv button{text-align:left;padding:1rem;line-height:1.35}.lv b{display:block;font-size:1.5rem}.lv span{font:1rem Sarabun,sans-serif}
+.lv button[aria-pressed=true]{background:var(--g);color:#fff}
+@media(max-width:760px){main.home{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:270px}.hero h1{font-size:2.1rem}header{grid-template-columns:auto 1fr auto;grid-gap:.5rem}header #steps{display:none}header #clock{text-align:right}}
+</style>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-gap:2rem;align-items:start}.acts .task{display:grid;place-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,max-content);grid-gap:.8rem}
+.phone{background:var(--gd);border-radius:30px;padding:14px;max-width:460px;width:100%;margin:0 auto}
+.scr{background:#eef3f0;border-radius:18px;padding:1.2rem;min-height:300px}.scr .from{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem;text-align:center;overflow-wrap:anywhere}
+.bub{background:#fff;border-radius:4px 18px 18px 18px;padding:.9rem 1.1rem;font-size:1.15rem;overflow-wrap:anywhere}
+.big{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}.big button{min-height:84px;font-size:1.4rem}
+.say{border-radius:14px;padding:1.1rem 1.3rem;background:var(--gl);font-size:1.1rem}.say.bad{background:#fbe3df}.say b{font-family:Kanit,sans-serif;font-size:1.25rem;display:block}
+.mail{border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.mail button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font:1.05rem/1.5 Sarabun,sans-serif;padding:.7rem 1rem;overflow-wrap:anywhere;opacity:1}
+.mail button:last-child{border:0}.mail i{font-style:normal;color:var(--mut);margin-right:.5em}
+.mail .hit{background:var(--y);color:#241a00;font-weight:700}.mail .miss{color:var(--mut);text-decoration:line-through}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.8rem}
+.pw button{min-height:104px;text-align:left;position:relative;padding-right:3.4rem}.pw .mono{display:block;font-size:1.15rem;font-weight:700}.pw small{font:.95rem Sarabun,sans-serif}
+.pw em{position:absolute;right:.7rem;top:.7rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--y);color:#241a00;font-style:normal;display:grid;place-items:center}
+@media(max-width:560px){.pw{grid-template-columns:minmax(0,1fr)}}
+.bar{margin-bottom:.9rem}.bar div{height:20px;background:var(--gl);border-radius:6px;overflow:hidden;margin-top:.2rem}.bar div i{display:block;height:100%;background:var(--g);animation:grow 1.2s ease-out}
+@keyframes grow{from{width:0}}
+.wheel{width:100%;max-width:430px;margin:0 auto;display:block}
+.let{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,3.6rem);grid-gap:.35rem}
+.let div{text-align:center;font:700 1.5rem Menlo,Consolas,monospace}.let span{display:block;border-radius:8px;padding:.35rem 0;background:var(--gd);color:#fff;margin-bottom:.3rem}
+.let u{display:block;text-decoration:none;height:2.9rem;line-height:2.8rem;border:2px solid var(--line);border-radius:8px}.let .cur u{border-color:#1668d6;background:#eaf2fd}.let .cur span{background:var(--y);color:#241a00}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,3.4rem);justify-content:center;grid-gap:.3rem;margin-bottom:.3rem}.row button{padding:0;min-height:48px;border-width:1px;border-radius:8px}.row .bk{background:var(--gl)}
+#keys{display:none;background:var(--gd);color:#fff;padding:.5rem 4vw;grid-template-columns:auto auto auto 1fr;grid-gap:.8rem;align-items:center}#keys.on{display:grid}
+#keys button{min-height:44px;padding:.2rem 1rem;background:var(--y);border-color:var(--y);color:#241a00;font-size:1.15rem}#keys button:disabled{background:transparent;border:2px dashed #8dc0ab;color:#cfe5da;opacity:1}
+#tm{justify-self:end;font:600 1.05rem Kanit,sans-serif;text-align:right}
+@media(max-width:760px){#keys{grid-template-columns:auto auto 1fr;grid-gap:.5rem;font-size:.9rem}#keys>span:first-child{display:none}#keys button{padding:.2rem .5rem;font-size:.95rem}#tm{font-size:.9rem}}
+.intro{max-width:760px;text-align:center;justify-items:center}.intro h2{font-size:2.6rem}.intro p{font-size:1.35rem}.intro .p,.modal .p{font-size:1.35rem;min-height:64px;padding:.6rem 2rem}
+.free{background:var(--gl);border-radius:12px;padding:.8rem 1.2rem;font:600 1.15rem Kanit,sans-serif;color:var(--gd)}
+.got{background:var(--y);color:#241a00;border-radius:18px;padding:1.2rem;text-align:center;font:600 1.5rem Kanit,sans-serif}.got b{display:block;font-size:4.5rem;line-height:1.1;font-weight:800}
+#modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,40,30,.88);display:none;place-items:center;padding:16px;z-index:7;overflow:auto}#modal.on{display:grid}
+.modal{background:#fff;border-radius:20px;padding:1.8rem;max-width:560px;width:100%;display:grid;grid-gap:1rem;text-align:center;justify-items:center}.modal p{font-size:1.25rem}
+.now1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-gap:2rem;align-items:stretch}@media(max-width:860px){.now1{grid-template-columns:minmax(0,1fr)}}
+.sit{background:var(--g);color:#fff;border-radius:20px;padding:2rem;display:grid;align-content:center;grid-gap:.6rem}.sit b{font:800 5rem/1 Kanit,sans-serif;color:var(--y)}.sit p{font-size:1.35rem}.sit svg{width:100%;margin-top:1rem}
+.fact{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);grid-gap:1.2rem;align-items:center;padding:1.2rem 0;border-bottom:2px solid var(--line)}.fact b{font:800 2.3rem/1.1 Kanit,sans-serif;color:var(--g)}.fact p{font-size:1.15rem}.fact span{color:var(--mut);font-size:1rem}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-gap:.8rem}.do div{background:var(--gl);border-radius:14px;padding:1rem 1.2rem;font-size:1.1rem}.do b{display:block;font:600 1.3rem Kanit,sans-serif}
+.task{border-radius:12px;padding:.8rem 1.1rem;font:600 1.25rem Kanit,sans-serif;background:#fff;border:2px solid var(--line);color:var(--mut)}.task.now{background:var(--gd);border-color:var(--gd);color:#fff}.task.ok{background:var(--gl);border-color:var(--gl);color:var(--gd)}
+.let .ok u{background:var(--gl);border-color:var(--g)}
+.turn{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;grid-gap:1rem}.turn button{font-size:1.5rem;min-width:64px}
+.clue{display:inline-block;background:var(--y);color:#241a00;border-radius:10px;padding:.4rem 1rem;font:600 1.2rem Kanit,sans-serif}
+.fin{font:800 4rem/1 Kanit,sans-serif;font-variant-numeric:tabular-nums}
+.path{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-gap:.5rem;text-align:center}.path div{background:var(--gl);border-radius:10px;padding:.7rem .3rem;font:600 1.1rem Kanit,sans-serif}.path .now{background:var(--y)}
+.stamp{border:4px dashed var(--g);border-radius:16px;padding:1rem;text-align:center;font:600 1.25rem Kanit,sans-serif;color:var(--gd)}
+ul{margin:0;padding-left:1.2rem}
+ol.bd{list-style:none;margin:0;padding:0}ol.bd li{display:grid;grid-template-columns:2.6rem 1fr auto;padding:.55rem .8rem;border-bottom:1px solid var(--line);font-size:1.25rem;align-items:center}ol.bd li:first-child{background:var(--y);border-radius:10px;font-weight:700;font-size:1.5rem}ol.bd li span:nth-child(2){overflow-wrap:anywhere}ol.bd li span:last-child{font-variant-numeric:tabular-nums}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font:600 1.3rem Kanit,sans-serif;border-radius:12px;padding:.5rem 1.4rem;visibility:hidden;z-index:5}
+#toast.on{visibility:visible}
+#idle{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,40,30,.88);color:#fff;display:none;place-items:center;text-align:center;z-index:9}#idle.on{display:grid}
+</style>
+<div id="app"><header><div class="k">N1 Hacker Challenge</div><div id="steps"></div><div id="clock" aria-label="เวลา"></div><button id="nav"></button></header><div id="keys"><span class="k">กุญแจที่ได้</span><button id="k1"></button><button id="k2"></button><span id="tm"></span></div><main id="m"></main></div>
+<div id="toast" role="status"></div><div id="modal" role="dialog" aria-modal="true"></div>
+<div id="idle"><div><h2>ยังเล่นอยู่ไหม?</h2><p id="idleN" style="font-size:1.3rem;margin:1rem"></p><button class="p">เล่นต่อ</button></div></div>
+<script>
+/* ใส่ค่าจาก Supabase เพื่อรวมคะแนนทุกเครื่อง ถ้าเว้นว่าง คะแนนเก็บเฉพาะเครื่องนี้ */
+var CONFIG={url:'https://sqbtdvoqlckifpssuypk.supabase.co',key:'sb_publishable_HsWCGIrq-KsTK3bELxOHMQ__XKnDHmL'};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),M=$('#m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+('0'+Math.floor(t/10)%60).slice(-2)+'.'+t%10};
+
+/* ---------- คลังโจทย์ (แก้ไข/เพิ่มได้) ---------- */
+const SMS=[
+{f:'QuickBox-TH',t:'พัสดุของคุณตกค้าง กรุณาชำระ 25 บาท ภายในวันนี้ที่ http://quickb0x-pay.test',s:1,w:'ตัว o ในลิงก์ถูกเปลี่ยนเป็นเลข 0 และเร่งให้จ่ายเงิน ให้เช็กเลขพัสดุในแอปจริงแทน'},
+{f:'กิจกรรมเกม',t:'ยินดีด้วย! คุณได้ 10,000 เพชรฟรี ส่งไอดีกับรหัสผ่านมารับเลย เหลือ 3 สิทธิ์',s:1,w:'ไม่มีเกมไหนต้องใช้รหัสผ่านของเราเพื่อแจกของ'},
+{f:'เพื่อนในแชต',t:'แก ยืมเงิน 500 หน่อย โอนบัญชีนี้นะ ชื่อคนอื่นไม่ต้องตกใจ ตอนนี้โทรไม่ได้',s:1,w:'บัญชีเพื่อนอาจโดนแฮก ชื่อบัญชีไม่ตรงและไม่ยอมให้โทรคือสัญญาณอันตราย ให้โทรหาเพื่อนก่อนเสมอ'},
+{f:'งานออนไลน์',t:'รับคนกดไลก์ รายได้วันละ 3,000 บาท ไม่ต้องมีประสบการณ์ โอนค่าประกัน 199 บาทก่อนเริ่มงาน',s:1,w:'รายได้สูงเกินจริงและให้โอนเงินก่อน เป็นรูปแบบหลอกลวงที่พบบ่อย'},
+{f:'DemoBank',t:'บัญชีของคุณจะถูกระงับใน 1 ชั่วโมง ยืนยันตัวตนที่ http://demobank.verify-now.test',s:1,w:'โดเมนจริงของลิงก์คือ verify-now.test ไม่ใช่ของธนาคาร และยังขู่ให้รีบ'},
+{f:'ครูประจำชั้น (กลุ่มห้อง)',t:'พรุ่งนี้อย่าลืมนำสมุดวิทย์มาส่งที่โต๊ะครูก่อน 8 โมงนะคะ',s:0,w:'ไม่มีลิงก์ ไม่ขอเงินหรือข้อมูล และส่งในกลุ่มที่ใช้อยู่จริง'},
+{f:'แม่',t:'วันนี้แม่กลับช้านะ กับข้าวอยู่ในตู้เย็น อุ่นกินก่อนได้เลย',s:0,w:'ข้อความทั่วไป ไม่ได้ขอเงิน รหัส หรือให้กดลิงก์'},
+{f:'DemoBank',t:'รหัส OTP ของคุณคือ 482913 ห้ามบอกรหัสนี้กับผู้อื่น (คุณเพิ่งกดขอรหัสเองในแอป)',s:0,w:'เราเป็นคนกดขอเอง และข้อความไม่ได้ให้ส่งรหัสต่อ ถ้าไม่ได้กดขอ แปลว่ามีคนพยายามเข้าบัญชี'},
+{f:'ห้องสมุดโรงเรียน',t:'หนังสือที่ยืมครบกำหนดคืนวันศุกร์นี้ คืนได้ที่เคาน์เตอร์ห้องสมุด',s:0,w:'ให้ไปติดต่อที่เคาน์เตอร์จริง ไม่มีลิงก์และไม่ขอข้อมูล'}];
+const MAIL=[
+{d:'demobank.example',r:[['จาก','DemoBank <security@demobank-alert.test>','ชื่อผู้ส่งเขียนว่า DemoBank แต่ที่อยู่จริงเป็นคนละโดเมน'],['ตอบกลับไปที่','helpdesk77@freemail.test','Reply-To ส่งคำตอบไปอีเมลฟรี ไม่ใช่ธนาคาร'],['ถึง','somchai@college.example'],['เรื่อง','แจ้งการเข้าสู่ระบบจากอุปกรณ์ใหม่'],['','เรียน คุณสมชาย'],['','พบการเข้าสู่ระบบเมื่อ 16 ธ.ค. 2569 เวลา 09:12 น.'],['ลิงก์','https://demobank.example.login-check.test/verify','ให้อ่านโดเมนจากด้านขวา โดเมนจริงคือ login-check.test'],['','ฝ่ายบริการลูกค้า DemoBank']]},
+{d:'college.example',r:[['จาก','ฝ่าย IT <it@college.example>'],['ตอบกลับไปที่','it-college@freemail.test','ผู้ส่งดูถูกต้อง แต่คำตอบจะไปอีเมลฟรีข้างนอก ที่อยู่ผู้ส่งปลอมแปลงได้'],['ถึง','somchai@college.example'],['เรื่อง','อัปเดตระบบ VPN ของวิทยาลัย'],['','ระบบใหม่เริ่มใช้วันที่ 5 มกราคม 2570'],['','กรุณาตอบกลับพร้อมรหัสผ่านปัจจุบันเพื่อย้ายบัญชี','ฝ่าย IT ตัวจริงไม่ขอรหัสผ่านของเรา'],['ไฟล์แนบ','คู่มือ_VPN.pdf.exe','นามสกุลจริงคือ .exe เป็นโปรแกรม ไม่ใช่ PDF'],['','งานศูนย์ข้อมูลสารสนเทศ']]},
+{d:'quickbox.example',r:[['จาก','QuickBox <noreply@qu1ckbox.example>','ตัว i ถูกแทนด้วยเลข 1 เป็นโดเมนเลียนแบบ'],['ถึง','somchai@college.example'],['เรื่อง','สถานะพัสดุ QB-20417'],['','เรียน คุณสมชาย'],['','พัสดุของคุณอยู่ที่ศูนย์กระจายสินค้า'],['','ชำระ 39 บาทภายใน 1 ชั่วโมง มิฉะนั้นพัสดุจะถูกทำลาย','เร่งเวลาและขู่ เพื่อไม่ให้เรามีเวลาคิด'],['ลิงก์','http://quickbox.example.pay-now.test/39','โดเมนจริงคือ pay-now.test ไม่ใช่ quickbox.example'],['','ขอบคุณที่ใช้บริการ QuickBox']]}];
+const L8='สุ่ม 8 ตัว ผสมทุกแบบ',W5='คำที่สุ่มมา 5 คำ';
+const PWR=[
+[['12345678','ตัวเลขเรียง','โดนตั้งแต่ครั้งแรกๆ',2],['Somchai2550','ชื่อ + ปีเกิด','ไม่ถึง 1 วินาที',6],['k9#Tq2!x',L8,'ประมาณ 8 วัน',52],['orbit-mango-tiger-piano-cloud',W5,'ประมาณ 90 ปี',100]],
+[['password','คำยอดฮิต','โดนตั้งแต่ครั้งแรกๆ',2],['Praew2551','ชื่อ + ปีเกิด','ไม่ถึง 1 วินาที',6],['W4!zp&7R',L8,'ประมาณ 8 วัน',52],['river-lemon-robot-candle-moon',W5,'ประมาณ 90 ปี',100]],
+[['qwerty','แถวบนคีย์บอร์ด','โดนตั้งแต่ครั้งแรกๆ',2],['Nong-Beam2553','ชื่อ + ปีเกิด','ไม่ถึง 1 วินาที',6],['h$3Vn@8e',L8,'ประมาณ 8 วัน',52],['pencil-ocean-tofu-garden-drum',W5,'ประมาณ 90 ปี',100]]];
+const CS={n:[10,'ตัวเลข 0-9'],l:[26,'a-z'],ln:[36,'a-z และ 0-9'],a:[62,'a-z A-Z 0-9'],x:[95,'ทุกแบบ รวมอักขระพิเศษ']};
+const PWP=[[['l',8,'qhzmwtke'],['n',12,'730518264905'],['x',8,'k9#Tq2!x'],['l',12,'vbxqjmzrtwhd']],[['n',10,'5082917364'],['ln',8,'x7qk2mz9'],['a',9,'Rt6Yq0ZbW'],['l',13,'mzqxvjwktrhdb']],[['l',9,'zkwqvhtxm'],['n',14,'40719365820147'],['x',8,'W4!zp&7R'],['a',10,'h8QzT2mVx5']]];
+const dur=s=>s<60?Math.round(s)+' วินาที':s<3600?Math.round(s/60)+' นาที':s<86400?Math.round(s/3600)+' ชั่วโมง':s<31536e3?Math.round(s/86400)+' วัน':(s/31536e3).toFixed(1)+' ปี';
+const WORD={r:['ROUTER','SERVER','LAPTOP','CODING','SECURE'],p:['FIREWALL','NETWORK','GATEWAY','MALWARE','ENCRYPT']};
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const caesar=(w,n)=>w.split('').map(c=>AZ[(AZ.indexOf(c)+n+26)%26]).join('');
+const SUBJ=['31908-2012 วิเคราะห์ความมั่นคงปลอดภัยระบบเครือข่ายและคอมพิวเตอร์','31908-2011 การบริหารจัดการความมั่นคงปลอดภัยเครือข่ายคอมพิวเตอร์','31908-2010 การทดสอบความมั่นคงปลอดภัยระบบคอมพิวเตอร์และเครือข่าย'];
+
+/* ---------- คะแนน ---------- */
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return mem(k,v)}return v};
+const MEM={},mem=(k,v)=>v===undefined?MEM[k]||[]:(MEM[k]=v);
+const online=()=>!!(CONFIG.url&&CONFIG.key);
+const api=(q,o)=>{o=o||{};o.headers={apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'};const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);o.signal=c.signal;return fetch(CONFIG.url+'/rest/v1/scores'+q,o).then(r=>{clearTimeout(t);return r},e=>{clearTimeout(t);throw e})};
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=Array.from(b,x=>('0'+x.toString(16)).slice(-2)).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
+let flushing=false;
+async function flush(){ // ส่งคะแนนที่ค้างอยู่ตอนเน็ตหลุด
+  if(!online()||flushing)return;flushing=true;
+  try{for(const s of ls('n1q')){const r=await api('',{method:'POST',body:JSON.stringify({id:s.id,name:s.name,level:s.level,ms:s.ms})});if(r.ok||r.status===409)ls('n1q',ls('n1q').filter(x=>x.id!==s.id))}}catch(e){}
+  flushing=false}
+async function save(s){ls('n1s',ls('n1s').concat(s));if(online()){ls('n1q',ls('n1q').concat(s));await flush()}}
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+async function top(level,today,under){
+  const local=()=>ls('n1s').filter(s=>s.level===level&&(!today||Date.parse(s.created_at)>=day0())&&(!under||s.ms<under)).sort((a,b)=>a.ms-b.ms);
+  if(online())try{const r=await api('?select=name,ms&level=eq.'+level+'&order=ms.asc&limit='+(under?1000:10)+(under?'&ms=lt.'+under:'')+(today?'&created_at=gte.'+new Date(day0()).toISOString():''));if(r.ok)return{rows:await r.json(),net:true}}catch(e){}
+  return{rows:local(),net:false}}
+setInterval(flush,15000);
+
+/* ---------- หีบสมบัติ ---------- */
+function chest(n,open){const lock=(x,i)=>i<n?`<g transform="translate(${x} 168)"><path d="M-10-6v-12a10 10 0 0 1 19-5" fill="none" stroke="#8dc0ab" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#48a37f"/><path d="M-8 8l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g>`:`<g transform="translate(${x} 168)"><path d="M-10-6v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9eeeb" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#e9eeeb"/><rect x="2" y="-6" width="15" height="28" rx="6" fill="#c5d0ca"/><circle cy="6" r="4.5" fill="#124536"/><path d="M0 6v8" stroke="#124536" stroke-width="4"/></g>`;
+const lid=`<g ${open?'transform="translate(0 -58) rotate(-7 60 140)"':''}><path d="M52 150v-40q0-56 60-56h176q60 0 60 56v40z" fill="#a8622f"/><path d="M270 54h18q60 0 60 56v40h-50v-40q0-48-28-56z" fill="#7e4520"/><path d="M112 54h176q30 0 46 14H66q16-14 46-14z" fill="#cc8347"/><path d="M96 56h26v94H96zM278 56h26v94h-26z" fill="#f2b632"/><path d="M52 136h296v14H52z" fill="#f2b632"/></g>`;
+const loot=open?`<path d="M70 160L20 10h360l-50 150z" fill="#ffe39a" opacity=".5"/><g fill="#ffd45e" stroke="#c98a10" stroke-width="3"><circle cx="110" cy="140" r="20"/><circle cx="150" cy="130" r="22"/><circle cx="200" cy="138" r="24"/><circle cx="246" cy="130" r="20"/><circle cx="288" cy="142" r="21"/></g><path d="M196 128V66" stroke="#fff" stroke-width="5"/><path d="M198 66h54l-12 15 12 15h-54z" fill="#48a37f"/>`:'';
+return`<svg viewBox="${open?'0 -50 400 340':'0 0 400 290'}" role="img" aria-label="หีบสมบัติ ปลดล็อกแล้ว ${n} จาก 3"><ellipse cx="205" cy="262" rx="180" ry="16" fill="#124536"/>${open?lid+loot:''}<rect x="58" y="146" width="284" height="114" rx="8" fill="#93522a"/><path d="M290 146h44q8 0 8 8v98q0 8-8 8h-44z" fill="#6f3b1b"/><path d="M58 184h284M58 222h284" stroke="#6f3b1b" stroke-width="4"/><path d="M96 146h26v114H96zM278 146h26v114h-26z" fill="#d99a1c"/>${open?'':lid}${[148,200,252].map(lock).join('')}</svg>`}
+
+/* ---------- เกม ---------- */
+let G=null,acc=0,run=0,last=Date.now(),keyH=null,mod=false,boardT=0;
+const elapsed=()=>acc+(run?performance.now()-run:0);
+const go=()=>{if(!run)run=performance.now()},pause=()=>{if(run){acc+=performance.now()-run;run=0}};
+const total=()=>elapsed()+(G?G.pen*5000:0);
+let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',1300)};
+const bad=()=>{G.pen++;toast('ยังไม่ใช่ +5 วินาที')};
+const tick=()=>{if(G&&!G.done){$('#clock').textContent=fmt(total());const t=run?'กำลังจับเวลา':'เวลาหยุดอยู่ อ่านได้เลย';if($('#tm').textContent!==t)$('#tm').textContent=t}};setInterval(tick,100);
+function keys(){const on=!!G&&!G.done;$('#keys').className=on?'on':'';if(!on)return;[1,2].forEach(i=>{const b=$('#k'+i),h=G.rec[i];b.disabled=!h;b.textContent=h?`กุญแจ ${i}: ${G['k'+i]}`:`กุญแจ ${i}: ยังไม่ได้`;b.setAttribute('aria-label',h?`กุญแจ ${i} คือเลข ${G['k'+i]} กดดูด่าน ${i} อีกครั้ง`:`กุญแจ ${i} ยังไม่ได้`)})}
+/* หน้าต่างอ่าน: เวลาหยุดจนกว่าจะกดปุ่ม */
+function modal(html,btn,cb){const was=run>0;pause();mod=true;$('#modal').innerHTML=`<div class="modal">${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><button class="p" id="mx">${btn}</button></div>`;$('#modal').className='on';$('#mx').onclick=()=>{shut();if(was)go();if(cb)cb();tick()};$('#mx').focus();tick()}
+const shut=()=>{mod=false;$('#modal').className='';$('#modal').innerHTML=''};
+const oops=(h,cb)=>{G.pen++;modal(`<h2>ยังไม่ใช่ <span style="color:var(--red)">+5 วินาที</span></h2><p>${h}</p>`,'ลองใหม่',cb)};
+[1,2].forEach(i=>{$('#k'+i).onclick=()=>{if(mod||!G||!G.rec[i])return;modal(`<h2>ด่าน ${i} ผ่านแล้ว</h2><div class="got" style="width:100%">กุญแจ ${i} คือเลข<b>${G['k'+i]}</b></div><div style="width:100%;text-align:left">${G.rec[i]}</div>`,'กลับไปเล่นต่อ')}});
+function intro(h,p,demo,cb){pause();view(`<div class="wrap intro"><p class="clue">ด่าน ${G.m} จาก 3</p><h2>${h}</h2>${demo}<p>${p}</p><p class="free">อ่านก่อนได้เลย เวลายังไม่เดินจนกว่าจะกดเริ่ม</p><button class="p" id="nx">พร้อมแล้ว เริ่ม</button></div>`);$('#nx').onclick=cb;$('#nx').focus()}
+function view(html,cls){keyH=null;$('#toast').className='';shut();keys();setTimeout(tick,0);clearInterval(boardT);M.className=cls||'';M.innerHTML=html;window.scrollTo(0,0);
+  $('#steps').textContent=G&&!G.done?`ด่าน ${G.m} จาก 3 · ${G.name}`:'';if(!G||G.done)$('#clock').textContent='';
+  $('#nav').textContent=G?'ออก':location.hash==='#board'||location.hash==='#now'?'กลับหน้าเกม':'ดูอันดับ'}
+$('#nav').onclick=()=>{if(mod)return;if(G&&!G.done){modal('<h2>ออกจากเกมไหม?</h2><button id="bye">ออก เริ่มใหม่</button>','เล่นต่อ');$('#bye').onclick=home;return}if(G)return home();if(location.hash==='#board'||location.hash==='#now')location.hash='';else location.hash='board'};
+window.addEventListener('hashchange',()=>{if(G&&!G.done&&location.hash!=='#board')return;route()});
+const route=()=>location.hash==='#board'?board():location.hash==='#now'?now():home();
+
+function home(){G=null;acc=run=0;if(location.hash==='#board'||location.hash==='#now')location.hash='';let lv='';
+view(`<section class="hero">${chest(0)}<h1>ภารกิจกู้ภัยไซเบอร์ 3 ขั้น</h1><p style="font-size:1.2rem;margin-top:.6rem">ผ่าน 3 ด่าน ปลด 3 ล็อก เปิดหีบให้เร็วที่สุด</p></section>
+<section class="form"><div><label for="nm">ชื่อเล่น</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"><p class="mut">ชื่อนี้จะขึ้นบนกระดานอันดับ</p></div>
+<div><label>เลือกระดับ</label><div class="lv"><button data-l="r" aria-pressed="false"><b>Rookie</b><span>ม.ต้น หรือยังไม่มีพื้นฐาน</span></button><button data-l="p" aria-pressed="false"><b>Pro</b><span>ปวช. หรือมีพื้นฐานคอม</span></button></div></div>
+<button class="p" id="st" disabled style="min-height:64px;font-size:1.4rem">เริ่มภารกิจ</button><p class="free">ไม่ต้องรีบอ่าน เวลาหยุดให้ทุกครั้งที่มีคำอธิบาย</p><button id="nw">ดูสถานการณ์ไซเบอร์ตอนนี้</button></section>`,'home');$('#nw').onclick=()=>{location.hash='now'};
+const ok=()=>{$('#st').disabled=!(lv&&$('#nm').value.trim())};
+$('#nm').oninput=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!$('#st').disabled)$('#st').click()};
+$$('.lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.l;$$('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));ok()});
+$('#st').onclick=()=>{const k1=1+rnd(4),k2=1+rnd(4);G={name:$('#nm').value.trim(),lv,m:1,pen:0,k1,k2,rec:{}};lv==='r'?sms():mail()}}
+
+function cleared(n,clue,html){pause();G.rec[n]=html;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;padding:1.5rem">${chest(n)}</div><div class="wrap"><h2>ผ่านด่าน ${n} แล้ว</h2><div class="got">ได้กุญแจ ${n} คือเลข<b>${clue}</b>เก็บไว้ให้ด้านบนแล้ว ไม่ต้องจำ</div>${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><div><button class="p" id="nx">ไปด่าน ${n+1}</button></div><p class="mut" style="font-size:.95rem">เรียนต่อในวิชา ${SUBJ[n-1]}</p></div></div>`);
+$('#nx').onclick=()=>{G.m=n+1;n===1?pw():code()};$('#nx').focus()}
+
+function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,3).concat(shuf(SMS.filter(s=>!s.s)).slice(0,2)));let i=0,good=0;
+const show=()=>{const s=q[i];view(`<div class="wrap two"><div class="phone"><div class="scr"><div class="from">${esc(s.f)}</div><div class="bub">${esc(s.t)}</div></div></div><div class="wrap"><h2>ข้อความนี้จริงหรือหลอก?</h2><p class="mut">ข้อความที่ ${i+1} จาก ${q.length}</p><div class="big"><button data-a="0">ของจริง</button><button data-a="1">หลอกลวง</button></div><div id="o"></div></div></div>`);go();
+$$('[data-a]').forEach(b=>b.onclick=()=>{pause();const r=+b.dataset.a===s.s;r?good++:bad();$$('[data-a]').forEach(x=>x.disabled=true);
+$('#o').innerHTML=`<div class="say${r?'':' bad'}"><b>${r?'ถูกต้อง':'พลาดแล้ว'} ข้อความนี้${s.s?'หลอกลวง':'ปกติ'}</b>${esc(s.w)}</div><p class="mut" style="margin-top:.6rem">เวลาหยุดอยู่ อ่านได้เลย</p><p style="margin-top:.6rem"><button class="p" id="nx">${i<q.length-1?'ข้อความต่อไป':'ไปต่อ'}</button></p>`;
+$('#nx').onclick=()=>{++i<q.length?show():cleared(1,G.k1,`<p style="font-size:1.15rem">ตอบถูก ${good} จาก ${q.length} ข้อ<br>เร่งให้รีบ ขอเงิน ขอรหัส ลิงก์แปลก = หยุดก่อน</p>`)};$('#nx').focus()})};intro('ข้อความไหนหลอกลวง?','อ่านข้อความ 5 อัน แล้วกดว่าจริงหรือหลอก','',show)}
+
+function mail(){const c=MAIL[rnd(MAIL.length)];let n=0;
+intro('อีเมลนี้มีพิรุธ 3 จุด','กดบรรทัดที่ดูผิดปกติให้ครบ 3 จุด<br>ดูที่อยู่อีเมล ลิงก์ ไฟล์แนบ และสิ่งที่เขาขอ','',()=>{view(`<div class="wrap two"><div class="mail">${c.r.map((r,i)=>`<button data-i="${i}">${r[0]?`<i>${r[0]}:</i>`:''}${esc(r[1])}</button>`).join('')}</div><div class="wrap"><h2>หาจุดผิดปกติ 3 จุด</h2><p style="font-size:1.15rem">กดบรรทัดที่น่าสงสัย<br>เว็บจริงขององค์กรนี้คือ <b class="mono">${c.d}</b></p><p class="k" id="c" style="font-size:1.4rem">เจอแล้ว 0 จาก 3</p><div id="o" class="wrap" style="grid-gap:.7rem"></div></div></div>`);go();
+$$('.mail button').forEach(b=>b.onclick=()=>{const r=c.r[b.dataset.i];b.disabled=true;if(!r[2]){b.className='miss';return bad()}
+b.className='hit';n++;$('#c').textContent=`เจอแล้ว ${n} จาก 3`;if(n===3){pause();$$('.mail button').forEach(x=>x.disabled=true);$('#o').innerHTML=c.r.filter(x=>x[2]).map(x=>`<div class="say">${esc(x[2])}</div>`).join('')+'<p class="mut">เวลาหยุดอยู่ อ่านได้เลย</p><p><button class="p" id="nx">ไปต่อ</button></p>';$('#nx').onclick=()=>cleared(1,G.k1,'<p style="font-size:1.15rem">เช็กทุกครั้ง: ผู้ส่ง Reply-To ลิงก์ ไฟล์แนบ</p>');$('#nx').focus()}})})}
+
+function pw(){const pro=G.lv==='p';let set;
+if(pro){set=PWP[rnd(PWP.length)].map(([c,n,t])=>{const s=Math.pow(CS[c][0],n)/1e10;return{t,d:`${CS[c][1]}<br>ยาว ${n} ตัว = ${CS[c][0]}<sup>${n}</sup> แบบ`,s,l:dur(s)}}).sort((a,b)=>a.s-b.s);const mx=Math.log(set[3].s+1);set.forEach(x=>x.w=Math.max(3,Math.log(x.s+1)/mx*100))}
+else set=PWR[rnd(PWR.length)].map(([t,d,l,w])=>({t,d,l,w}));
+const mix=shuf(set);let pick=[],tries=0;
+intro('รหัสไหนโดนเดาได้ก่อน?',pro?'กดเรียงจากเดาง่ายไปยาก<br>ยิ่งมีจำนวนแบบเยอะ ยิ่งเดานาน':'กดเรียงจากเดาง่ายไปยาก','<div class="acts" aria-hidden="true"><div class="task now">1 ง่ายสุด</div><div class="task">2</div><div class="task">3</div><div class="task">4 ยากสุด</div></div>',()=>{
+view(`<div class="wrap two"><div class="pw">${mix.map((p,i)=>`<button data-i="${i}"><span class="mono">${esc(p.t)}</span><small>${p.d}</small></button>`).join('')}</div><div class="wrap"><h2>เรียงจากเดาง่ายไปยาก</h2><div class="task now" id="ask"></div><div><button class="p" id="ck" disabled>ตรวจคำตอบ</button></div><p class="mut">กดรหัสเดิมซ้ำเพื่อยกเลิก</p></div></div>`);go();
+const draw=()=>{$$('.pw button').forEach(b=>{const k=pick.indexOf(+b.dataset.i),e=b.querySelector('em');if(e)e.remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<em>${k+1}</em>`)});$('#ck').disabled=pick.length<4;$('#ask').textContent=['กดอันที่เดาง่ายที่สุด','กดอันที่ง่ายรองลงมา','กดอันดับ 3','กดอันที่เดายากที่สุด','ครบแล้ว กดตรวจคำตอบ'][pick.length]};draw();
+$$('.pw button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);k>=0?pick.splice(k,1):pick.push(i);draw()});
+$('#ck').onclick=()=>{const ok=pick.filter((x,i)=>mix[x]===set[i]).length;
+if(ok<4){tries++;oops(`ถูกตำแหน่ง ${ok} จาก 4<br>${pro?(tries<2?'ใบ้: ดูความยาวด้วย ไม่ใช่แค่ความซับซ้อน':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b><br>ยากสุดคือ <b class="mono">${esc(set[3].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
+cleared(2,G.k2,`<p style="font-size:1.15rem"><b>${pro?'รหัสยาว ชนะรหัสซับซ้อนที่สั้นได้':'ยิ่งยาว ยิ่งเดายาก'}</b></p><div>${set.map(p=>`<div class="bar"><span class="mono">${esc(p.t)}</span> <b>${p.l}</b><div><i style="width:${p.w}%"></i></div></div>`).join('')}</div><p class="mut" style="font-size:.9rem">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที แท่งไม่ตามสัดส่วนจริง</p>`)}})}
+
+function wheel(n,cur){const P=(i,r)=>{const a=(i*360/26-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
+for(let i=0;i<26;i++){const a=P(i,172),b=P(i,130),on=AZ[i]===cur,[lx,ly]=P(i+.5,196),[mx,my]=P(i+.5,106);
+if(on)s+=`<circle cx="${a[0]}" cy="${a[1]}" r="18" fill="#f2b632"/><circle cx="${b[0]}" cy="${b[1]}" r="17" fill="#f2b632"/>`;
+s+=`<path d="M${mx} ${my}L${lx} ${ly}" stroke="#8dc0ab" opacity=".45"/><text x="${a[0]}" y="${a[1]+7}" fill="${on?'#241a00':'#fff'}">${AZ[i]}</text><text x="${b[0]}" y="${b[1]+7}" fill="${on?'#241a00':'#124536'}">${AZ[(i-n+26)%26]}</text>`}
+return`<circle cx="200" cy="200" r="198" fill="#1f6b52"/><circle cx="200" cy="200" r="150" fill="#dcefe5"/><g font-family="Menlo,Consolas,monospace" font-weight="700" font-size="20" text-anchor="middle">${s}</g><circle cx="200" cy="200" r="104" fill="#124536"/><g text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif"><text x="200" y="168" font-size="18">ถอยกลับ</text><text x="200" y="226" font-size="60" font-weight="800">${n}</text><text x="200" y="256" font-size="18">ตัว</text></g>`}
+
+function code(){const pro=G.lv==='p',w=WORD[G.lv][rnd(5)],key=G.k1+G.k2,c=caesar(w,key);
+if(!pro)return crack(w,c,key);
+const b=btoa(c);intro('ข้อความลับถูกห่อ 2 ชั้น','เลือกเครื่องมือแกะชั้นแรก แล้วถอดชั้นที่สองด้วยวงล้อ','',()=>{view(`<div class="wrap intro"><h2>แกะชั้นแรกด้วยอะไร?</h2><p class="mono" style="font-size:2.4rem;font-weight:700;background:var(--gd);color:#fff;border-radius:14px;padding:1.2rem 1.5rem;width:100%">${b}</p><div class="acts" style="grid-auto-columns:minmax(0,12rem)"><button data-t="Binary">Binary</button><button data-t="Hex">Hex</button><button data-t="">Base64</button></div></div>`);go();
+$$('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;if(t){x.disabled=true;oops(t==='Binary'?'Binary มีแค่เลข 0 กับ 1':'Hex มีแค่ 0-9 กับ A-F<br>ลองดูเครื่องหมาย = ตรงท้าย');return}pause();crack(w,c,key)})})}
+
+function crack(w,c,key){let n=0,tries=0;const ans=c.split('').map(()=>''),lock=ans.map(()=>false),cur=()=>ans.indexOf('');
+const eg=wheel(3,'D');
+intro(G.lv==='p'?'ได้ข้อความใหม่แล้ว ถอดด้วยวงล้อ':'ถอดรหัสด้วยวงล้อ','1. หมุนวงล้อให้ตรงกับกุญแจ 1 + กุญแจ 2<br>2. ดูตัววงนอก แล้วพิมพ์ตัววงใน',`<svg class="wheel" style="max-width:300px" viewBox="0 0 400 400" role="img" aria-label="ตัวอย่างวงล้อเลข 3 ตัว D วงนอกตรงกับ A วงใน">${eg}</svg><p class="task">ตัวอย่าง: วงนอก <b>D</b> ตรงกับวงใน <b>A</b> ให้พิมพ์ <b>A</b></p>`,()=>{
+view(`<div class="wrap two"><div class="wrap" style="grid-gap:.8rem"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="วงล้อถอดรหัส"></svg><div class="turn"><button id="dn" aria-label="ลดเลข">−</button><span class="k">หมุนวงล้อ</span><button id="up" aria-label="เพิ่มเลข">+</button></div></div>
+<div class="wrap" style="grid-gap:1rem"><div class="task" id="s1"></div><div class="task" id="s2"></div><div class="let" id="let"></div><div>${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div class="row">${r.split('').map(k=>k==='<'?'<button class="bk" data-k="<" aria-label="ลบ">ลบ</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div><div class="acts"><button class="p" id="ck">เปิดหีบ</button><button id="hint">ขอคำใบ้ (+5 วินาที)</button></div></div></div>`);go();
+const draw=()=>{const i=cur(),ok=n===key;$('.wheel').innerHTML=wheel(n,c[i]);
+$('#s1').className='task '+(ok?'ok':'now');$('#s1').textContent=ok?`วงล้อถูกแล้ว ${G.k1} + ${G.k2} = ${key}`:`กด + หรือ − ให้เลขกลางวงล้อ = ${G.k1} + ${G.k2}`;
+$('#s2').className='task'+(ok?' now':'');$('#s2').innerHTML=i<0?'ครบแล้ว กดเปิดหีบ':`วงนอก <b>${c[i]}</b> ตรงกับวงในตัวไหน? พิมพ์ตัวนั้น`;
+$('#let').innerHTML=c.split('').map((x,j)=>`<div class="${j===i?'cur':lock[j]?'ok':''}"><span>${x}</span><u>${ans[j]}</u></div>`).join('');$('#ck').disabled=i>=0};
+const type=k=>{if(k==='<'){for(let j=ans.length-1;j>=0;j--)if(ans[j]&&!lock[j]){ans[j]='';break}}else{const i=cur();if(i>=0)ans[i]=k}draw()};
+const give=()=>{const j=lock.indexOf(false);if(j<0)return'';ans[j]=w[j];lock[j]=true;draw();return`ตัวที่ ${j+1}: ${c[j]} ถอดได้เป็น <b>${w[j]}</b> ใส่ให้แล้ว`};
+$('#dn').onclick=()=>{n=(n+25)%26;draw()};$('#up').onclick=()=>{n=(n+1)%26;draw()};
+$$('[data-k]').forEach(b=>b.onclick=()=>type(b.dataset.k));
+const fix=()=>{n=key;draw();return`วงล้อต้องอยู่ที่ ${G.k1} + ${G.k2} = <b>${key}</b><br>หมุนให้แล้ว ลองอ่านตัววงในใหม่`};
+$('#hint').onclick=()=>{G.pen++;modal(`<h2>คำใบ้</h2><p>${n!==key?fix():give()}</p>`,'เล่นต่อ')};
+$('#ck').onclick=()=>{const a=ans.join('');if(a===w)return finish(w);tries++;let h;
+if(n!==key)h=fix();else if(a===caesar(c,key))h='อ่านสลับวง<br>ให้หาตัวที่ <b>วงนอก</b> แล้วพิมพ์ตัว <b>วงใน</b>';else h=`ถูก ${ans.filter((x,j)=>x===w[j]).length} จาก ${w.length} ตัว เก็บตัวที่ถูกไว้ให้แล้ว<br>แก้เฉพาะช่องที่ว่าง`;
+ans.forEach((x,j)=>{if(x===w[j])lock[j]=true;else ans[j]=''});if(tries>1&&lock.indexOf(false)>=0)h+='<br>'+give();draw();oops(h)};
+keyH=e=>{if(mod||e.metaKey||e.ctrlKey||e.altKey)return;const m=/^Key([A-Z])$/.exec(e.code);if(m){e.preventDefault();type(m[1])}else if(e.key==='Backspace'){e.preventDefault();type('<')}else if(e.key==='Enter'&&cur()<0){e.preventDefault();$('#ck').click()}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();$('#up').click()}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();$('#dn').click()}};draw()})}
+document.addEventListener('keydown',e=>{last=Date.now();if(keyH)keyH(e)});
+
+function finish(w){pause();const ms=Math.round(total());G.done=true;const r=G.lv==='r',lv=G.lv,me=G;
+view(`<div class="wrap two"><div style="background:var(--g);color:#fff;border-radius:20px;padding:1.5rem;text-align:center">${chest(3,true)}<p class="fin">${fmt(ms)}</p><p style="font-size:1.2rem;margin-top:.6rem">${esc(G.name)} · ${r?'Rookie':'Pro'}${G.pen?` · รวมโทษ ${G.pen*5} วินาที`:' · ไม่พลาดเลย'}</p><p id="rk" class="k" style="font-size:1.6rem;margin-top:.4rem">&nbsp;</p></div>
+<div class="wrap"><h2>เปิดหีบสำเร็จ คำลับคือ ${w}</h2><div class="stamp">โชว์หน้านี้ให้พี่ประจำด่าน<br>รับแสตมป์สีเขียว 1 ดวง</div><h3>เส้นทางเรียนต่อสายนี้</h3><div class="path">${r?'<div class="now">ม.3</div><div>ปวช.</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>':'<div class="now">ปวช.3</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>'}</div><h3>งานที่ใช้ทักษะแบบวันนี้</h3><ul><li><b>SOC Analyst</b> เฝ้าระวังและวิเคราะห์ภัยไซเบอร์</li><li><b>Penetration Tester</b> ทดสอบเจาะระบบโดยได้รับอนุญาต</li><li><b>Network Administrator</b> ดูแลเครือข่ายขององค์กร</li></ul><p class="mut">เรียนเรื่องนี้ต่อในวิชา ${SUBJ[2]}</p><div class="acts"><button class="p" id="nx">คนต่อไป</button><button id="nw">สถานการณ์ไซเบอร์ตอนนี้</button></div></div></div>`);
+$('#nx').onclick=home;$('#nw').onclick=()=>{location.hash='now'};
+save({id:uuid(),name:G.name,level:lv,ms,created_at:new Date().toISOString()}).then(()=>top(lv,true,ms)).then(t=>{if(G===me&&$('#rk'))$('#rk').textContent=(t.net?'อันดับวันนี้: ':'อันดับเครื่องนี้วันนี้: ')+(t.rows.length+1)})}
+
+function now(){G=null;acc=run=0;const sch=(x,on)=>`<g transform="translate(${x} 0)"><path d="M8 130V70h30V130zM92 130V70h30V130z" fill="${on?'#d99a1c':'#17543f'}"/><path d="M34 130V52l31-24 31 24v78z" fill="${on?'#f2b632':'#2d8064'}"/><path d="M65 28V6h22l-5 6 5 6H67" fill="${on?'#fff':'#8dc0ab'}"/><path d="M57 130v-26h16v26z" fill="#124536"/><path d="M46 62h12v14H46zM72 62h12v14H72zM15 82h14v14H15zM101 82h14v14h-14z" fill="${on?'#fff3cf':'#8dc0ab'}"/></g>`;
+view(`<div class="wrap"><h1 style="font-size:2.4rem">ภัยไซเบอร์ใกล้ตัวกว่าที่คิด</h1><div class="now1"><div class="sit"><b>1 ใน 3</b><p>ของเหตุภัยไซเบอร์ในไทย เกิดกับ<strong>หน่วยงานการศึกษา</strong> มากที่สุดในทุกประเภทหน่วยงาน</p><svg viewBox="0 0 400 136" role="img" aria-label="โรงเรียนสามแห่ง หนึ่งแห่งถูกเน้นสีเหลือง">${sch(0,1)}${sch(135,0)}${sch(270,0)}<path d="M0 131h400" stroke="#124536" stroke-width="6"/></svg></div>
+<div><div class="fact"><b>1,000 คดี</b><p>คนไทยแจ้งความคดีออนไลน์เฉลี่ยต่อวัน เสียหายราววันละ 62 ล้านบาท<br><span>ด่าน 1: จับให้ได้ว่าอันไหนหลอก</span></p></div><div class="fact"><b>62%</b><p>ของข้อมูลรั่วไหลทั่วโลก มี "คน" เกี่ยวข้อง เช่น โดนหลอกหรือทำพลาด<br><span>ด่าน 2: รหัสผ่านที่ดีช่วยได้</span></p></div><div class="fact"><b>2 เท่ากว่า</b><p>เหตุมัลแวร์ในไทยเพิ่มจาก 73 เป็น 167 เหตุการณ์ในปีเดียว<br><span>เรียนสายนี้: เป็นคนที่หยุดมัน</span></p></div></div></div>
+<h2>เริ่มป้องกันตัวเองวันนี้</h2><div class="do"><div><b>หยุดก่อนกด</b>โดนเร่งหรือขู่ ให้เช็กกับช่องทางจริง</div><div><b>รหัสยาว ไม่ซ้ำกัน</b>เปิดยืนยันตัวตน 2 ชั้นด้วย</div><div><b>อัปเดตเครื่องเสมอ</b>ปิดช่องโหว่ก่อนคนร้ายใช้</div></div>
+<p class="mut" style="font-size:.85rem">ที่มา: สกมช. ม.ค.-ต.ค. 2569 (3,520 เหตุการณ์ เป็นการศึกษา 1,208) · ศูนย์ ACSC ตำรวจ ม.ค.-เม.ย. 2569 (121,921 คดี 7.48 พันล้านบาท หารเฉลี่ย 120 วัน) · Verizon DBIR 2026</p></div>`)}
+
+function board(){G=null;acc=run=0;let today=true,arm=0;
+view(`<div class="wrap" style="max-width:1400px"><div style="display:grid;grid-template-columns:1fr auto;grid-gap:1rem;align-items:center"><h1 style="font-size:2.6rem">เปิดหีบเร็วที่สุด</h1><button id="td"></button></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><section><h2>Rookie</h2><ol class="bd" id="br"></ol></section><section><h2>Pro</h2><ol class="bd" id="bp"></ol></section></div><div class="mut" id="src"></div></div>`);
+const draw=async()=>{const t=today;const[a,b]=await Promise.all([top('r',t),top('p',t)]);if(!$('#br')||t!==today)return;
+[['#br',a],['#bp',b]].forEach(([q,d])=>{$(q).innerHTML=d.rows.slice(0,10).map((s,i)=>`<li><span>${i+1}</span><span>${esc(s.name)}</span><span>${fmt(+s.ms)}</span></li>`).join('')||'<p class="mut" style="padding:1rem 0">ยังไม่มีใครเปิดหีบได้ มาเป็นคนแรกกัน</p>'});
+$('#td').textContent=today?'ดูทุกวัน':'ดูเฉพาะวันนี้';
+if(a.net&&b.net)$('#src').textContent='คะแนนรวมทุกเครื่อง อัปเดตทุก 5 วินาที';else if(!arm){$('#src').innerHTML=(online()?'ต่อเซิร์ฟเวอร์ไม่ได้ กำลังแสดง':'แสดง')+'คะแนนเฉพาะเครื่องนี้ '+(online()?'':'<button id="cl">ล้างคะแนนเครื่องนี้</button>');const c=$('#cl');if(c)c.onclick=()=>{if(arm){ls('n1s',[]);arm=0;draw()}else{arm=1;c.textContent='กดอีกครั้งเพื่อล้าง';setTimeout(()=>{if(arm){arm=0;draw()}},4000)}}}};
+$('#td').onclick=()=>{today=!today;draw()};draw();boardT=setInterval(draw,5000)}
+
+/* คืนหน้าแรกเองเมื่อไม่มีคนเล่น 90 วินาที */
+['mousemove','mousedown','touchstart','wheel'].forEach(e=>document.addEventListener(e,()=>{last=Date.now()},{passive:true}));
+$('#idle button').onclick=()=>{last=Date.now();$('#idle').className=''};
+setInterval(()=>{const s=(Date.now()-last)/1000,on=(!!G||location.hash==='#now')&&s>90;$('#idle').className=on?'on':'';if(on){$('#idleN').textContent=`จะกลับหน้าแรกใน ${Math.max(0,Math.ceil(110-s))} วินาที`;if(s>110){$('#idle').className='';home()}}},500);
+route();flush();
+}
+</script></body></html>
