@@ -2,19 +2,19 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>N1 Hacker Challenge</title>
-<meta name="claude:search" content="เกมภารกิจไซเบอร์ 3 ด่านสำหรับ Open House เล่นจบในประมาณ 4 นาที มีระดับ Rookie และ Pro จับเวลาและจัดอันดับ ผู้เล่นจับผิดข้อความหลอกลวง เรียงความแข็งแรงของรหัสผ่าน และถอดรหัสเปิดหีบสมบัติ หน้าตาสีเขียวเหลือง Cybersecurity quiz game, capture the flag, kiosk.">
+<meta name="claude:search" content="เกมภารกิจไซเบอร์ 3 ด่านสำหรับ Open House เล่นจบในประมาณ 4 นาที มีระดับ Rookie และ Pro จับเวลาและจัดอันดับ ผู้เล่นจับผิดข้อความหลอกลวง เรียงความแข็งแรงของรหัสผ่าน และถอดรหัสเปิดหีบสมบัติ ธีมแฮกเกอร์หมวกขาว มีมาสคอตจิ้งจกใส่หมวกขาว หน้าตาสีเขียวเข้มและเหลือง Cybersecurity quiz game, capture the flag, kiosk.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--g:#1f6b52;--gd:#124536;--gl:#dcefe5;--y:#f2b632;--ink:#17231e;--mut:#4d5f57;--red:#b3261e;--line:#b9cfc4}
+:root{color-scheme:dark;--bg:#0c2119;--g:#1a4636;--gd:#081711;--gl:#1d4c3a;--y:#f2b632;--ink:#eff8f3;--mut:#abc9bb;--red:#ff9a88;--line:#37674f;--w:#fff;--on:#10281f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{font-size:17px}@media(min-width:1500px){html{font-size:21px}}
-body{margin:0;background:#fff;color:var(--ink);font:1rem/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:hidden}
 h1,h2,h3,button,.k{font-family:Kanit,Thonburi,sans-serif}h1,h2,h3,p{margin:0}h1,h2{line-height:1.15}h2{font-size:1.8rem;font-weight:600}
-button{font-size:1.05rem;font-weight:600;min-height:48px;padding:.6rem 1.2rem;border:2px solid var(--g);border-radius:12px;background:#fff;color:var(--gd);cursor:pointer}
+button{font-size:1.05rem;font-weight:600;min-height:48px;padding:.6rem 1.2rem;border:2px solid #4e9c7b;border-radius:12px;background:#15382b;color:var(--ink);cursor:pointer}
 button:hover{background:var(--gl)}button:disabled{opacity:.45;cursor:default}
 button.p{background:var(--y);border-color:var(--y);color:#241a00}button.p:hover{background:#ffca54}
-:focus-visible{outline:4px solid #1668d6;outline-offset:2px}
+:focus-visible{outline:4px solid #8ec5ff;outline-offset:2px}
 .mono{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .mut{color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,14 +28,14 @@ header button{background:transparent;color:#fff;border-color:#8dc0ab;padding:.3r
 main{padding:2rem 4vw 3rem}.wrap{max-width:1180px;margin:0 auto;display:grid;grid-gap:1.4rem}
 main.home{padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .hero{background:var(--g);color:#fff;padding:3vw 4vw;display:grid;align-content:center;justify-items:center;text-align:center}
-.hero svg{width:100%;max-width:560px}.hero h1{font-weight:800;font-size:3rem}
+.hero>svg{width:100%;max-width:680px}.hero h1{font-weight:800;font-size:3rem}
 .form{padding:3vw 4vw;display:grid;align-content:center;grid-gap:1.2rem}
 label{font:600 1.05rem Kanit,sans-serif;display:block;margin-bottom:.4rem}
 input{width:100%;font:1.2rem Sarabun,sans-serif;padding:.7rem 1rem;min-height:52px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
 .lv{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}
 .lv button{text-align:left;padding:1rem;line-height:1.35}.lv b{display:block;font-size:1.5rem}.lv span{font:1rem Sarabun,sans-serif}
 .lv button[aria-pressed=true]{background:var(--g);color:#fff}
-@media(max-width:760px){main.home{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:270px}.hero h1{font-size:2.1rem}header{grid-template-columns:auto 1fr auto;grid-gap:.5rem}header #steps{display:none}header #clock{text-align:right}}
+@media(max-width:760px){main.home{grid-template-columns:minmax(0,1fr)}.hero>svg{max-width:420px}.hero h1{font-size:2.1rem}header{grid-template-columns:auto 1fr auto;grid-gap:.5rem}header #steps{display:none}header #clock{text-align:right}}
 </style>
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-gap:2rem;align-items:start}.two>.wrap{margin:0;width:100%}.acts .task{display:grid;place-items:center}
@@ -87,7 +87,27 @@ ol.bd{list-style:none;margin:0;padding:0}ol.bd li{display:grid;grid-template-col
 #toast.on{visibility:visible}
 #idle{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,40,30,.88);color:#fff;display:none;place-items:center;text-align:center;z-index:9}#idle.on{display:grid}
 </style>
-<div id="app"><header><div class="k">N1 Hacker Challenge</div><div id="steps"></div><div id="clock" aria-label="เวลา"></div><button id="nav"></button></header><div id="keys"><span class="k">กุญแจที่ได้</span><button id="k1"></button><button id="k2"></button><span id="tm"></span></div><main id="m"></main></div>
+<style>
+/* ธีมหมวกขาว: สีขาว = สิ่งที่ต้องทำตอนนี้, สีเหลือง = ปุ่ม */
+header .k{display:grid;grid-template-columns:auto auto;align-items:center;grid-gap:.6rem;justify-content:start}header .k svg{width:2.5rem;display:block}
+header button{border-color:#8dc0ab}
+input{background:var(--gd);color:var(--ink);border-color:#4e9c7b}
+.lv button[aria-pressed=true],.task.now{background:var(--w);border-color:var(--w);color:var(--on)}
+.phone{background:#050f0b;border:2px solid var(--line)}.scr{color:#17231e}
+.say.bad{background:#5a2a22}.free{color:var(--ink)}.task{background:transparent}.task.ok{color:var(--ink)}
+.modal{background:#153a2c;border:2px solid #4e9c7b}.bar div i{background:#63d49e}.stamp{border-color:var(--y);color:var(--ink)}.fact b{color:var(--y)}
+.let .cur u{background:var(--w);border-color:var(--w)}.path .now,ol.bd li:first-child{color:#241a00}
+#toast{background:#b3261e}.mail .hit i{color:#4a3800}@media(max-width:760px){header .k{font-size:1.05rem;line-height:1.2}#clock:not(:empty){font-size:1.2rem}}@media(max-width:560px){#app header #steps:not(:empty)+#clock{min-width:5rem}.playing .k span{display:none}}
+.talk{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-gap:1.6rem;align-items:center;text-align:left;width:100%}.talk .clue{font-size:1.05rem;margin-bottom:.5rem}
+.bubble{background:var(--w);color:var(--on);border-radius:22px;padding:1.3rem 1.6rem;position:relative}.bubble::before{content:"";position:absolute;left:-18px;top:50%;margin-top:-13px;border:13px solid transparent;border-left:0;border-right:19px solid var(--w)}
+.intro .bubble h2{font-size:2.1rem;margin-bottom:.4rem}.intro .bubble p:last-child{font-size:1.25rem}
+.bit{display:block;width:100%}.modal .bit{width:130px;margin-bottom:-.4rem}
+.hat{display:grid;grid-template-columns:5rem minmax(0,1fr);grid-gap:1rem;align-items:center;background:var(--w);color:var(--on);border-radius:16px;padding:1rem 1.3rem;font-size:1.1rem}.hat b{display:block;font:600 1.4rem Kanit,sans-serif}
+.lids{animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{opacity:0}95%,98%{opacity:1}}
+.wave{animation:wave 1.4s ease-in-out infinite alternate;transform-origin:232px 236px}@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@media(max-width:560px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;grid-gap:1rem}.talk .bit{width:120px}.bubble::before{left:50%;top:-18px;margin:0 0 0 -13px;border:13px solid transparent;border-top:0;border-bottom:19px solid var(--w)}}
+</style>
+<div id="app"><header><div class="k"><svg viewBox="50 8 200 92" aria-hidden="true"><path d="M92 84q2-62 30-66 14-2 28 8 14-10 28-8 28 4 30 66z" fill="#fff"/><path d="M91 70q59 16 118 0l2 18q-61 14-122 0z" fill="#f2b632"/><ellipse cx="150" cy="88" rx="92" ry="11" fill="#fff"/></svg><span>N1 Hacker Challenge</span></div><div id="steps"></div><div id="clock" aria-label="เวลา"></div><button id="nav"></button></header><div id="keys"><span class="k">กุญแจที่ได้</span><button id="k1"></button><button id="k2"></button><span id="tm"></span></div><main id="m"></main></div>
 <div id="toast" role="status"></div><div id="modal" role="dialog" aria-modal="true"></div>
 <div id="idle"><div><h2>ยังเล่นอยู่ไหม?</h2><p id="idleN" style="font-size:1.3rem;margin:1rem"></p><button class="p">เล่นต่อ</button></div></div>
 <script>
@@ -149,11 +169,33 @@ async function top(level,today,under){
   return{rows:local(),net:false}}
 setInterval(flush,15000);
 
+/* ---------- น้องบิต จิ้งจกหมวกขาว: hi / think / oops / cheer ---------- */
+function bit(m){const G1='#86dcae',G2='#5fbf8f',H='#2f6fb0',H2='#24588e',up=m==='cheer',
+hand=(x,y)=>`<g fill="${G1}"><circle cx="${x}" cy="${y}" r="13"/><circle cx="${x-13}" cy="${y-9}" r="7"/><circle cx="${x}" cy="${y-16}" r="7"/><circle cx="${x+13}" cy="${y-9}" r="7"/></g>`,
+eye=(x,dx,dy)=>`<circle cx="${x}" cy="134" r="34" fill="${G1}"/><circle cx="${x}" cy="136" r="26" fill="#fff"/><circle cx="${x+dx}" cy="${137+dy}" r="17" fill="#14261f"/><circle cx="${x+dx-6}" cy="${130+dy}" r="6" fill="#fff"/><circle cx="${x+dx+6}" cy="${143+dy}" r="3" fill="#fff"/>`,
+glad=x=>`<circle cx="${x}" cy="134" r="34" fill="${G1}"/><path d="M${x-18} 142q18-26 36 0" fill="none" stroke="#14261f" stroke-width="7" stroke-linecap="round"/>`,
+d=m==='think'?[5,-7]:m==='oops'?[0,4]:[2,0];
+return`<svg class="bit" viewBox="0 0 300 330" role="img" aria-label="น้องบิต จิ้งจกหมวกขาว"><ellipse cx="150" cy="314" rx="104" ry="12" fill="#061510" opacity=".55"/>
+<path d="M205 290q62 6 66-34 2-28-22-28-18 0-18 16 0 10 10 11" fill="none" stroke="${G2}" stroke-width="17" stroke-linecap="round"/>
+<path d="M88 306q-8-96 28-112h68q36 16 28 112z" fill="${H}"/><path d="M172 194h12q36 16 28 112h-30q10-70-10-112z" fill="${H2}"/><path d="M98 208q52 34 104 0l-10-22h-84z" fill="${H2}"/>
+<ellipse cx="116" cy="308" rx="26" ry="12" fill="${G1}"/><ellipse cx="184" cy="308" rx="26" ry="12" fill="${G2}"/>
+${up?`<path d="M98 226Q60 214 52 176" fill="none" stroke="${H}" stroke-width="27" stroke-linecap="round"/><path d="M202 226q38-12 46-50" fill="none" stroke="${H2}" stroke-width="27" stroke-linecap="round"/>${hand(49,158)}${hand(251,158)}`:''}
+<path d="M54 152q0-64 96-64t96 64q0 56-96 56t-96-56z" fill="${G1}"/><path d="M60 174q22 24 90 24t90-24q-14 34-90 34t-90-34z" fill="${G2}"/>
+${up?glad(96)+glad(204):eye(96,...d)+eye(204,...d)+`<g class="lids" fill="${G2}"><circle cx="96" cy="136" r="27"/><circle cx="204" cy="136" r="27"/></g>`}
+<ellipse cx="76" cy="174" rx="13" ry="8" fill="#ff9f9f" opacity=".75"/><ellipse cx="224" cy="174" rx="13" ry="8" fill="#ff9f9f" opacity=".75"/><circle cx="143" cy="154" r="2.5" fill="#2b6b4d"/><circle cx="157" cy="154" r="2.5" fill="#2b6b4d"/>
+${up?'<path d="M122 168h56q-4 26-28 26t-28-26z" fill="#14261f"/><path d="M134 188q16-12 32 0-6 6-16 6t-16-6z" fill="#ff8c8c"/>':m==='oops'?'<path d="M128 182q8-10 15-2t15 0 14-2" fill="none" stroke="#14261f" stroke-width="5" stroke-linecap="round"/><path d="M246 96q14 20 0 26-14-6 0-26z" fill="#9fdcff"/>':m==='think'?'<path d="M140 180q10 5 20-2" fill="none" stroke="#14261f" stroke-width="5" stroke-linecap="round"/>':'<path d="M122 172q28 24 56 0" fill="none" stroke="#14261f" stroke-width="5" stroke-linecap="round"/>'}
+<g transform="rotate(${m==='oops'?-11:-4} 150 90)"><path d="M92 88q2-66 30-70 14-2 28 8 14-10 28-8 28 4 30 70z" fill="#fff"/><path d="M178 18q28 4 30 70h-26q6-46-4-70z" fill="#d9e6df"/><path d="M91 72q59 15 118 0l1 18q-60 13-120 0z" fill="#f2b632"/><path d="M46 92q104-22 208 0-10 20-104 20T46 92z" fill="#fff"/><path d="M50 98q100 18 200 0-16 14-100 14T50 98z" fill="#d9e6df"/></g>
+${up?'':`<path d="M92 232q-14 22 4 40" fill="none" stroke="${H}" stroke-width="25" stroke-linecap="round"/><path d="M84 236h132q8 0 8 8v52q0 8-8 8H84q-8 0-8-8v-52q0-8 8-8z" fill="#e4ede8"/><path d="M204 236h12q8 0 8 8v52q0 8-8 8h-24z" fill="#c3d2ca"/><path d="M150 250l18 6q0 24-18 34-18-10-18-34z" fill="#f2b632"/><path d="M142 270l6 7 11-13" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>${hand(80,284)}${m==='hi'?`<g class="wave"><path d="M208 234q34-4 44-30" fill="none" stroke="${H2}" stroke-width="25" stroke-linecap="round"/>${hand(256,192)}</g>`:`<path d="M208 232q14 22-4 40" fill="none" stroke="${H2}" stroke-width="25" stroke-linecap="round"/>${hand(220,284)}`}`}</svg>`}
+/* ฉากห้องปฏิบัติการ: จอ ตู้เซิร์ฟเวอร์ น้องบิต และหีบ */
+function scene(n,open,m){const bars=(x,y,a)=>a.map((w,i)=>`<path d="M${x+(i%3)*8} ${y+i*15}h${w}" stroke="${i%4===1?'#f2b632':'#63d49e'}" stroke-width="5" stroke-linecap="round" opacity=".75"/>`).join(''),
+put=(v,x,y,w,h)=>v.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+return`<svg viewBox="0 0 640 430" role="img" aria-label="น้องบิตกับหีบข้อมูล ปลดล็อกแล้ว ${n} จาก 3"><rect x="20" y="18" width="190" height="126" rx="12" fill="#0a1d16"/>${bars(40,44,[90,60,110,40,76,58])}<rect x="232" y="18" width="210" height="126" rx="12" fill="#0a1d16"/>${bars(254,44,[60,120,44,96,130,50])}<rect x="470" y="18" width="150" height="330" rx="10" fill="#0f2c21"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="484" y="${34+i*44}" width="122" height="32" rx="5" fill="#1d4c3a"/><circle cx="500" cy="${50+i*44}" r="5" fill="${i%3?'#63d49e':'#f2b632'}"/><path d="M520 ${50+i*44}h70" stroke="#37674f" stroke-width="5"/>`).join('')}<rect y="348" width="640" height="82" rx="14" fill="#123629"/>${put(chest(n,open),262,open?108:148,360,open?306:261)}${put(bit(m),0,112,282,310)}</svg>`}
+
 /* ---------- หีบสมบัติ ---------- */
 function chest(n,open){const lock=(x,i)=>i<n?`<g transform="translate(${x} 168)"><path d="M-10-6v-12a10 10 0 0 1 19-5" fill="none" stroke="#8dc0ab" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#48a37f"/><path d="M-8 8l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g>`:`<g transform="translate(${x} 168)"><path d="M-10-6v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9eeeb" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#e9eeeb"/><rect x="2" y="-6" width="15" height="28" rx="6" fill="#c5d0ca"/><circle cy="6" r="4.5" fill="#124536"/><path d="M0 6v8" stroke="#124536" stroke-width="4"/></g>`;
 const lid=`<g ${open?'transform="translate(0 -58) rotate(-7 60 140)"':''}><path d="M52 150v-40q0-56 60-56h176q60 0 60 56v40z" fill="#a8622f"/><path d="M270 54h18q60 0 60 56v40h-50v-40q0-48-28-56z" fill="#7e4520"/><path d="M112 54h176q30 0 46 14H66q16-14 46-14z" fill="#cc8347"/><path d="M96 56h26v94H96zM278 56h26v94h-26z" fill="#f2b632"/><path d="M52 136h296v14H52z" fill="#f2b632"/></g>`;
 const loot=open?`<path d="M70 160L20 10h360l-50 150z" fill="#ffe39a" opacity=".5"/><g fill="#ffd45e" stroke="#c98a10" stroke-width="3"><circle cx="110" cy="140" r="20"/><circle cx="150" cy="130" r="22"/><circle cx="200" cy="138" r="24"/><circle cx="246" cy="130" r="20"/><circle cx="288" cy="142" r="21"/></g><path d="M196 128V66" stroke="#fff" stroke-width="5"/><path d="M198 66h54l-12 15 12 15h-54z" fill="#48a37f"/>`:'';
-return`<svg viewBox="${open?'0 -50 400 340':'0 0 400 290'}" role="img" aria-label="หีบสมบัติ ปลดล็อกแล้ว ${n} จาก 3"><ellipse cx="205" cy="262" rx="180" ry="16" fill="#124536"/>${open?lid+loot:''}<rect x="58" y="146" width="284" height="114" rx="8" fill="#93522a"/><path d="M290 146h44q8 0 8 8v98q0 8-8 8h-44z" fill="#6f3b1b"/><path d="M58 184h284M58 222h284" stroke="#6f3b1b" stroke-width="4"/><path d="M96 146h26v114H96zM278 146h26v114h-26z" fill="#d99a1c"/>${open?'':lid}${[148,200,252].map(lock).join('')}</svg>`}
+return`<svg viewBox="${open?'0 -50 400 340':'0 0 400 290'}" role="img" aria-label="หีบสมบัติ ปลดล็อกแล้ว ${n} จาก 3"><ellipse cx="205" cy="262" rx="170" ry="15" fill="#061510" opacity=".55"/>${open?lid+loot:''}<rect x="58" y="146" width="284" height="114" rx="8" fill="#93522a"/><path d="M290 146h44q8 0 8 8v98q0 8-8 8h-44z" fill="#6f3b1b"/><path d="M58 184h284M58 222h284" stroke="#6f3b1b" stroke-width="4"/><path d="M96 146h26v114H96zM278 146h26v114h-26z" fill="#d99a1c"/>${open?'':lid}${[148,200,252].map(lock).join('')}</svg>`}
 
 /* ---------- เกม ---------- */
 let G=null,acc=0,run=0,last=Date.now(),keyH=null,mod=false,boardT=0;
@@ -165,20 +207,20 @@ const bad=()=>{G.pen++;toast('ยังไม่ใช่ +5 วินาที'
 const tick=()=>{if(G&&!G.done){$('#clock').textContent=fmt(total());const t=run?'กำลังจับเวลา':'เวลาหยุดอยู่ อ่านได้เลย';if($('#tm').textContent!==t)$('#tm').textContent=t}};setInterval(tick,100);
 function keys(){const on=!!G&&!G.done;$('#keys').className=on?'on':'';if(!on)return;[1,2].forEach(i=>{const b=$('#k'+i),h=G.rec[i];b.disabled=!h;b.textContent=h?`กุญแจ ${i}: ${G['k'+i]}`:`กุญแจ ${i}: ยังไม่ได้`;b.setAttribute('aria-label',h?`กุญแจ ${i} คือเลข ${G['k'+i]} กดดูด่าน ${i} อีกครั้ง`:`กุญแจ ${i} ยังไม่ได้`)})}
 /* หน้าต่างอ่าน: เวลาหยุดจนกว่าจะกดปุ่ม */
-function modal(html,btn,cb){const was=run>0;pause();mod=true;$('#modal').innerHTML=`<div class="modal">${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><button class="p" id="mx">${btn}</button></div>`;$('#modal').className='on';$('#mx').onclick=()=>{shut();if(was)go();if(cb)cb();tick()};$('#mx').focus();tick()}
+function modal(html,btn,cb,m){const was=run>0;pause();mod=true;$('#modal').innerHTML=`<div class="modal">${bit(m||"hi")}${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><button class="p" id="mx">${btn}</button></div>`;$('#modal').className='on';$('#mx').onclick=()=>{shut();if(was)go();if(cb)cb();tick()};$('#mx').focus();tick()}
 const shut=()=>{mod=false;$('#modal').className='';$('#modal').innerHTML=''};
-const oops=(h,cb)=>{G.pen++;modal(`<h2>ยังไม่ใช่ <span style="color:var(--red)">+5 วินาที</span></h2><p>${h}</p>`,'ลองใหม่',cb)};
+const oops=(h,cb)=>{G.pen++;modal(`<h2>ยังไม่ใช่ <span style="color:var(--red)">+5 วินาที</span></h2><p>${h}</p>`,'ลองใหม่',cb,'oops')};
 [1,2].forEach(i=>{$('#k'+i).onclick=()=>{if(mod||!G||!G.rec[i])return;modal(`<h2>ด่าน ${i} ผ่านแล้ว</h2><div class="got" style="width:100%">กุญแจ ${i} คือเลข<b>${G['k'+i]}</b></div><div style="width:100%;text-align:left">${G.rec[i]}</div>`,'กลับไปเล่นต่อ')}});
-function intro(h,p,demo,cb){pause();view(`<div class="wrap intro"><p class="clue">ด่าน ${G.m} จาก 3</p><h2>${h}</h2>${demo}<p>${p}</p><p class="free">อ่านก่อนได้เลย เวลายังไม่เดินจนกว่าจะกดเริ่ม</p><button class="p" id="nx">พร้อมแล้ว เริ่ม</button></div>`);$('#nx').onclick=cb;$('#nx').focus()}
+function intro(h,p,demo,cb){pause();view(`<div class="wrap intro"><div class="talk">${bit(G.m===1?"hi":"think")}<div class="bubble"><p class="clue">ด่าน ${G.m} จาก 3</p><h2>${h}</h2><p>${p}</p></div></div>${demo}<p class="free">อ่านก่อนได้เลย เวลายังไม่เดินจนกว่าจะกดเริ่ม</p><button class="p" id="nx">พร้อมแล้ว เริ่ม</button></div>`);$('#nx').onclick=cb;$('#nx').focus()}
 function view(html,cls){keyH=null;$('#toast').className='';shut();keys();setTimeout(tick,0);clearInterval(boardT);M.className=cls||'';M.innerHTML=html;window.scrollTo(0,0);
-  $('#steps').textContent=G&&!G.done?`ด่าน ${G.m} จาก 3 · ${G.name}`:'';if(!G||G.done)$('#clock').textContent='';
+  $('#app').className=G&&!G.done?'playing':'';$('#steps').textContent=G&&!G.done?`ด่าน ${G.m} จาก 3 · ${G.name}`:'';if(!G||G.done)$('#clock').textContent='';
   $('#nav').textContent=G?'ออก':location.hash==='#board'||location.hash==='#now'?'กลับหน้าเกม':'ดูอันดับ'}
-$('#nav').onclick=()=>{if(mod)return;if(G&&!G.done){modal('<h2>ออกจากเกมไหม?</h2><button id="bye">ออก เริ่มใหม่</button>','เล่นต่อ');$('#bye').onclick=home;return}if(G)return home();if(location.hash==='#board'||location.hash==='#now')location.hash='';else location.hash='board'};
+$('#nav').onclick=()=>{if(mod)return;if(G&&!G.done){modal('<h2>ออกจากเกมไหม?</h2><button id="bye">ออก เริ่มใหม่</button>','เล่นต่อ',null,'oops');$('#bye').onclick=home;return}if(G)return home();if(location.hash==='#board'||location.hash==='#now')location.hash='';else location.hash='board'};
 window.addEventListener('hashchange',()=>{if(G&&!G.done&&location.hash!=='#board')return;route()});
 const route=()=>location.hash==='#board'?board():location.hash==='#now'?now():home();
 
 function home(){G=null;acc=run=0;if(location.hash==='#board'||location.hash==='#now')location.hash='';let lv='';
-view(`<section class="hero">${chest(0)}<h1>ภารกิจกู้ภัยไซเบอร์ 3 ขั้น</h1><p style="font-size:1.2rem;margin-top:.6rem">ผ่าน 3 ด่าน ปลด 3 ล็อก เปิดหีบให้เร็วที่สุด</p></section>
+view(`<section class="hero">${scene(0,false,"hi")}<h1>ภารกิจกู้ภัยไซเบอร์ 3 ขั้น</h1><p style="font-size:1.2rem;margin-top:.6rem">แฮกเกอร์หมวกดำล็อกหีบข้อมูลของโรงเรียนไว้<br>สวมหมวกขาว แล้วไปช่วยน้องบิตเปิดคืนมา</p></section>
 <section class="form"><div><label for="nm">ชื่อเล่น</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"><p class="mut">ชื่อนี้จะขึ้นบนกระดานอันดับ</p></div>
 <div><label>เลือกระดับ</label><div class="lv"><button data-l="r" aria-pressed="false"><b>Rookie</b><span>ม.ต้น หรือยังไม่มีพื้นฐาน</span></button><button data-l="p" aria-pressed="false"><b>Pro</b><span>ปวช. หรือมีพื้นฐานคอม</span></button></div></div>
 <button class="p" id="st" disabled style="min-height:64px;font-size:1.4rem">เริ่มภารกิจ</button><p class="free">ไม่ต้องรีบอ่าน เวลาหยุดให้ทุกครั้งที่มีคำอธิบาย</p><button id="nw">ดูสถานการณ์ไซเบอร์ตอนนี้</button></section>`,'home');$('#nw').onclick=()=>{location.hash='now'};
@@ -187,7 +229,7 @@ $('#nm').oninput=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!
 $$('.lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.l;$$('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));ok()});
 $('#st').onclick=()=>{const k1=1+rnd(4),k2=1+rnd(4);G={name:$('#nm').value.trim(),lv,m:1,pen:0,k1,k2,rec:{}};lv==='r'?sms():mail()}}
 
-function cleared(n,clue,html){pause();G.rec[n]=html;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;padding:1.5rem">${chest(n)}</div><div class="wrap"><h2>ผ่านด่าน ${n} แล้ว</h2><div class="got">ได้กุญแจ ${n} คือเลข<b>${clue}</b>เก็บไว้ให้ด้านบนแล้ว ไม่ต้องจำ</div>${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><div><button class="p" id="nx">ไปด่าน ${n+1}</button></div><p class="mut" style="font-size:.95rem">เรียนต่อในวิชา ${SUBJ[n-1]}</p></div></div>`);
+function cleared(n,clue,html){pause();G.rec[n]=html;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;overflow:hidden">${scene(n,false,"cheer")}</div><div class="wrap"><h2>ผ่านด่าน ${n} แล้ว</h2><div class="got">ได้กุญแจ ${n} คือเลข<b>${clue}</b>เก็บไว้ให้ด้านบนแล้ว ไม่ต้องจำ</div>${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><div><button class="p" id="nx">ไปด่าน ${n+1}</button></div><p class="mut" style="font-size:.95rem">เรียนต่อในวิชา ${SUBJ[n-1]}</p></div></div>`);
 $('#nx').onclick=()=>{G.m=n+1;n===1?pw():code()};$('#nx').focus()}
 
 function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,3).concat(shuf(SMS.filter(s=>!s.s)).slice(0,2)));let i=0,good=0;
@@ -226,7 +268,7 @@ $$('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;if(t){x.disabled=tr
 
 function crack(w,c,key){let n=0,tries=0;const ans=c.split('').map(()=>''),lock=ans.map(()=>false),cur=()=>ans.indexOf('');
 const eg=wheel(3,'D');
-intro(G.lv==='p'?'ได้ข้อความใหม่แล้ว ถอดด้วยวงล้อ':'ถอดรหัสด้วยวงล้อ','1. หมุนวงล้อให้ตรงกับกุญแจ 1 + กุญแจ 2<br>2. ดูตัววงนอก แล้วพิมพ์ตัววงใน',`<svg class="wheel" style="max-width:300px" viewBox="0 0 400 400" role="img" aria-label="ตัวอย่างวงล้อเลข 3 ตัว D วงนอกตรงกับ A วงใน">${eg}</svg><p class="task">ตัวอย่าง: วงนอก <b>D</b> ตรงกับวงใน <b>A</b> ให้พิมพ์ <b>A</b></p>`,()=>{
+intro(G.lv==='p'?'ได้ข้อความใหม่แล้ว ถอดด้วยวงล้อ':'ถอดรหัสด้วยวงล้อ','1. หมุนวงล้อให้ตรงกับกุญแจ 1 + กุญแจ 2<br>2. ดูตัววงนอก แล้วพิมพ์ตัววงใน',`<svg class="wheel" style="max-width:230px" viewBox="0 0 400 400" role="img" aria-label="ตัวอย่างวงล้อเลข 3 ตัว D วงนอกตรงกับ A วงใน">${eg}</svg><p class="task">ตัวอย่าง: วงนอก <b>D</b> ตรงกับวงใน <b>A</b> ให้พิมพ์ <b>A</b></p>`,()=>{
 view(`<div class="wrap two"><div class="wrap" style="grid-gap:.8rem"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="วงล้อถอดรหัส"></svg><div class="turn"><button id="dn" aria-label="ลดเลข">−</button><span class="k">หมุนวงล้อ</span><button id="up" aria-label="เพิ่มเลข">+</button></div></div>
 <div class="wrap" style="grid-gap:1rem"><div class="task" id="s1"></div><div class="task" id="s2"></div><div class="let" id="let"></div><div>${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div class="row">${r.split('').map(k=>k==='<'?'<button class="bk" data-k="<" aria-label="ลบ">ลบ</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div><div class="acts"><button class="p" id="ck">เปิดหีบ</button><button id="hint">ขอคำใบ้ (+5 วินาที)</button></div></div></div>`);go();
 const draw=()=>{const i=cur(),ok=n===key;$('.wheel').innerHTML=wheel(n,c[i]);
@@ -238,7 +280,7 @@ const give=()=>{const j=lock.indexOf(false);if(j<0)return'';ans[j]=w[j];lock[j]=
 $('#dn').onclick=()=>{n=(n+25)%26;draw()};$('#up').onclick=()=>{n=(n+1)%26;draw()};
 $$('[data-k]').forEach(b=>b.onclick=()=>type(b.dataset.k));
 const fix=()=>{n=key;draw();return`วงล้อต้องอยู่ที่ ${G.k1} + ${G.k2} = <b>${key}</b><br>หมุนให้แล้ว ลองอ่านตัววงในใหม่`};
-$('#hint').onclick=()=>{G.pen++;modal(`<h2>คำใบ้</h2><p>${n!==key?fix():give()}</p>`,'เล่นต่อ')};
+$('#hint').onclick=()=>{G.pen++;modal(`<h2>คำใบ้</h2><p>${n!==key?fix():give()}</p>`,'เล่นต่อ',null,'think')};
 $('#ck').onclick=()=>{const a=ans.join('');if(a===w)return finish(w);tries++;let h;
 if(n!==key)h=fix();else if(a===caesar(c,key))h='อ่านสลับวง<br>ให้หาตัวที่ <b>วงนอก</b> แล้วพิมพ์ตัว <b>วงใน</b>';else h=`ถูก ${ans.filter((x,j)=>x===w[j]).length} จาก ${w.length} ตัว เก็บตัวที่ถูกไว้ให้แล้ว<br>แก้เฉพาะช่องที่ว่าง`;
 ans.forEach((x,j)=>{if(x===w[j])lock[j]=true;else ans[j]=''});if(tries>1&&lock.indexOf(false)>=0)h+='<br>'+give();draw();oops(h)};
@@ -246,8 +288,8 @@ keyH=e=>{if(mod||e.metaKey||e.ctrlKey||e.altKey)return;const m=/^Key([A-Z])$/.ex
 document.addEventListener('keydown',e=>{last=Date.now();if(keyH)keyH(e)});
 
 function finish(w){pause();const ms=Math.round(total());G.done=true;const r=G.lv==='r',lv=G.lv,me=G;
-view(`<div class="wrap two"><div style="background:var(--g);color:#fff;border-radius:20px;padding:1.5rem;text-align:center">${chest(3,true)}<p class="fin">${fmt(ms)}</p><p style="font-size:1.2rem;margin-top:.6rem">${esc(G.name)} · ${r?'Rookie':'Pro'}${G.pen?` · รวมโทษ ${G.pen*5} วินาที`:' · ไม่พลาดเลย'}</p><p id="rk" class="k" style="font-size:1.6rem;margin-top:.4rem">&nbsp;</p></div>
-<div class="wrap"><h2>เปิดหีบสำเร็จ คำลับคือ ${w}</h2><div class="stamp">โชว์หน้านี้ให้พี่ประจำด่าน<br>รับแสตมป์สีเขียว 1 ดวง</div><h3>เส้นทางเรียนต่อสายนี้</h3><div class="path">${r?'<div class="now">ม.3</div><div>ปวช.</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>':'<div class="now">ปวช.3</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>'}</div><h3>งานที่ใช้ทักษะแบบวันนี้</h3><ul><li><b>SOC Analyst</b> เฝ้าระวังและวิเคราะห์ภัยไซเบอร์</li><li><b>Penetration Tester</b> ทดสอบเจาะระบบโดยได้รับอนุญาต</li><li><b>Network Administrator</b> ดูแลเครือข่ายขององค์กร</li></ul><p class="mut">เรียนเรื่องนี้ต่อในวิชา ${SUBJ[2]}</p><div class="acts"><button class="p" id="nx">คนต่อไป</button><button id="nw">สถานการณ์ไซเบอร์ตอนนี้</button></div></div></div>`);
+view(`<div class="wrap two"><div style="background:var(--g);color:#fff;border-radius:20px;padding-bottom:1.5rem;overflow:hidden;text-align:center">${scene(3,true,"cheer")}<p class="fin" style="margin-top:1rem">${fmt(ms)}</p><p style="font-size:1.2rem;margin-top:.6rem">${esc(G.name)} · ${r?'Rookie':'Pro'}${G.pen?` · รวมโทษ ${G.pen*5} วินาที`:' · ไม่พลาดเลย'}</p><p id="rk" class="k" style="font-size:1.6rem;margin-top:.4rem">&nbsp;</p></div>
+<div class="wrap"><h2>เปิดหีบสำเร็จ คำลับคือ ${w}</h2><div class="hat"><svg viewBox="50 8 200 96" aria-hidden="true"><path d="M92 84q2-62 30-66 14-2 28 8 14-10 28-8 28 4 30 66z" fill="#cfe3d8"/><path d="M91 70q59 16 118 0l2 18q-61 14-122 0z" fill="#f2b632"/><ellipse cx="150" cy="90" rx="92" ry="11" fill="#cfe3d8"/></svg><div><b>คุณคือแฮกเกอร์หมวกขาวแล้ว</b>ใช้ทักษะเพื่อปกป้อง และขออนุญาตก่อนทดสอบเสมอ</div></div><div class="stamp">โชว์หน้านี้ให้พี่ประจำด่าน<br>รับแสตมป์สีเขียว 1 ดวง</div><h3>เส้นทางเรียนต่อสายนี้</h3><div class="path">${r?'<div class="now">ม.3</div><div>ปวช.</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>':'<div class="now">ปวช.3</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>'}</div><h3>งานที่ใช้ทักษะแบบวันนี้</h3><ul><li><b>SOC Analyst</b> เฝ้าระวังและวิเคราะห์ภัยไซเบอร์</li><li><b>Penetration Tester</b> ทดสอบเจาะระบบโดยได้รับอนุญาต</li><li><b>Network Administrator</b> ดูแลเครือข่ายขององค์กร</li></ul><p class="mut">เรียนเรื่องนี้ต่อในวิชา ${SUBJ[2]}</p><div class="acts"><button class="p" id="nx">คนต่อไป</button><button id="nw">สถานการณ์ไซเบอร์ตอนนี้</button></div></div></div>`);
 $('#nx').onclick=home;$('#nw').onclick=()=>{location.hash='now'};
 save({id:uuid(),name:G.name,level:lv,ms,created_at:new Date().toISOString()}).then(()=>top(lv,true,ms)).then(t=>{if(G===me&&$('#rk'))$('#rk').textContent=(t.net?'อันดับวันนี้: ':'อันดับเครื่องนี้วันนี้: ')+(t.rows.length+1)})}
 
@@ -258,7 +300,7 @@ view(`<div class="wrap"><h1 style="font-size:2.4rem">ภัยไซเบอร
 <p class="mut" style="font-size:.85rem">ที่มา: สกมช. ม.ค.-ต.ค. 2569 (3,520 เหตุการณ์ เป็นการศึกษา 1,208) · ศูนย์ ACSC ตำรวจ ม.ค.-เม.ย. 2569 (121,921 คดี 7.48 พันล้านบาท หารเฉลี่ย 120 วัน) · Verizon DBIR 2026</p></div>`)}
 
 function board(){G=null;acc=run=0;let today=true,arm=0;
-view(`<div class="wrap" style="max-width:1400px"><div style="display:grid;grid-template-columns:1fr auto;grid-gap:1rem;align-items:center"><h1 style="font-size:2.6rem">เปิดหีบเร็วที่สุด</h1><button id="td"></button></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><section><h2>Rookie</h2><ol class="bd" id="br"></ol></section><section><h2>Pro</h2><ol class="bd" id="bp"></ol></section></div><div class="mut" id="src"></div></div>`);
+view(`<div class="wrap" style="max-width:1400px"><div style="display:grid;grid-template-columns:1fr auto;grid-gap:1rem;align-items:center"><div style="display:grid;grid-template-columns:110px minmax(0,1fr);grid-gap:1rem;align-items:center">${bit("cheer")}<h1 style="font-size:2.6rem">หมวกขาวมือไวที่สุด</h1></div><button id="td"></button></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><section><h2>Rookie</h2><ol class="bd" id="br"></ol></section><section><h2>Pro</h2><ol class="bd" id="bp"></ol></section></div><div class="mut" id="src"></div></div>`);
 const draw=async()=>{const t=today;const[a,b]=await Promise.all([top('r',t),top('p',t)]);if(!$('#br')||t!==today)return;
 [['#br',a],['#bp',b]].forEach(([q,d])=>{$(q).innerHTML=d.rows.slice(0,10).map((s,i)=>`<li><span>${i+1}</span><span>${esc(s.name)}</span><span>${fmt(+s.ms)}</span></li>`).join('')||'<p class="mut" style="padding:1rem 0">ยังไม่มีใครเปิดหีบได้ มาเป็นคนแรกกัน</p>'});
 $('#td').textContent=today?'ดูทุกวัน':'ดูเฉพาะวันนี้';
