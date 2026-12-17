@@ -79,6 +79,9 @@ input{width:100%;font:1.2rem Sarabun,sans-serif;padding:.7rem 1rem;min-height:52
 .site{display:grid;grid-template-columns:2.8rem minmax(0,1fr) auto;grid-gap:1rem;align-items:center;padding:.85rem 0;border-bottom:2px solid var(--line)}.site>i{font:800 1.5rem/2.8rem Kanit,sans-serif;background:var(--y);color:#241a00;border-radius:50%;text-align:center;height:2.8rem}.site b{font:600 1.3rem Kanit,sans-serif}.site p{font-size:1.05rem}.site code{color:var(--mut);font-size:.95rem}.site a{display:none;background:var(--g);color:#fff;border-radius:10px;padding:.65rem 1rem;font:600 1rem Kanit,sans-serif;text-decoration:none}
 .more{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}
 @media(max-width:860px){.lrn{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.scan{display:none}.site a{display:block}}
+.pw button.ok{background:#1f4a2c;border-color:#5cc46a;opacity:1}.pw button.no{border-color:#ff9a88}.pw .no em{background:#ff9a88;color:#2a0d08}.pw .ok em{background:#5cc46a;color:#06210d}
+.pw .ok em{width:auto;padding:0 .6rem;border-radius:1.1rem}
+.res{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-gap:.4rem;text-align:left}.res li{display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;grid-gap:.6rem;align-items:center;padding:.5rem .9rem;border-radius:10px;background:#5a2a22}.res .y{background:#1f4a2c}.res b{font:600 1.05rem Kanit,sans-serif;color:#ff9a88}.res .y b{color:#5cc46a}
 .task{border-radius:12px;padding:.8rem 1.1rem;font:600 1.25rem Kanit,sans-serif;background:#fff;border:2px solid var(--line);color:var(--mut)}.task.now{background:var(--gd);border-color:var(--gd);color:#fff}.task.ok{background:var(--gl);border-color:var(--gl);color:var(--gd)}
 .let .ok u{background:var(--gl);border-color:var(--g)}
 .turn{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;grid-gap:1rem}.turn button{font-size:1.5rem;min-width:64px}
@@ -108,7 +111,7 @@ input{background:var(--gd);color:var(--ink);border-color:#4b8f55}
 .talk{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-gap:1.6rem;align-items:center;text-align:left;width:100%}
 .bubble{background:var(--w);color:var(--on);border-radius:22px;padding:1.2rem 1.6rem;position:relative}.bubble::before{content:"";position:absolute;left:-18px;top:50%;margin-top:-13px;border:13px solid transparent;border-left:0;border-right:19px solid var(--w)}
 .intro .bubble h2{font-size:2rem;margin:.4rem 0}.intro .bubble p{font-size:1.2rem}.bubble .quip{font-family:Kanit,sans-serif;color:#9a5600}
-.chr{display:block;width:100%}.modal .chr{width:130px;margin-bottom:-.4rem}.modal .quip{font:600 1.15rem Kanit,sans-serif;color:var(--gr)}
+.chr{display:block;width:100%}.modal{padding:1.2rem 1.6rem;grid-gap:.7rem}.modal .chr{width:88px;margin-bottom:-.4rem}.modal .quip{font:600 1.15rem Kanit,sans-serif;color:var(--gr)}
 .duo{display:grid;grid-template-columns:72px minmax(0,1fr);grid-gap:.8rem;align-items:center;background:#1d232b;border-radius:14px;padding:.7rem 1rem;font-size:1.08rem}
 @media(max-width:760px){header .k{font-size:1.05rem;line-height:1.2}.hero h1{font-size:2.1rem}.hero h1 span{font-size:3.3rem}}
 @media(max-width:560px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;grid-gap:1rem}.talk .chr{width:120px}.bubble::before{left:50%;top:-18px;margin:0 0 0 -13px;border:13px solid transparent;border-top:0;border-bottom:19px solid var(--w)}}
@@ -249,13 +252,15 @@ b.className='hit';n++;$('#c').textContent=`เจอแล้ว ${n} จาก 
 function pw(){const pro=G.lv==='p';let set;
 if(pro){set=PWP[rnd(PWP.length)].map(([c,n,t])=>{const s=Math.pow(CS[c][0],n)/1e10;return{t,d:`${CS[c][1]}<br>ยาว ${n} ตัว = ${CS[c][0]}<sup>${n}</sup> แบบ`,s,l:dur(s)}}).sort((a,b)=>a.s-b.s);const mx=Math.log(set[3].s+1);set.forEach(x=>x.w=Math.max(3,Math.log(x.s+1)/mx*100))}
 else set=PWR[rnd(PWR.length)].map(([t,d,l,w])=>({t,d,l,w}));
-const mix=shuf(set);let pick=[],tries=0;
+const mix=shuf(set);let pick=[null,null,null,null],lock=[0,0,0,0],wrong=[],tries=0;
 intro('รหัสไหนโดนเดาได้ก่อน?',pro?'กดเรียงจากเดาง่ายไปยาก<br>ยิ่งมีจำนวนแบบเยอะ ยิ่งเดานาน':'กดเรียงจากเดาง่ายไปยาก','<div class="acts" aria-hidden="true"><div class="task now">1 ง่ายสุด</div><div class="task">2</div><div class="task">3</div><div class="task">4 ยากสุด</div></div>',()=>{
 view(`<div class="wrap two"><div class="pw">${mix.map((p,i)=>`<button data-i="${i}"><span class="mono">${esc(p.t)}</span><small>${p.d}</small></button>`).join('')}</div><div class="wrap"><h2>เรียงจากเดาง่ายไปยาก</h2><div class="task now" id="ask"></div><div><button class="p" id="ck" disabled>ตรวจคำตอบ</button></div><p class="mut">กดรหัสเดิมซ้ำเพื่อยกเลิก</p></div></div>`);go();
-const draw=()=>{$$('.pw button').forEach(b=>{const k=pick.indexOf(+b.dataset.i),e=b.querySelector('em');if(e)e.remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<em>${k+1}</em>`)});$('#ck').disabled=pick.length<4;$('#ask').textContent=['กดอันที่เดาง่ายที่สุด','กดอันที่ง่ายรองลงมา','กดอันดับ 3','กดอันที่เดายากที่สุด','ครบแล้ว กดตรวจคำตอบ'][pick.length]};draw();
-$$('.pw button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);k>=0?pick.splice(k,1):pick.push(i);draw()});
-$('#ck').onclick=()=>{const ok=pick.filter((x,i)=>mix[x]===set[i]).length;
-if(ok<4){tries++;oops(`ถูกตำแหน่ง ${ok} จาก 4<br>${pro?(tries<2?'ใบ้: ดูความยาวด้วย ไม่ใช่แค่ความซับซ้อน':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b><br>ยากสุดคือ <b class="mono">${esc(set[3].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
+const draw=()=>{const nx=pick.indexOf(null);$$('.pw button').forEach(b=>{const i=+b.dataset.i,k=pick.indexOf(i),e=b.querySelector('em');if(e)e.remove();const ok=k>=0&&lock[k],no=k<0&&wrong.indexOf(i)>=0;b.className=ok?'ok':no?'no':'';b.disabled=!!ok;if(k>=0||no)b.insertAdjacentHTML('beforeend',`<em>${no?'✗':ok?'✓ '+(k+1):k+1}</em>`)});$('#ck').disabled=nx>=0;$('#ask').textContent=nx<0?'ครบแล้ว กดตรวจคำตอบ':['อันดับ 1: กดอันที่เดาง่ายที่สุด','อันดับ 2: กดอันที่ง่ายรองลงมา','อันดับ 3: กดอันที่ค่อนข้างยาก','อันดับ 4: กดอันที่เดายากที่สุด'][nx]};draw();
+$$('.pw button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);if(k>=0){if(!lock[k])pick[k]=null}else{const n=pick.indexOf(null);if(n>=0)pick[n]=i}draw()});
+$('#ck').onclick=()=>{const good=pick.map((x,i)=>mix[x]===set[i]),ok=good.filter(Boolean).length;
+if(ok<4){tries++;const rows=pick.map((x,i)=>`<li class="${good[i]?'y':''}"><span>${i+1}</span><span class="mono">${esc(mix[x].t)}</span><b>${good[i]?'✓ ถูก':'✗ ผิด'}</b></li>`).join('');
+wrong=pick.filter((x,i)=>!good[i]);lock=good;pick=pick.map((x,i)=>good[i]?x:null);draw();
+oops(`ถูก ${ok} จาก 4 อันดับ</p><ol class="res">${rows}</ol><p>${ok?'อันที่ถูกล็อกไว้ให้แล้ว แก้เฉพาะอันที่ผิด<br>':''}${pro?(tries<2?'ใบ้: ดูความยาวด้วย ไม่ใช่แค่ความซับซ้อน':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
 cleared(2,G.k2,`<p style="font-size:1.15rem"><b>${pro?'รหัสยาว ชนะรหัสซับซ้อนที่สั้นได้':'ยิ่งยาว ยิ่งเดายาก'}</b></p><div>${set.map(p=>`<div class="bar"><span class="mono">${esc(p.t)}</span> <b>${p.l}</b><div><i style="width:${p.w}%"></i></div></div>`).join('')}</div><p class="mut" style="font-size:.9rem">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที แท่งไม่ตามสัดส่วนจริง</p>`)}})}
 
 function wheel(n,cur){const P=(i,r)=>{const a=(i*360/26-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
