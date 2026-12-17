@@ -50,7 +50,7 @@ input{width:100%;font:1.2rem Sarabun,sans-serif;padding:.7rem 1rem;min-height:52
 .mail button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font:1.05rem/1.5 Sarabun,sans-serif;padding:.7rem 1rem;overflow-wrap:anywhere;opacity:1}
 .mail button:last-child{border:0}.mail i{font-style:normal;color:var(--mut);margin-right:.5em}
 .mail .hit{background:var(--y);color:#241a00;font-weight:700}.mail .miss{color:var(--mut);text-decoration:line-through}
-.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.8rem}
+.pw{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:.8rem}
 .pw button{min-height:104px;text-align:left;position:relative;padding-right:3.4rem}.pw .mono{display:block;font-size:1.15rem;font-weight:700}.pw small{font:.95rem Sarabun,sans-serif}
 .pw em{position:absolute;right:.7rem;top:.7rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--y);color:#241a00;font-style:normal;display:grid;place-items:center}
 @media(max-width:560px){.pw{grid-template-columns:minmax(0,1fr)}}
@@ -143,8 +143,7 @@ const SMS=[
 {f:'ดูดวงแม่นมาก',t:'ดูดวงฟรี! โหลดไฟล์ duang.apk จากลิงก์นี้ แล้วกดอนุญาตให้ควบคุมหน้าจอ',s:1,w:'แอปนอก Store ที่ขอควบคุมหน้าจอ อาจดูดเงินจากมือถือได้'},
 {f:'มรรคทายก',t:'พรุ่งนี้ตักบาตร 7 โมงเช้า ที่ศาลาหลังเดิมนะครับ',s:0,w:'แจ้งนัดธรรมดา ไม่มีลิงก์ ไม่ขอเงินหรือรหัส'},
 {f:'แม่',t:'วันอาทิตย์ไปทำบุญที่วัดกันนะ แม่เตรียมปิ่นโตไว้แล้ว',s:0,w:'ข้อความทั่วไป ไม่ได้ขอเงิน รหัส หรือให้กดลิงก์'},
-{f:'กลุ่มจิตอาสา',t:'เสาร์นี้มาช่วยกวาดลานวัด 8 โมงเช้า เจอกันหน้าประตูวัด',s:0,w:'นัดเจอกันที่วัดจริง ไม่มีอะไรให้กดหรือให้กรอก'},
-{f:'DemoBank',t:'รหัส OTP ของคุณคือ 482913 ห้ามบอกผู้อื่น (คุณเพิ่งกดขอรหัสเองในแอป)',s:0,w:'เรากดขอเอง และข้อความไม่ได้ให้ส่งรหัสต่อ ถ้าไม่ได้กดขอ แปลว่ามีคนพยายามเข้าบัญชี'}];
+{f:'กลุ่มจิตอาสา',t:'เสาร์นี้มาช่วยกวาดลานวัด 8 โมงเช้า เจอกันหน้าประตูวัด',s:0,w:'นัดเจอกันที่วัดจริง ไม่มีอะไรให้กดหรือให้กรอก'}];
 const MAIL=[
 {d:'wat-demo.example',r:[['จาก','ระบบบริจาควัดเดโม <donate@wat-dem0.example>','ตัว o ใน demo ถูกแทนด้วยเลข 0 เป็นโดเมนเลียนแบบ'],['ตอบกลับไปที่','wat.donate@freemail.test','Reply-To เป็นอีเมลฟรี ไม่ใช่ของวัด'],['ถึง','luangpi@wat-demo.example'],['เรื่อง','สรุปยอดบริจาคประจำเดือน'],['','นมัสการหลวงพี่'],['','รายงานของเดือนนี้อยู่ในไฟล์แนบ'],['ไฟล์แนบ','ยอดบริจาค.xlsx.exe','นามสกุลจริงคือ .exe เป็นโปรแกรม ไม่ใช่ Excel'],['','ฝ่ายการเงิน วัดเดโม']]},
 {d:'cloudbox.example',r:[['จาก','CloudBox Backup <noreply@cloudbox.example>'],['ตอบกลับไปที่','cloudbox-help@freemail.test','ผู้ส่งดูถูกต้อง แต่คำตอบจะไปอีเมลฟรี ที่อยู่ผู้ส่งปลอมแปลงได้'],['ถึง','luangpi@wat-demo.example'],['เรื่อง','Backup ของท่านไม่สำเร็จ'],['','นมัสการหลวงพี่'],['','ใส่รหัสผ่านภายใน 30 นาที มิฉะนั้นข้อมูลทั้งหมดจะหาย','ขู่และเร่งเวลา เพื่อไม่ให้เรามีเวลาคิด'],['ลิงก์','https://cloudbox.example.restore-login.test/','อ่านโดเมนจากด้านขวา โดเมนจริงคือ restore-login.test'],['','ทีมงาน CloudBox']]},
@@ -155,9 +154,9 @@ const PWR=[
 [['password','คำยอดฮิต','โดนตั้งแต่ครั้งแรกๆ',2],['WatDemo2569','ชื่อวัด + ปี','ไม่ถึง 1 วินาที',6],['W4!zp&7R',L8,'ประมาณ 8 วัน',52],['candle-robot-river-lemon-moon',W5,'ประมาณ 90 ปี',100]],
 [['qwerty','แถวบนคีย์บอร์ด','โดนตั้งแต่ครั้งแรกๆ',2],['Somchai2551','ชื่อ + ปีเกิด','ไม่ถึง 1 วินาที',6],['h$3Vn@8e',L8,'ประมาณ 8 วัน',52],['turtle-laptop-rice-comet-bell',W5,'ประมาณ 90 ปี',100]]];
 const CS={n:[10,'ตัวเลข 0-9'],l:[26,'a-z'],ln:[36,'a-z และ 0-9'],a:[62,'a-z A-Z 0-9'],x:[95,'ทุกแบบ รวมอักขระพิเศษ']};
-const PWP=[[['l',8,'qhzmwtke'],['n',12,'730518264905'],['x',8,'k9#Tq2!x'],['l',12,'vbxqjmzrtwhd']],[['n',10,'5082917364'],['ln',8,'x7qk2mz9'],['a',9,'Rt6Yq0ZbW'],['l',13,'mzqxvjwktrhdb']],[['l',9,'zkwqvhtxm'],['n',14,'40719365820147'],['x',8,'W4!zp&7R'],['a',10,'h8QzT2mVx5']]];
-const dur=s=>s<60?Math.round(s)+' วินาที':s<3600?Math.round(s/60)+' นาที':s<86400?Math.round(s/3600)+' ชั่วโมง':s<31536e3?Math.round(s/86400)+' วัน':(s/31536e3).toFixed(1)+' ปี';
-const WORD={r:['BACKUP','SERVER','ROUTER','LAPTOP','SECURE'],p:['FIREWALL','NETWORK','GATEWAY','MALWARE','RESTORE']};
+const PWP=[[['n',8,'40719365'],['l',8,'qhzmwtke'],['l',12,'vbxqjmzrtwhd']],[['n',6,'508291'],['ln',8,'x7qk2mz9'],['a',10,'h8QzT2mVx5']],[['n',8,'73051826'],['l',9,'zkwqvhtxm'],['l',13,'mzqxvjwktrhdb']]];
+const dur=s=>s<1?'ไม่ถึง 1 วินาที':s<60?Math.round(s)+' วินาที':s<3600?Math.round(s/60)+' นาที':s<86400?Math.round(s/3600)+' ชั่วโมง':s<31536e3?Math.round(s/86400)+' วัน':(s/31536e3).toFixed(1)+' ปี';
+const WORD={r:['SAFE','WIFI','DATA','CODE','FILE'],p:['LINUX','LOGIN','VIRUS','PROXY','CLOUD']};
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const caesar=(w,n)=>w.split('').map(c=>AZ[(AZ.indexOf(c)+n+26)%26]).join('');
 const SUBJ=['31908-2012 วิเคราะห์ความมั่นคงปลอดภัยระบบเครือข่ายและคอมพิวเตอร์','31908-2011 การบริหารจัดการความมั่นคงปลอดภัยเครือข่ายคอมพิวเตอร์','31908-2010 การทดสอบความมั่นคงปลอดภัยระบบคอมพิวเตอร์และเครือข่าย'];
@@ -236,35 +235,35 @@ view(`<section class="hero">${scene(0)}<h1>ได้โปรดอย่า<br>
 const ok=()=>{$('#st').disabled=!(lv&&$('#nm').value.trim())};
 $('#nm').oninput=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!$('#st').disabled)$('#st').click()};
 $$('.lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.l;$$('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));ok()});
-$('#st').onclick=()=>{const k1=1+rnd(4),k2=1+rnd(4);G={name:$('#nm').value.trim(),lv,m:1,pen:0,k1,k2,rec:{}};lv==='r'?sms():mail()}}
+$('#st').onclick=()=>{const k1=1+rnd(3),k2=1+rnd(3);G={name:$('#nm').value.trim(),lv,m:1,pen:0,k1,k2,rec:{}};lv==='r'?sms():mail()}}
 
 function cleared(n,clue,html){pause();G.rec[n]=html;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;overflow:hidden">${scene(n)}<p class="k" style="padding:1rem;text-align:center;font-size:1.25rem;color:var(--y)">${n===1?"“สาธุ โยมตาไวมาก”":"“อาตมาจะเปลี่ยนรหัสเดี๋ยวนี้”"}</p></div><div class="wrap"><h2>ผ่านด่าน ${n} แล้ว</h2><div class="got">ได้กุญแจ ${n} คือเลข<b>${clue}</b>เก็บไว้ให้ด้านบนแล้ว ไม่ต้องจำ</div>${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><div><button class="p" id="nx">ไปด่าน ${n+1}</button></div><p class="mut" style="font-size:.95rem">เรียนต่อในวิชา ${SUBJ[n-1]}</p></div></div>`);
 $('#nx').onclick=()=>{G.m=n+1;n===1?pw():code()};$('#nx').focus()}
 
-function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,3).concat(shuf(SMS.filter(s=>!s.s)).slice(0,2)));let i=0,good=0;
+function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,2).concat(shuf(SMS.filter(s=>!s.s)).slice(0,1)));let i=0,good=0;
 const show=()=>{const s=q[i];view(`<div class="wrap two"><div class="phone"><div class="scr"><div class="from">${esc(s.f)}</div><div class="bub">${esc(s.t)}</div></div></div><div class="wrap"><h2>ข้อความนี้จริงหรือหลอก?</h2><p class="mut">ข้อความที่ ${i+1} จาก ${q.length}</p><div class="big"><button data-a="0">ของจริง</button><button data-a="1">หลอกลวง</button></div><div id="o"></div></div></div>`);go();
 $$('[data-a]').forEach(b=>b.onclick=()=>{pause();const r=+b.dataset.a===s.s;r?good++:bad();$$('[data-a]').forEach(x=>x.disabled=true);
 $('#o').innerHTML=`<div class="say${r?'':' bad'}"><b>${r?'ถูกต้อง':'พลาดแล้ว'} ข้อความนี้${s.s?'หลอกลวง':'ปกติ'}</b>${esc(s.w)}</div><p class="mut" style="margin-top:.6rem">เวลาหยุดอยู่ อ่านได้เลย</p><p style="margin-top:.6rem"><button class="p" id="nx">${i<q.length-1?'ข้อความต่อไป':'ไปต่อ'}</button></p>`;
-$('#nx').onclick=()=>{++i<q.length?show():cleared(1,G.k1,`<p style="font-size:1.15rem">ตอบถูก ${good} จาก ${q.length} ข้อ<br>เร่งให้รีบ ขอเงิน ขอรหัส ลิงก์แปลก = หยุดก่อน</p>`)};$('#nx').focus()})};intro('ข้อความไหนหลอกลวง?','อ่านข้อความ 5 อัน แล้วกดว่าจริงหรือหลอก','',show)}
+$('#nx').onclick=()=>{++i<q.length?show():cleared(1,G.k1,`<p style="font-size:1.15rem">ตอบถูก ${good} จาก ${q.length} ข้อ<br>เร่งให้รีบ ขอเงิน ขอรหัส ลิงก์แปลก = หยุดก่อน</p>`)};$('#nx').focus()})};intro('ข้อความไหนหลอกลวง?','อ่านข้อความ 3 อัน แล้วกดว่าจริงหรือหลอก<br>ใบ้: เร่งให้รีบ ขอเงิน ขอรหัส มีลิงก์แปลก = หลอก','',show)}
 
-function mail(){const c=MAIL[rnd(MAIL.length)];let n=0;
-intro('อีเมลนี้มีพิรุธ 3 จุด','กดบรรทัดที่ดูผิดปกติให้ครบ 3 จุด<br>ดูที่อยู่อีเมล ลิงก์ ไฟล์แนบ และสิ่งที่เขาขอ','',()=>{view(`<div class="wrap two"><div class="mail">${c.r.map((r,i)=>`<button data-i="${i}">${r[0]?`<i>${r[0]}:</i>`:''}${esc(r[1])}</button>`).join('')}</div><div class="wrap"><h2>หาจุดผิดปกติ 3 จุด</h2><p style="font-size:1.15rem">กดบรรทัดที่น่าสงสัย<br>เว็บจริงขององค์กรนี้คือ <b class="mono">${c.d}</b></p><p class="k" id="c" style="font-size:1.4rem">เจอแล้ว 0 จาก 3</p><div id="o" class="wrap" style="grid-gap:.7rem"></div></div></div>`);go();
+function mail(){const m0=MAIL[rnd(MAIL.length)],c={d:m0.d,r:m0.r.filter(r=>r[0]||r[2])};let n=0;
+intro('อีเมลนี้มีพิรุธ 3 จุด','กดบรรทัดที่ดูผิดปกติให้ครบ 3 จุด<br>ดูที่อยู่อีเมล ลิงก์ ไฟล์แนบ และสิ่งที่เขาขอ','',()=>{view(`<div class="wrap two"><div class="mail">${c.r.map((r,i)=>`<button data-i="${i}">${r[0]?`<i>${r[0]}:</i>`:''}${esc(r[1])}</button>`).join('')}</div><div class="wrap"><h2>หาจุดผิดปกติ 3 จุด</h2><p style="font-size:1.15rem">กดบรรทัดที่น่าสงสัย<br>เว็บจริงขององค์กรนี้คือ <b class="mono">${c.d}</b></p><p class="free">ใบ้: ดูที่อยู่อีเมล ลิงก์ ไฟล์แนบ และสิ่งที่เขาขอ</p><p class="k" id="c" style="font-size:1.4rem">เจอแล้ว 0 จาก 3</p><div id="o" class="wrap" style="grid-gap:.7rem"></div></div></div>`);go();
 $$('.mail button').forEach(b=>b.onclick=()=>{const r=c.r[b.dataset.i];b.disabled=true;if(!r[2]){b.className='miss';return bad()}
 b.className='hit';n++;$('#c').textContent=`เจอแล้ว ${n} จาก 3`;if(n===3){pause();$$('.mail button').forEach(x=>x.disabled=true);$('#o').innerHTML=c.r.filter(x=>x[2]).map(x=>`<div class="say">${esc(x[2])}</div>`).join('')+'<p class="mut">เวลาหยุดอยู่ อ่านได้เลย</p><p><button class="p" id="nx">ไปต่อ</button></p>';$('#nx').onclick=()=>cleared(1,G.k1,'<p style="font-size:1.15rem">เช็กทุกครั้ง: ผู้ส่ง Reply-To ลิงก์ ไฟล์แนบ</p>');$('#nx').focus()}})})}
 
 function pw(){const pro=G.lv==='p';let set;
-if(pro){set=PWP[rnd(PWP.length)].map(([c,n,t])=>{const s=Math.pow(CS[c][0],n)/1e10;return{t,d:`${CS[c][1]}<br>ยาว ${n} ตัว = ${CS[c][0]}<sup>${n}</sup> แบบ`,s,l:dur(s)}}).sort((a,b)=>a.s-b.s);const mx=Math.log(set[3].s+1);set.forEach(x=>x.w=Math.max(3,Math.log(x.s+1)/mx*100))}
-else set=PWR[rnd(PWR.length)].map(([t,d,l,w])=>({t,d,l,w}));
-const mix=shuf(set);let pick=[null,null,null,null],lock=[0,0,0,0],wrong=[],tries=0;
-intro('รหัสไหนโดนเดาได้ก่อน?',pro?'กดเรียงจากเดาง่ายไปยาก<br>ยิ่งมีจำนวนแบบเยอะ ยิ่งเดานาน':'กดเรียงจากเดาง่ายไปยาก','<div class="acts" aria-hidden="true"><div class="task now">1 ง่ายสุด</div><div class="task">2</div><div class="task">3</div><div class="task">4 ยากสุด</div></div>',()=>{
+if(pro){set=PWP[rnd(PWP.length)].map(([c,n,t])=>{const s=Math.pow(CS[c][0],n)/1e10;return{t,d:`${CS[c][1]}<br>ยาว ${n} ตัว = ${CS[c][0]}<sup>${n}</sup> แบบ`,s,l:dur(s)}}).sort((a,b)=>a.s-b.s);const mx=Math.log(set[2].s+1);set.forEach(x=>x.w=Math.max(3,Math.log(x.s+1)/mx*100))}
+else set=PWR[rnd(PWR.length)].filter((q,i)=>i!==2).map(([t,d,l,w])=>({t,d,l,w}));
+const mix=shuf(set);let pick=[null,null,null],lock=[0,0,0],wrong=[],tries=0;
+intro('รหัสไหนโดนเดาได้ก่อน?',pro?'กดเรียงจากเดาง่ายไปยาก<br>ใบ้: ยิ่งยาว ยิ่งมีหลายแบบ ยิ่งเดานาน':'กดเรียงจากเดาง่ายไปยาก<br>ใบ้: รหัสที่คนใช้บ่อยโดนก่อน รหัสยาวๆ โดนทีหลัง','<div class="acts" aria-hidden="true"><div class="task now">1 ง่ายสุด</div><div class="task">2 กลาง</div><div class="task">3 ยากสุด</div></div>',()=>{
 view(`<div class="wrap two"><div class="pw">${mix.map((p,i)=>`<button data-i="${i}"><span class="mono">${esc(p.t)}</span><small>${p.d}</small></button>`).join('')}</div><div class="wrap"><h2>เรียงจากเดาง่ายไปยาก</h2><div class="task now" id="ask"></div><div><button class="p" id="ck" disabled>ตรวจคำตอบ</button></div><p class="mut">กดรหัสเดิมซ้ำเพื่อยกเลิก</p></div></div>`);go();
-const draw=()=>{const nx=pick.indexOf(null);$$('.pw button').forEach(b=>{const i=+b.dataset.i,k=pick.indexOf(i),e=b.querySelector('em');if(e)e.remove();const ok=k>=0&&lock[k],no=k<0&&wrong.indexOf(i)>=0;b.className=ok?'ok':no?'no':'';b.disabled=!!ok;if(k>=0||no)b.insertAdjacentHTML('beforeend',`<em>${no?'✗':ok?'✓ '+(k+1):k+1}</em>`)});$('#ck').disabled=nx>=0;$('#ask').textContent=nx<0?'ครบแล้ว กดตรวจคำตอบ':['อันดับ 1: กดอันที่เดาง่ายที่สุด','อันดับ 2: กดอันที่ง่ายรองลงมา','อันดับ 3: กดอันที่ค่อนข้างยาก','อันดับ 4: กดอันที่เดายากที่สุด'][nx]};draw();
+const draw=()=>{const nx=pick.indexOf(null);$$('.pw button').forEach(b=>{const i=+b.dataset.i,k=pick.indexOf(i),e=b.querySelector('em');if(e)e.remove();const ok=k>=0&&lock[k],no=k<0&&wrong.indexOf(i)>=0;b.className=ok?'ok':no?'no':'';b.disabled=!!ok;if(k>=0||no)b.insertAdjacentHTML('beforeend',`<em>${no?'✗':ok?'✓ '+(k+1):k+1}</em>`)});$('#ck').disabled=nx>=0;$('#ask').textContent=nx<0?'ครบแล้ว กดตรวจคำตอบ':['อันดับ 1: กดอันที่เดาง่ายที่สุด','อันดับ 2: กดอันที่อยู่ตรงกลาง','อันดับ 3: กดอันที่เดายากที่สุด'][nx]};draw();
 $$('.pw button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);if(k>=0){if(!lock[k])pick[k]=null}else{const n=pick.indexOf(null);if(n>=0)pick[n]=i}draw()});
 $('#ck').onclick=()=>{const good=pick.map((x,i)=>mix[x]===set[i]),ok=good.filter(Boolean).length;
-if(ok<4){tries++;const rows=pick.map((x,i)=>`<li class="${good[i]?'y':''}"><span>${i+1}</span><span class="mono">${esc(mix[x].t)}</span><b>${good[i]?'✓ ถูก':'✗ ผิด'}</b></li>`).join('');
+if(ok<3){tries++;const rows=pick.map((x,i)=>`<li class="${good[i]?'y':''}"><span>${i+1}</span><span class="mono">${esc(mix[x].t)}</span><b>${good[i]?'✓ ถูก':'✗ ผิด'}</b></li>`).join('');
 wrong=pick.filter((x,i)=>!good[i]);lock=good;pick=pick.map((x,i)=>good[i]?x:null);draw();
-oops(`ถูก ${ok} จาก 4 อันดับ</p><ol class="res">${rows}</ol><p>${ok?'อันที่ถูกล็อกไว้ให้แล้ว แก้เฉพาะอันที่ผิด<br>':''}${pro?(tries<2?'ใบ้: ดูความยาวด้วย ไม่ใช่แค่ความซับซ้อน':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
-cleared(2,G.k2,`<p style="font-size:1.15rem"><b>${pro?'รหัสยาว ชนะรหัสซับซ้อนที่สั้นได้':'ยิ่งยาว ยิ่งเดายาก'}</b></p><div>${set.map(p=>`<div class="bar"><span class="mono">${esc(p.t)}</span> <b>${p.l}</b><div><i style="width:${p.w}%"></i></div></div>`).join('')}</div><p class="mut" style="font-size:.9rem">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที แท่งไม่ตามสัดส่วนจริง</p>`)}})}
+oops(`ถูก ${ok} จาก 3 อันดับ</p><ol class="res">${rows}</ol><p>${ok?'อันที่ถูกล็อกไว้ให้แล้ว แก้เฉพาะอันที่ผิด<br>':''}${pro?(tries<2?'ใบ้: ตัวเลขล้วนและสั้น เดาง่ายสุด ยาวสุด เดายากสุด':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
+cleared(2,G.k2,`<p style="font-size:1.15rem"><b>ยิ่งยาว ยิ่งเดายาก</b></p><div>${set.map(p=>`<div class="bar"><span class="mono">${esc(p.t)}</span> <b>${p.l}</b><div><i style="width:${p.w}%"></i></div></div>`).join('')}</div><p class="mut" style="font-size:.9rem">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที แท่งไม่ตามสัดส่วนจริง</p>`)}})}
 
 function wheel(n,cur){const P=(i,r)=>{const a=(i*360/26-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
 for(let i=0;i<26;i++){const a=P(i,172),b=P(i,130),on=AZ[i]===cur,[lx,ly]=P(i+.5,196),[mx,my]=P(i+.5,106);
@@ -285,7 +284,7 @@ let shown=false;
 intro(G.lv==='p'?'ชั้นที่สอง: ถอดด้วยวงล้อ':'ถอดรหัสด้วยวงล้อ','ตัวอักษรทุกตัวถูก<b>เลื่อนไปเท่าๆ กัน</b> แค่เลื่อนกลับก็อ่านออก',how(),()=>{
 view(`<div class="wrap two"><div class="wrap" style="grid-gap:.8rem"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="วงล้อถอดรหัส"></svg><p class="k" style="text-align:center"><b>วงนอก</b> = ตัวลับ &nbsp; <b>วงใน</b> = คำตอบ</p><div class="turn"><button id="dn" aria-label="ลดเลข">−</button><span class="k">หมุนวงล้อ</span><button id="up" aria-label="เพิ่มเลข">+</button></div></div>
 <div class="wrap" style="grid-gap:1rem"><div class="task" id="s1"></div><div class="task" id="s2"></div><div class="let" id="let"></div><div>${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div class="row">${r.split('').map(k=>k==='<'?'<button class="bk" data-k="<" aria-label="ลบ">ลบ</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div><div class="acts"><button class="p" id="ck">เปิดกล่อง</button><button id="hint">ขอคำใบ้ (+5 วินาที)</button><button id="how">ดูวิธีทำ (ฟรี)</button></div></div></div>`);go();
-const draw=()=>{const ok=n===key;if(ok&&!shown){shown=true;if(G.lv==='r'){ans[0]=w[0];lock[0]=true}}const i=cur();$('.wheel').innerHTML=wheel(n,c[i]);
+const draw=()=>{const ok=n===key;if(ok&&!shown){shown=true;ans[0]=w[0];lock[0]=true}const i=cur();$('.wheel').innerHTML=wheel(n,c[i]);
 $('#s1').className='task '+(ok?'ok':'now');$('#s1').textContent=ok?`วงล้อถูกแล้ว ${G.k1} + ${G.k2} = ${key}`:`กด + หรือ − ให้เลขกลางวงล้อ = ${G.k1} + ${G.k2}`;
 $('#s2').className='task'+(ok?' now':'');$('#s2').innerHTML=i<0?'ครบแล้ว กดเปิดกล่อง':(ok&&i===1&&lock[0]?`ทำตัวแรกให้ดูแล้ว ${c[0]} → ${w[0]}<br>`:'')+`หา <b>${c[i]}</b> ที่วงนอก แล้วพิมพ์ตัวที่ติดกันในวงใน`;
 $('#let').innerHTML=c.split('').map((x,j)=>`<div class="${j===i?'cur':lock[j]?'ok':''}"><span>${x}</span><u>${ans[j]}</u></div>`).join('');$('#ck').disabled=i>=0};
