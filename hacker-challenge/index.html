@@ -177,6 +177,11 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;min-height:72px}
 .wd{display:grid;grid-auto-flow:column;justify-content:center;grid-gap:.8rem}.wd div{background:#fff;color:#17231e;border:3px solid #b9cfc4;border-radius:14px;padding:.45rem .7rem;text-align:center;opacity:.45;min-width:5.6rem;display:grid;justify-items:center;align-content:center}.wd svg{width:3.4rem;height:3.4rem;display:block}.wd b{font:800 2.2rem/1.15 Kanit,sans-serif}.wd .cu{opacity:1;border-color:#e07b00;box-shadow:0 0 0 5px #f2b632}.wd .dn{opacity:1;background:#f2b632;border-color:#f2b632}
 .ab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-gap:.5rem}.ab button{padding:0;min-height:64px;font:800 1.9rem Kanit,sans-serif;background:#1f7a45;border:0;color:#fff;border-radius:12px}.ab button:hover{background:#27935a}
 #toast{top:10px}.pro .got .pl,.pro .modal .pl{grid-template-columns:repeat(2,minmax(0,1fr))}.insp .ln>div{width:100%}.sl .insp{width:175px!important}.sl .insp .ln{font-size:1rem}
+/* พระเครื่อง */
+.amu{display:block}.pa{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:.9rem;align-items:center;width:100%}.pa .amu{width:auto;height:4.2rem}.got .pa .amu,.modal .pa .amu{height:9rem}.got .pa .pl,.modal .pa .pl{grid-template-columns:repeat(2,minmax(0,1fr))}.got .amu{animation:glo 1.2s ease-out}@keyframes glo{from{opacity:0}}
+.map .am2{display:grid;grid-auto-flow:column;justify-content:center;grid-gap:.3rem;margin:.25rem 0}.map .amu{width:auto;height:3.4rem}
+@media(max-height:800px){.pa .amu{height:3.3rem}.got .pa .amu,.modal .pa .amu{height:7rem}.map .amu{height:2.7rem}}
+@media(min-width:1500px) and (max-height:1080px){.sheet .pa .amu{height:3.5rem}}@media(max-width:560px){.pro .pa{grid-template-columns:minmax(0,1fr);justify-items:center}}
 /* คำใบ้บรรทัดเดียว */
 .tip1{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-gap:.8rem;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:.45rem .5rem .45rem 1.1rem;min-height:4.2rem}.tip1.m{grid-template-columns:minmax(0,1fr) auto auto}.tip1 p{font:600 1.15rem/1.4 Kanit,sans-serif;color:var(--mut)}.tip1.h{border-color:var(--y)}.tip1.h p{color:var(--ink)}.tip1 button{font-size:1rem;min-height:46px;padding:.3rem .9rem}
 /* แฮกเกอร์กับแว่นขยาย */
@@ -242,14 +247,16 @@ const PWP=[
 const WORD={r:[['SAFE','ปลอดภัย'],['LOCK','ล็อก'],['CODE','รหัส'],['SAVE','บันทึก'],['WIFI','ไวไฟ'],['GAME','เกม']],p:[['SECURE','ปลอดภัย'],['BACKUP','สำรองข้อมูล'],['ROUTER','เราเตอร์'],['LAPTOP','โน้ตบุ๊ก'],['SERVER','เครื่องแม่ข่าย']]};
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const SY=[['ดาว','#f2b632','M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'],['หัวใจ','#d9363e','M20 35C4 23 4 8 13 8c4 0 7 4 7 6 0-2 3-6 7-6 9 0 9 15-7 27z'],['พระจันทร์','#5b6ee1','M27 4a16 16 0 1 0 9 22A14 14 0 0 1 27 4z'],['พระอาทิตย์','#ef7d1a','M20 1l3 8 7-5-1 9 9-1-6 7 7 5-9 2 3 8-8-3-2 8-5-7-7 5 1-9-9 1 5-7-6-5 8-2-3-8 8 3z'],['เมฆ','#6fb7e8','M11 32a8 8 0 0 1 0-16 10 10 0 0 1 19-1 8.500 8.500 0 0 1 0 17z'],['หยดน้ำ','#1f8fd6','M20 3q13 16 13 22a13 13 0 0 1-26 0q0-6 13-22z'],['สายฟ้า','#8a46c9','M23 2L8 23h10l-3 15 17-22H21z'],['บ้าน','#2c8a4b','M20 4l17 15h-5v16H8V19H3z']];
+/* พระเครื่องเลี่ยมทอง 0 = พิมพ์สี่เหลี่ยม, 1 = พิมพ์ทรงซุ้ม (วาดแบบเรียบง่าย ไม่ได้อิงองค์จริง) */
+const amu=i=>`<svg class="amu" viewBox="0 0 100 136" role="img" aria-label="พระเครื่ององค์ที่ ${i+1}"><circle cx="50" cy="10" r="7" fill="none" stroke="#c98d10" stroke-width="5"/>${i?'<path d="M50 16q38 16 38 56v46q0 14-14 14H26q-14 0-14-14V72q0-40 38-56z" fill="#f2b632" stroke="#9a6a08" stroke-width="2.500"/><path d="M50 26q29 14 29 48v42q0 7-7 7H28q-7 0-7-7V74q0-34 29-48z" fill="#b9784a"/>':'<rect x="12" y="17" width="76" height="115" rx="12" fill="#f2b632" stroke="#9a6a08" stroke-width="2.500"/><rect x="21" y="26" width="58" height="97" rx="5" fill="#efe3c6"/><path d="M28 118V66q0-34 22-34t22 34v52" fill="none" stroke="#c9b285" stroke-width="4"/>'}<g fill="${i?'#f0c08e':'#b89a62'}"><path d="M50 37l4 8h-8z"/><ellipse cx="50" cy="52" rx="7.500" ry="9"/><path d="M47 59h6v6h-6z"/><path d="M50 63q15 0 17 10l3 18q-5 3-8 0l-3-12v13H41V79l-3 12q-3 3-8 0l3-18q2-10 17-10z"/><path d="M27 98q0-8 12-8h22q12 0 12 8 0 5-9 5H36q-9 0-9-5z"/><path d="M33 106h34v4H33zM29 113h42v5H29z"/></g></svg>`;
 const pic=i=>`<svg viewBox="0 0 40 40" role="img" aria-label="${SY[i][0]}"><path d="${SY[i][2]}" fill="${SY[i][1]}" stroke="#17231e" stroke-width="2" stroke-linejoin="round"/></svg>`;
 /* ง่าย = รูปภาพ, ยาก = เลขฐานสอง (ASCII) ของตัวอักษรนั้น */
 const bits=l=>('0'+l.charCodeAt(0).toString(2)).slice(-8);
 const sym=k=>G.lv==='r'?pic(k.s):`<span class="bin"><small>${bits(k.l).slice(0,3)}</small>${bits(k.l).slice(3)}</span>`;
 function lock(){const[w,m]=WORD[G.lv][rnd(WORD[G.lv].length)],L=shuf(w.split('').filter((l,i)=>w.indexOf(l)===i)),X=shuf(AZ.split('').filter(l=>w.indexOf(l)<0)).slice(0,8-L.length),S=shuf([0,1,2,3,4,5,6,7]),h=Math.ceil(L.length/2);
 const a=shuf(L.slice(0,h).concat(X.slice(0,4-h))),b=shuf(L.slice(h).concat(X.slice(4-h)));G.w=w;G.mean=m;G.pl=[a,b].map((p,i)=>p.map((l,j)=>({l,s:S[i*4+j]})))}
-const plate=(i,t)=>`<div class="pl">${G.pl[i].map(k=>`<${t||'div'} class="kc" data-l="${k.l}">${sym(k)}<s>=</s>${k.l}</${t||'div'}>`).join('')}</div>`;
-const map=n=>`<div class="map">${[['จับของปลอม','ได้แผ่นกุญแจ 1'],['เดารหัสผ่าน','ได้แผ่นกุญแจ 2'],['เปิดหีบ','ใช้กุญแจ 2 แผ่น']].map((x,i)=>`<div class="${i+1<n?'ok':i+1===n?'nw':''}">${i+1<n?'✓ ':`ด่าน ${i+1}<br>`}${x[0]}<small>${x[1]}</small></div>`).join('<i>›</i>')}</div>`;
+const plate=(i,t)=>`<div class="pa">${amu(i)}<div class="pl">${G.pl[i].map(k=>`<${t||'div'} class="kc" data-l="${k.l}">${sym(k)}<s>=</s>${k.l}</${t||'div'}>`).join('')}</div></div>`;
+const map=n=>`<div class="map">${[['จับของปลอม','ได้พระองค์ที่ 1',[0]],['เดารหัสผ่าน','ได้พระองค์ที่ 2',[1]],['เปิดหีบ','ใช้พระ 2 องค์',[0,1]]].map((x,i)=>`<div class="${i+1<n?'ok':i+1===n?'nw':''}">${i+1<n?'✓ ':`ด่าน ${i+1}<br>`}${x[0]}<span class="am2">${x[2].map(amu).join('')}</span><small>${x[1]}</small></div>`).join('<i>›</i>')}</div>`;
 const SUBJ=['31908-2012 วิเคราะห์ความมั่นคงปลอดภัยระบบเครือข่ายและคอมพิวเตอร์','31908-2011 การบริหารจัดการความมั่นคงปลอดภัยเครือข่ายคอมพิวเตอร์','31908-2010 การทดสอบความมั่นคงปลอดภัยระบบคอมพิวเตอร์และเครือข่าย'];
 
 /* ---------- คะแนน ---------- */
@@ -292,12 +299,12 @@ const total=()=>elapsed()+(G?G.pen*5000:0);
 let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',1300)};
 const bad=()=>{G.pen++;toast('ยังไม่ใช่ +5 วินาที')};
 const tick=()=>{if(G&&!G.done){$('#clock').textContent=fmt(total());const t=run?'':'หยุดเวลา';if($('#tm').textContent!==t)$('#tm').textContent=t}};setInterval(tick,100);
-const NM=['จับของปลอม','เดารหัสผ่าน','เปิดหีบ'];function keys(){const on=!!G&&!G.done;$('#keys').className=on?'on':'';$('#hd').className=on?'play':'';$('#app').className=G&&G.lv==='p'?'pro':'';if(!on){$('#tm').textContent='';return}[1,2,3].forEach(i=>{const b=$('#k'+i),h=G.rec[i],now=G.m===i&&!h;b.className=h?'got1':now?'now':'';if(i<3)b.disabled=!h;b.innerHTML=h?`<div>✓ <s>แผ่นกุญแจ</s> ${i}</div>`:`<div>${now?'ด่าน ':''}${i}${now?`<s>: ${NM[i-1]}</s>`:''}</div>`;b.setAttribute('aria-label',h?`แผ่นกุญแจ ${i} กดดูอีกครั้ง`:`ด่าน ${i} ${NM[i-1]}`)})}
+const NM=['จับของปลอม','เดารหัสผ่าน','เปิดหีบ'];function keys(){const on=!!G&&!G.done;$('#keys').className=on?'on':'';$('#hd').className=on?'play':'';$('#app').className=G&&G.lv==='p'?'pro':'';if(!on){$('#tm').textContent='';return}[1,2,3].forEach(i=>{const b=$('#k'+i),h=G.rec[i],now=G.m===i&&!h;b.className=h?'got1':now?'now':'';if(i<3)b.disabled=!h;b.innerHTML=h?`<div>✓ <s>พระองค์ที่</s> ${i}</div>`:`<div>${now?'ด่าน ':''}${i}${now?`<s>: ${NM[i-1]}</s>`:''}</div>`;b.setAttribute('aria-label',h?`พระเครื่ององค์ที่ ${i} กดดูอีกครั้ง`:`ด่าน ${i} ${NM[i-1]}`)})}
 /* หน้าต่างอ่าน: เวลาหยุดจนกว่าจะกดปุ่ม */
 function modal(html,btn,cb){const was=run>0;pause();mod=true;$('#modal').innerHTML=`<div class="modal">${html}<button class="p wide" id="mx">${btn}</button></div>`;$('#modal').className='on';$('#mx').onclick=()=>{shut();if(was)go();if(cb)cb();tick()};$('#mx').focus();tick()}
 const shut=()=>{mod=false;$('#modal').className='';$('#modal').innerHTML=''};
 const oops=(h,cb)=>{G.pen++;modal(`<h2>ยังไม่ใช่ <span style="color:var(--red)">+5 วินาที</span></h2><p>${h}</p>`,'ลองใหม่',cb)};
-[1,2].forEach(i=>{$('#k'+i).onclick=()=>{if(mod||!G||!G.rec[i])return;modal(`<h2>แผ่นกุญแจ ${i}</h2>${plate(i-1)}<p>${G.rec[i]}</p>`,'กลับไปเล่นต่อ')}});
+[1,2].forEach(i=>{$('#k'+i).onclick=()=>{if(mod||!G||!G.rec[i])return;modal(`<h2>พระเครื่ององค์ที่ ${i}</h2><p>ด้านหลังสลักไว้ว่า</p>${plate(i-1)}<p>${G.rec[i]}</p>`,'กลับไปเล่นต่อ')}});
 function intro(h,p,demo,cb){pause();view(`<div class="wrap intro"><h2>${h}</h2><p>${p}</p><div id="sl" style="width:100%"></div><p class="skipw"><button class="txt skip">ข้ามตัวอย่าง เริ่มเลย</button></p></div>`);$('.skip').onclick=cb;slides($('#sl'),demo,'เริ่มเล่น ›',cb)}
 function view(html,cls){keyH=null;$('#toast').className='';shut();keys();setTimeout(tick,0);clearInterval(boardT);M.className=cls||'';M.innerHTML=html;window.scrollTo(0,0);
   if(!G||G.done)$('#clock').textContent='';
@@ -316,7 +323,7 @@ $('#nm').oninput=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!
 $$('.lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.l;$$('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));ok()});
 $('#st').onclick=()=>{G={name:$('#nm').value.trim(),lv,m:1,pen:0,rec:{}};lock();lv==='r'?sms():mail()}}
 
-function cleared(n,les){pause();G.rec[n]=les;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;padding:1.5rem">${chest(n)}</div><div class="wrap"><h2 class="ask">ผ่านด่าน ${n} แล้ว!</h2><div class="got">ได้แผ่นกุญแจ ${n} จาก 2 แผ่น${plate(n-1)}</div><p class="less">${les}</p>${map(n+1)}<button class="p wide" id="nx">${n===1?'ไปด่าน 2 เอาอีกแผ่น ›':'ไปด่าน 3 เปิดหีบ ›'}</button></div></div>`);
+function cleared(n,les){pause();G.rec[n]=les;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;padding:1.5rem">${chest(n)}</div><div class="wrap"><h2 class="ask">ผ่านด่าน ${n} แล้ว!</h2><div class="got">ได้พระเครื่ององค์ที่ ${n} จาก 2 องค์${plate(n-1)}</div><p class="less">${les}</p>${map(n+1)}<button class="p wide" id="nx">${n===1?'ไปด่าน 2 รับอีกองค์ ›':'ไปด่าน 3 เปิดหีบ ›'}</button></div></div>`);
 $('#nx').onclick=()=>{G.m=n+1;n===1?pw():code()};$('#nx').focus()}
 
 /* ---------- ตัวอย่างแบบสไลด์ กดถัดไปเอง [คำอธิบาย, ภาพ] ---------- */
@@ -332,7 +339,7 @@ pw:()=>[['คนร้ายจะลองเดารหัสที่ง่�
 ['กดอันที่เดาง่ายที่สุดก่อน','<div class="rows"><div class="b mono">somo-2<span></span></div><div class="b mono yel">0000<i>1</i></div><div class="b mono">kluai-bin-dai<span></span></div></div>'],
 ['แล้วกดอันที่ง่ายรองลงมา จนครบ','<div class="rows"><div class="b mono yel">somo-2<i>2</i></div><div class="b mono">0000<i>1</i></div><div class="b mono yel">kluai-bin-dai<i>3</i></div></div>']],
 key:()=>{const r=G.lv==='r',s=r?[pic(0),pic(1),pic(4)]:['A','B','C'].map(l=>`<span class="bin"><small>010</small>${bits(l).slice(3)}</span>`);return[[r?'ตัวอักษรถูกซ่อนเป็นรูป':'ตัวอักษรถูกซ่อนเป็นเลข 0 กับ 1 แบบที่คอมใช้จริง',`<div class="eq2"><div class="kc pt">${s[1]}</div>=<span>?</span></div>`],
-[(r?'หารูปเดียวกัน':'หาเลขชุดเดียวกัน ดู 5 ตัวท้าย')+' ในแผ่นกุญแจ',`<div class="rw">${xk(s[0],'A','fade')}${xk(s[1],'B','pt')}${xk(s[2],'C','fade')}</div>`],
+[(r?'หารูปเดียวกัน':'หาเลขชุดเดียวกัน ดู 5 ตัวท้าย')+' ที่สลักหลังองค์พระ',`<div class="rw">${xk(s[0],'A','fade')}${xk(s[1],'B','pt')}${xk(s[2],'C','fade')}</div>`],
 ['เจอแล้วกดตัวอักษรนั้น ทำทีละช่องจนครบ',`<div class="eq2"><div class="kc">${s[1]}</div>=<span class="b yel" style="font-size:2rem">B</span></div>`]]}};
 function slides(el,L,last,cb){let i=0;const show=()=>{const e=i===L.length-1;el.innerHTML=`<div class="sl"><div class="stage in">${L[i][1]}</div><p class="cap" aria-live="polite">${L[i][0]}</p><div class="ctl"><button class="pv"${i?'':' disabled'}>‹ ย้อนกลับ</button>${dots(L.length,i)}<button class="p nxs"${e?` id="${last?'nx':'lx'}"`:''}${e&&!last?' disabled':''}>${e&&last?last:'ถัดไป ›'}</button></div></div>`;
 el.querySelector('.pv').onclick=()=>{i--;show()};el.querySelector('.nxs').onclick=()=>{if(e){if(cb)cb();return}i++;show()};if(!e||last)el.querySelector('.nxs').focus();const k=$('.skip');if(k)k.style.visibility=e?'hidden':''};show()}
@@ -348,7 +355,7 @@ const tipSay=h=>{const t=$('#tip');if(!t)return;$('#tipT').textContent=h||TIP0;t
 const dots=(n,i)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(x,j)=>`<i class="${j<i?'f':j===i?'c':''}"></i>`).join('')}</div>`;
 const hov=e=>{if(!$('#tip')||mod)return;const h=e.target.closest&&e.target.closest('[data-h]');if(h)tipSay(h.getAttribute('data-h'));else if(!(e.target.closest&&e.target.closest('#tip')))tipSay('')};
 document.addEventListener('mouseover',hov);document.addEventListener('mousemove',hov);document.addEventListener('focusin',hov);
-const story=()=>['หีบสมบัติโดนล็อก ต้องเก็บแผ่นกุญแจ 2 แผ่นมาเปิด',map(1)];
+const story=()=>['หีบสมบัติโดนล็อก ต้องได้พระเครื่อง 2 องค์มาช่วยเปิด',map(1)];
 
 function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,3).concat(shuf(SMS.filter(s=>!s.s)).slice(0,2)));let i=0,good=0;
 const show=()=>{const s=q[i];view(`<div class="one"><h2 class="ask">ข้อความนี้ จริง หรือ หลอก?</h2>${dots(q.length,i)}<div class="mrow">${insp('?','big')}<div class="msg"><b>จาก: ${esc(s.f)}</b>${esc(s.t)}</div></div><div class="yn"><button class="t" data-a="0" data-h="ของจริงมักไม่เร่ง ไม่ขอเงินหรือรหัส และไม่มีลิงก์แปลกๆ">ของจริง</button><button class="f" data-a="1" data-h="ของหลอกมักเร่งให้รีบ ขอเงิน ขอรหัส หรือให้กดลิงก์แปลกๆ">หลอกลวง</button></div><div id="o">${tip1()}</div></div>`);go();exOn('sms');
@@ -370,7 +377,7 @@ $$('.em button').forEach(b=>{b.onmouseenter=b.onfocus=()=>{if(n<3)look(b)};b.onc
 n++;b.className='hit';b.insertAdjacentHTML('beforeend',`<small>✗ จุดที่ ${n}: ${esc(r[2])}</small>`);$('#c').innerHTML=cnt();if(n===3){pause();$$('.em button').forEach(x=>x.disabled=true);$('#ln').className='ln th';$('#ln').innerHTML='<div>เจอครบ<br>3 จุดแล้ว!</div>';$('#o2').style.display='none';$('.cmp').outerHTML='<div><button class="p wide" id="nx">ไปต่อ ›</button><p class="mut" style="text-align:center;margin-top:.4rem">อ่านเหตุผลสีแดงก่อนได้ เวลาหยุดอยู่</p></div>';$('#nx').onclick=()=>cleared(1,'ก่อนกดอะไร ดูชื่อผู้ส่ง ลิงก์ และไฟล์แนบ');$('#nx').focus({preventScroll:true})}}})})}
 
 function pw(){const P=G.lv==='p'?PWP:PWR,set=P[rnd(P.length)],mix=shuf(set);let k=0;
-intro('รหัสไหนโดนเดาได้ก่อน?','คิดแบบคนร้าย: ถ้าจะเดา ลองอันไหนก่อน',[['ได้แผ่นกุญแจ 1 แล้ว ไปเอาแผ่นที่ 2 กัน',map(2)]].concat(SL.pw()),()=>{
+intro('รหัสไหนโดนเดาได้ก่อน?','คิดแบบคนร้าย: ถ้าจะเดา ลองอันไหนก่อน',[['ได้พระองค์ที่ 1 แล้ว ไปรับองค์ที่ 2 กัน',map(2)]].concat(SL.pw()),()=>{
 view(`<div class="one"><h2 class="ask" id="ask"></h2><div id="c"></div><div class="pw2">${mix.map((p,i)=>`<button data-i="${i}" data-h="${esc(p[3])}"><span><span class="mono">${esc(p[0])}</span><small>${p[1]}</small></span><span class="r"></span></button>`).join('')}</div><div id="o">${tip1()}</div></div>`);go();exOn('pw');
 const r=(b,t)=>{b.querySelector('.r').innerHTML=t?`<em>${t}</em>`:''},ok=(b,n)=>{b.className='ok';b.disabled=true;r(b,'อันดับ '+n)};
 const draw=()=>{$('#c').innerHTML=dots(4,k);$('#ask').innerHTML=['กดรหัสที่ <b>เดาง่ายที่สุด</b>','อันไหนเดา <b>ง่ายรองลงมา</b>?','เหลือ 2 อัน อันไหน <b>ง่ายกว่า</b>?','','ครบแล้ว! คนร้ายใช้เวลาเดา'][k]};draw();
@@ -380,13 +387,13 @@ if(k===3){k=4;pause();const box=$('.pw2'),bs=$$('.pw2 button');set.forEach((s,i)
 
 /* ด่าน 3: เทียบสัญลักษณ์กับแผ่นกุญแจทีละช่อง */
 function code(){const r=G.lv==='r',w=G.w,all=G.pl[0].concat(G.pl[1]),of=l=>all.filter(k=>k.l===l)[0],what=r?'รูป':'เลขชุด';let i=0;
-intro(r?'เปลี่ยนรูปกลับเป็นตัวอักษร':'เปลี่ยน 0 กับ 1 กลับเป็นตัวอักษร','ใช้แผ่นกุญแจ 2 แผ่นที่เก็บมาได้',[['ได้แผ่นกุญแจครบ 2 แผ่นแล้ว เปิดได้เลย!',map(3)]].concat(SL.key()),()=>{
-view(`<div class="one big2"><h2 class="ask" id="ask"></h2><div class="wd" id="wd"></div><div class="sheet"><p>แผ่นกุญแจของน้อง</p>${plate(0,'button')}${plate(1,'button')}</div><p class="lab" id="lab">แล้วกดตัวอักษรที่คู่กัน</p><div class="ab" id="ab">${all.map(k=>k.l).sort().map(l=>`<button data-l="${l}" data-h="หาตัว ${l} ในแผ่นกุญแจ ${what}ที่คู่กันเหมือนในกรอบสีส้มไหม?">${l}</button>`).join('')}</div><div id="o">${tip1('<button id="hint">ช่วยชี้ให้ (+5 วินาที)</button>')}</div></div>`);go();exOn('key');
+intro(r?'เปลี่ยนรูปกลับเป็นตัวอักษร':'เปลี่ยน 0 กับ 1 กลับเป็นตัวอักษร','ดูที่สลักไว้หลังพระเครื่อง 2 องค์',[['ได้พระเครื่องครบ 2 องค์แล้ว เปิดได้เลย!',map(3)]].concat(SL.key()),()=>{
+view(`<div class="one big2"><h2 class="ask" id="ask"></h2><div class="wd" id="wd"></div><div class="sheet"><p>สลักไว้หลังองค์พระ</p>${plate(0,'button')}${plate(1,'button')}</div><p class="lab" id="lab">แล้วกดตัวอักษรที่คู่กัน</p><div class="ab" id="ab">${all.map(k=>k.l).sort().map(l=>`<button data-l="${l}" data-h="หาตัว ${l} หลังองค์พระ ${what}ที่คู่กันเหมือนในกรอบสีส้มไหม?">${l}</button>`).join('')}</div><div id="o">${tip1('<button id="hint">ช่วยชี้ให้ (+5 วินาที)</button>')}</div></div>`);go();exOn('key');
 const card=()=>$(`.sheet [data-l="${w[i]}"]`),blink=()=>{const c=card();c.classList.add('pt')};
 const draw=()=>{$('#wd').innerHTML=w.split('').map((l,j)=>`<div class="${j<i?'dn':j===i?'cu':''}">${sym(of(l))}<b>${j<i?l:'?'}</b></div>`).join('');$$('.sheet .pt').forEach(x=>x.classList.remove('pt'));
-$('#ask').innerHTML=i<w.length?(r?`หารูป <b>${SY[of(w[i]).s][0]}</b> ในแผ่นกุญแจ`:`หา <b class="mono">${bits(w[i])}</b> ในแผ่นกุญแจ`):'ถอดรหัสสำเร็จ!'};
-const hit=l=>{if(mod||i>=w.length)return;if(l!==w[i]){bad();blink();tipSay(`ยังไม่ใช่ ดู${what}ที่กะพริบสีส้มในแผ่นกุญแจ`);return}i++;draw();tipSay('');if(i===w.length){pause();$('#lab').style.display=$('#ab').style.display=$('.sheet').style.display='none';
-$('#o').innerHTML=`<div class="endw">อ่านได้ว่า<b>${w}</b>แปลว่า ${G.mean}</div><p class="less" style="margin:1rem 0">${r?'ไม่มีแผ่นกุญแจ ก็อ่านไม่ออก<br>นี่คือหลักของ “การเข้ารหัส”':'คอมเก็บตัวอักษรเป็น 0 กับ 1 แบบนี้จริงๆ เรียกว่า ASCII<br>ถ้าเปลี่ยนแผ่นกุญแจเป็นความลับ ก็กลายเป็น “การเข้ารหัส”'}</p><button class="p wide" id="nx">เปิดหีบเลย!</button>`;$('#nx').onclick=()=>finish(w);$('#nx').focus()}};
+$('#ask').innerHTML=i<w.length?(r?`หารูป <b>${SY[of(w[i]).s][0]}</b> หลังองค์พระ`:`หา <b class="mono">${bits(w[i])}</b> หลังองค์พระ`):'ถอดรหัสสำเร็จ!'};
+const hit=l=>{if(mod||i>=w.length)return;if(l!==w[i]){bad();blink();tipSay(`ยังไม่ใช่ ดู${what}ที่กะพริบสีส้มหลังองค์พระ`);return}i++;draw();tipSay('');if(i===w.length){pause();$('#lab').style.display=$('#ab').style.display=$('.sheet').style.display='none';
+$('#o').innerHTML=`<div class="endw">อ่านได้ว่า<b>${w}</b>แปลว่า ${G.mean}</div><p class="less" style="margin:1rem 0">${r?'พระเครื่องในเกมนี้คือ “กุญแจ” ไม่มีก็อ่านไม่ออก<br>นี่คือหลักของ “การเข้ารหัส”':'คอมเก็บตัวอักษรเป็น 0 กับ 1 แบบนี้จริงๆ เรียกว่า ASCII<br>ถ้าเปลี่ยนให้มีแค่เรารู้ ก็กลายเป็น “การเข้ารหัส”'}</p><button class="p wide" id="nx">เปิดหีบเลย!</button>`;$('#nx').onclick=()=>finish(w);$('#nx').focus()}};
 $$('#ab button,.sheet button').forEach(b=>b.onclick=()=>hit(b.dataset.l));
 $('#hint').onclick=()=>{G.pen++;toast('+5 วินาที');blink();tipSay(`ดู${what}ที่กะพริบสีส้ม แล้วกดตัวอักษรนั้น`)};
 keyH=e=>{if(mod||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const l=e.key.toUpperCase();if(l.length===1&&all.some(k=>k.l===l))hit(l)};draw()})}
