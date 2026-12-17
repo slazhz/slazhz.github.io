@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภารกิจหยุดแฮก 99%</title>
+<meta name="description" content="สไลด์เล่าเรื่องวัดโดนแฮก และหลักการ Phishing, Brute Force, Caesar Cipher และ Backup 3-2-1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+html,body{height:100%;margin:0;background:#050608;overflow:hidden}
+.s{background:#0b0d12;color:#f3f5f4;font-family:'Sarabun',Tahoma,sans-serif}
+h1,h2,h3{font-family:'Kanit',Tahoma,sans-serif;margin:0;line-height:1.2}
+h1{font-size:108px;font-weight:800}
+h2{font-size:84px;font-weight:800}
+h3{font-size:52px;font-weight:600}
+p{margin:0;font-size:42px;line-height:1.45}
+.left{position:absolute;left:0;top:0;width:720px;height:1080px}
+.or{background:#efa63a}
+.gr{background:#1c5a32}
+.wh{background:#eef2ef}
+.tag{position:absolute;left:96px;top:104px;width:560px;display:grid;grid-gap:12px}
+.right{position:absolute;left:816px;top:104px;width:1000px;display:grid;grid-gap:44px}
+.orange{color:#efa63a}
+.line{display:grid;grid-template-columns:auto 1fr;grid-gap:36px;align-items:center}
+.no{width:88px;height:88px;border-radius:44px;background:#efa63a;display:flex;align-items:center;justify-content:center;flex:none}
+.no p{font-family:'Kanit',Tahoma,sans-serif;font-size:52px;font-weight:800;line-height:1;color:#14181a}
+.fix{background:#1c5a32;border-radius:20px;padding:28px 36px}
+.hack{position:absolute;left:816px;top:924px;width:1000px;display:grid;grid-gap:12px}
+.hack p{font-family:'Courier New',monospace;font-weight:700;font-size:34px;line-height:1.1;color:#8fe08f}
+.track{width:1000px;height:24px;background:#26302a;border-radius:12px}
+.fill{height:24px;background:#6fd37c;border-radius:12px}
+.big{font-family:'Kanit',Tahoma,sans-serif;font-size:108px;font-weight:800;line-height:1.1}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1920px;height:1080px;visibility:hidden;opacity:0;transition:opacity .25s}.s.on{visibility:visible;opacity:1}.s aside{display:none}
+@media(prefers-reduced-motion:reduce){.s{transition:none}}
+#bar{position:fixed;right:16px;bottom:16px;display:grid;grid-auto-flow:column;grid-gap:6px;align-items:center;background:#171c22;border:1px solid #4b5a52;border-radius:14px;padding:6px;transition:opacity .25s;z-index:3}#bar.hide{opacity:0;pointer-events:none}#bar:focus-within{opacity:1;pointer-events:auto}
+#bar button,#bar a{font:600 16px Kanit,Tahoma,sans-serif;min-width:44px;height:44px;line-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#f3f5f4;cursor:pointer;text-decoration:none;box-sizing:border-box;text-align:center}#bar button:hover,#bar a:hover{background:#2b343c}#bar a{background:#efa63a;color:#14181a}#bar a:hover{background:#ffc063}#n{font:600 16px Kanit,Tahoma,sans-serif;color:#f3f5f4;white-space:nowrap}
+#bar :focus-visible{outline:3px solid #8ec5ff}
+#notes{position:fixed;left:16px;right:16px;bottom:84px;max-height:40%;overflow:auto;background:#f1f4f2;color:#14181a;border-radius:14px;padding:16px 20px;font:19px/1.6 Sarabun,Tahoma,sans-serif;z-index:2;display:none}#notes.on{display:block}
+@media(max-width:560px){#bar{left:8px;right:8px;justify-content:center}#bar button,#bar a{padding:0 7px;font-size:15px}#full{display:none}}
+</style></head><body>
+<main id="stage">
+<section class="s" data-id="cover" lang="th" data-transition="fade">
+<div class="left or"><img src="worry.png" alt="หลวงพี่พนมมือ สีหน้ากังวล มีเหงื่อ" style="position:absolute;left:20px;top:332px;width:680px;height:748px;object-fit:contain"></div>
+<div class="right"><h1>วัดแห่งหนึ่ง<br>กำลังโดนแฮก</h1><p>ข้อมูลทั้งวัดอยู่ในคอมเครื่องเดียว</p><h3 class="orange">“อาตมายังไม่ได้ Backup”</h3></div>
+<div class="hack"><p>HACKING 99%</p><div class="track"><div class="fill" style="width:990px"></div></div></div>
+<aside>ลองนึกภาพตามนะครับ เช้าวันหนึ่ง หลวงพี่เปิดคอม แล้วเห็นตัวเลขบนจอ แฮกไปแล้ว 99% รายชื่อคนบริจาค รูปงานบุญ บัญชีวัด อยู่ในเครื่องนี้เครื่องเดียว หลวงพี่หันมาถามเราว่า โยม ช่วยอาตมาได้ไหม (เว้นจังหวะ แล้วถามน้องว่า) ใครจะช่วยหลวงพี่บ้าง ยกมือครับ</aside>
+</section>
+
+<section class="s" data-id="moves" lang="th" data-transition="fade">
+<div class="left gr"><img src="smirk.png" alt="แฮกเกอร์ผมหยิกใส่แว่น ยิ้มเจ้าเล่ห์" style="position:absolute;left:20px;top:332px;width:680px;height:748px;object-fit:contain"></div>
+<div class="right"><h2>เขาทำได้ยังไง?</h2><div class="line"><div class="no"><p>1</p></div><div style="flex:1"><h3>หลอกคน</h3><p>ให้เราเปิดประตูให้เอง</p></div></div><div class="line"><div class="no"><p>2</p></div><div style="flex:1"><h3>เดารหัส</h3><p>ให้คอมลองแทนทั้งวัน</p></div></div><div class="line"><div class="no"><p>3</p></div><div style="flex:1"><h3>ล็อกกล่อง Backup</h3><p>ให้หลวงพี่กู้ข้อมูลไม่ได้</p></div></div></div>
+<div class="hack"><p>HACKING 99%</p><div class="track"><div class="fill" style="width:990px"></div></div></div>
+<aside>นี่คือแฮกเกอร์ของเราครับ เขาไม่ได้มีเวทมนตร์ เขาใช้แค่ 3 ท่า หลอกคน เดารหัส แล้วล็อกกล่อง Backup ถ้าเรารู้ทันทั้ง 3 ท่า เราก็หยุดเขาได้ เกมของเรามี 3 ด่าน ด่านละ 1 ท่าพอดี</aside>
+</section>
+
+<section class="s" data-id="phishing" lang="th" data-transition="fade">
+<div class="left gr"><div class="tag"><p>ท่าที่ 1</p><h2>หลอกคน</h2><h3 class="orange">Phishing</h3></div><img src="smirk.png" alt="แฮกเกอร์ผมหยิกยิ้มเจ้าเล่ห์" style="position:absolute;left:80px;top:464px;width:560px;height:616px;object-fit:contain"></div>
+<div class="right"><div class="line"><div class="no"><p>1</p></div><div style="flex:1"><h3>ปลอมเป็นคนที่เราเชื่อ</h3><p>ธนาคาร ขนส่ง เพื่อน หรือครู</p></div></div><div class="line"><div class="no"><p>2</p></div><div style="flex:1"><h3>เร่งให้ตกใจ</h3><p>“ภายใน 1 ชั่วโมง ไม่งั้นข้อมูลหาย”</p></div></div><div class="line"><div class="no"><p>3</p></div><div style="flex:1"><h3>ให้เรากดหรือบอกเอง</h3><p>ลิงก์ รหัสผ่าน หรือ OTP</p></div></div><div class="fix"><p><b>วิธีหยุด: ไม่กด แล้วโทรถามเบอร์จริง</b></p></div></div>
+<div class="hack"><p>HACKING 66%</p><div class="track"><div class="fill" style="width:660px"></div></div></div>
+<aside>ท่าแรกเรียกว่า Phishing มาจากคำว่าตกปลา คนร้ายโยนเหยื่อ แล้วรอเรากัดเอง เขาปลอมเป็นคนที่เราเชื่อ ทำให้ตกใจ แล้วให้เรากดเอง สังเกตนะครับ เขาไม่ต้องเจาะคอมเลย เขาเจาะใจคน ในเกมน้องจะได้อ่านข้อความ 5 อัน แล้วบอกว่าอันไหนหลอก ถ้าผ่าน การแฮกจะลดเหลือ 66%</aside>
+</section>
+
+<section class="s" data-id="brute" lang="th" data-transition="fade">
+<div class="left gr"><div class="tag"><p>ท่าที่ 2</p><h2>เดารหัส</h2><h3 class="orange">Brute Force</h3></div><img src="smirk.png" alt="แฮกเกอร์ผมหยิกยิ้มเจ้าเล่ห์" style="position:absolute;left:80px;top:464px;width:560px;height:616px;object-fit:contain"></div>
+<div class="right"><h3>คอมลองทุกแบบ จนกว่าจะถูก</h3><div class="line" style="grid-gap:40px;align-items:stretch;grid-template-columns:1fr 1fr"><div style="flex:1;background:#171c22;border-radius:24px;padding:36px;display:grid;grid-gap:8px"><p>a-z สุ่ม 8 ตัว</p><p class="big orange" style="font-size:84px">21 วินาที</p></div><div style="flex:1;background:#1c5a32;border-radius:24px;padding:36px;display:grid;grid-gap:8px"><p>a-z สุ่ม 12 ตัว</p><p class="big" style="font-size:84px">110 วัน</p></div></div><p>เพิ่ม 1 ตัวอักษร ต้องลองเพิ่มเป็น 26 เท่า<br>แต่ชื่อกับปีเกิด โดนเดาก่อนเสมอ</p><div class="fix"><p><b>วิธีหยุด: รหัสยาว สุ่ม และไม่ใช้ซ้ำ</b></p></div><p style="font-size:26px;color:#aab5af">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที</p></div>
+<div class="hack"><p>HACKING 33%</p><div class="track"><div class="fill" style="width:330px"></div></div></div>
+<aside>ท่าที่สอง Brute Force แปลว่าใช้แรงล้วนๆ เหมือนแม่กุญแจเลข 3 หลัก ถ้าเราลอง 000 ถึง 999 ยังไงก็เปิดได้ คอมทำแบบนั้นแต่เร็วมาก รหัส 8 ตัวใช้แค่ 21 วินาที พอยาวเป็น 12 ตัว กลายเป็น 110 วัน ส่วนรหัสอย่าง 12345678 หรือชื่อบวกปีเกิด เขามีรายการไว้ลองก่อนแล้ว วิธีนั้นเรียกว่า Dictionary Attack ผ่านด่านนี้ การแฮกเหลือ 33%</aside>
+</section>
+
+<section class="s" data-id="caesar" lang="th" data-transition="fade">
+<div class="left gr"><div class="tag"><p>ท่าที่ 3</p><h2>ล็อกกล่อง</h2><h3 class="orange">Caesar Cipher</h3></div><img src="smirk.png" alt="แฮกเกอร์ผมหยิกยิ้มเจ้าเล่ห์" style="position:absolute;left:80px;top:464px;width:560px;height:616px;object-fit:contain"></div>
+<div class="right"><h3>เลื่อนตัวอักษรไปเท่าๆ กัน</h3><div class="line"><div style="display:grid;grid-auto-flow:column;justify-content:start;grid-gap:20px"><div style="width:128px;height:128px;border-radius:18px;background:#f1f4f2;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">H</p></div><div style="width:128px;height:128px;border-radius:18px;background:#f1f4f2;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">A</p></div><div style="width:128px;height:128px;border-radius:18px;background:#f1f4f2;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">C</p></div><div style="width:128px;height:128px;border-radius:18px;background:#f1f4f2;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">K</p></div></div><h3>คำจริง</h3></div><p class="orange"><b>กุญแจ = 3 เลื่อนไป 3 ตัว</b></p><div class="line"><div style="display:grid;grid-auto-flow:column;justify-content:start;grid-gap:20px"><div style="width:128px;height:128px;border-radius:18px;background:#efa63a;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">K</p></div><div style="width:128px;height:128px;border-radius:18px;background:#efa63a;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">D</p></div><div style="width:128px;height:128px;border-radius:18px;background:#efa63a;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">F</p></div><div style="width:128px;height:128px;border-radius:18px;background:#efa63a;display:flex;align-items:center;justify-content:center"><p style="font-family:'Courier New',monospace;font-weight:700;font-size:72px;line-height:1;color:#14181a">N</p></div></div><h3>ตัวลับ</h3></div><div class="fix"><p><b>วิธีเปิด: รู้เลขกุญแจ แล้วเลื่อนกลับ</b></p></div></div>
+<div class="hack"><p>HACK BLOCKED 0%</p><div class="track"></div></div>
+<aside>ท่าสุดท้าย เขาล็อกกล่อง Backup ด้วยรหัสลับ วิธีนี้ชื่อ Caesar Cipher ตั้งตามจูเลียส ซีซาร์ ที่ใช้ส่งข้อความลับ หลักการคือเลื่อนตัวอักษรไปเท่าๆ กัน H เลื่อนไป 3 ตัวเป็น K, A เป็น D ถ้ารู้ว่ากุญแจคือ 3 ก็เลื่อนกลับได้ ในเกมน้องจะได้กุญแจจากด่าน 1 กับ 2 เอามาบวกกัน แล้วหมุนวงล้อ ทุกวันนี้ไม่มีใครใช้ Caesar เก็บความลับแล้ว เพราะมีแค่ 25 แบบ ลองแป๊บเดียวก็แตก ของจริงใช้ AES แต่ยังต้องมีกุญแจเหมือนกัน</aside>
+</section>
+
+<section class="s" data-id="twist" lang="th" data-transition="fade">
+<div class="left wh"><img src="white.png" alt="แฮกเกอร์คนเดิม ยิ้มและใส่หมวกขาว" style="position:absolute;left:20px;top:332px;width:680px;height:748px;object-fit:contain"></div>
+<div class="right"><h2>แต่เดี๋ยวก่อน!</h2><h3 class="orange" style="line-height:1.4">“ผมมาทดสอบระบบครับ<br>หลวงพี่อนุญาตไว้แล้ว”</h3><p>เขาคือ <b>แฮกเกอร์หมวกขาว</b> หาช่องโหว่ให้เจอก่อนคนร้าย แล้วบอกเจ้าของให้แก้</p><div class="fix"><p><b>ทักษะเดียวกับคนร้าย แต่ขออนุญาตก่อนเสมอ</b></p></div></div>
+
+<aside>(หยุดสักนิดก่อนเฉลย) แฮกเกอร์คนนี้ไม่ใช่คนร้ายครับ เขาเป็นแฮกเกอร์หมวกขาวที่มาทดสอบระบบ วัดอนุญาตแล้ว นี่เป็นอาชีพจริง เรียกว่า Penetration Tester สิ่งที่ต่างจากคนร้ายมีข้อเดียวคือการขออนุญาต ถ้าแฮกโดยไม่ได้รับอนุญาต แม้แค่ลองเล่น ก็ผิดกฎหมาย</aside>
+</section>
+
+<section class="s" data-id="lesson" lang="th" data-transition="fade">
+<div class="left or"><img src="happy.png" alt="หลวงพี่ยิ้มพนมมือ" style="position:absolute;left:20px;top:332px;width:680px;height:748px;object-fit:contain"></div>
+<div class="right"><h2>หลวงพี่เริ่ม Backup</h2><div class="line"><div class="no"><p>3</p></div><div style="flex:1"><h3>ชุดข้อมูล</h3><p>ต้นฉบับ 1 และสำเนา 2</p></div></div><div class="line"><div class="no"><p>2</p></div><div style="flex:1"><h3>สื่อต่างชนิด</h3><p>เช่น ในคอม และ External drive</p></div></div><div class="line"><div class="no"><p>1</p></div><div style="flex:1"><h3>ชุดเก็บที่อื่น</h3><p>เช่น บนคลาวด์</p></div></div><div class="fix"><p><b>โดนล็อก เครื่องพัง หรือหาย ก็กู้คืนได้</b></p></div></div>
+
+<aside>หลวงพี่เข้าใจแล้วครับ ต่อให้ป้องกันดีแค่ไหน ก็ต้องมีแผนสำรอง สูตรจำง่ายคือ 3-2-1 มีข้อมูล 3 ชุด เก็บใน 2 สื่อ และแยกไว้ที่อื่น 1 ชุด ลองถามตัวเองนะครับ ถ้ามือถือหายวันนี้ รูปกับงานของเราอยู่ที่ไหนอีกบ้าง</aside>
+</section>
+
+<section class="s" data-id="play" lang="th" data-transition="fade">
+<div class="left gr"><img src="qr.png" alt="QR ไปหน้ารวมเว็บเรียนไซเบอร์" style="position:absolute;left:110px;top:230px;width:500px;height:500px;object-fit:contain;border-radius:24px"><div style="position:absolute;left:60px;top:770px;width:600px"><h3 style="text-align:center">สแกนดูเว็บฝึกฟรี</h3></div></div>
+<div class="right"><h1>ถึงตาน้องแล้ว</h1><p>N1 Hacker Challenge · ห้อง 2 · ประมาณ 4 นาที</p><div style="display:grid;grid-gap:12px"><h3 class="orange">Rookie</h3><p>ไม่มีพื้นฐานก็เล่นได้</p></div><div style="display:grid;grid-gap:12px"><h3 class="orange">Pro</h3><p>เรียนคอมมาแล้ว อยากลองของยาก</p></div><div class="fix"><p><b>ผ่าน 3 ด่าน รับแสตมป์ ลุ้นขึ้นกระดานอันดับ</b></p></div></div>
+
+<aside>ตอนนี้น้องรู้ทั้ง 3 ท่าแล้ว เหลือแค่ลงมือช่วยหลวงพี่ ใครไม่เคยเรียนคอมเลือก Rookie ใครมีพื้นฐานเลือก Pro ตอนอ่านคำอธิบายเวลาหยุดให้ ไม่ต้องรีบ ใครอยากไปต่อ สแกน QR นี้เก็บเว็บฝึกฟรีไว้ได้เลย แล้วถ้าชอบเรื่องแบบนี้ มาเรียนด้วยกันนะครับ ใครพร้อมแล้ว เชิญที่เครื่องได้เลย!</aside>
+</section>
+
+</main>
+<div id="notes" aria-live="polite"></div>
+<nav id="bar" aria-label="ควบคุมสไลด์"><button id="prev" aria-label="ก่อนหน้า">‹</button><span id="n"></span><button id="next" aria-label="ถัดไป">›</button><button id="note">บทพูด</button><button id="full">เต็มจอ</button><a href="../hackme/">เล่นเกม</a></nav>
+<script>
+{
+const $=s=>document.querySelector(s),S=Array.from(document.querySelectorAll('.s')),st=$('#stage'),bar=$('#bar');let i=0,t;
+const fit=()=>{const w=innerWidth,h=innerHeight,k=Math.min(w/1920,h/1080);st.style.transform='translate('+(w-1920*k)/2+'px,'+(h-1080*k)/2+'px) scale('+k+')'};
+const show=n=>{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.className=j===i?'s on':'s';s.setAttribute('aria-hidden',j!==i)});$('#n').textContent=(i+1)+' / '+S.length;$('#notes').textContent=S[i].querySelector('aside').textContent;$('#prev').disabled=i===0;$('#next').disabled=i===S.length-1;try{history.replaceState(null,'','#'+(i+1))}catch(e){}};
+const wake=()=>{bar.className='';clearTimeout(t);t=setTimeout(()=>{bar.className='hide'},3000)};
+const full=()=>{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e)}};
+const note=()=>{const n=$('#notes');n.className=n.className?'':'on'};
+$('#prev').onclick=()=>show(i-1);$('#next').onclick=()=>show(i+1);$('#full').onclick=full;$('#note').onclick=note;
+let x0=null,sw=false;
+document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;sw=false;wake()},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){sw=true;show(i+(d<0?1:-1))}});
+document.addEventListener('click',e=>{if(bar.contains(e.target)||$('#notes').contains(e.target)||sw){sw=false;return}show(i+(e.clientX<innerWidth/3?-1:1))});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key,c=e.code,onBtn=bar.contains(document.activeElement)&&(k===' '||k==='Enter');if(onBtn)return;
+if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1)}else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1)}else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(c==='KeyF')full();else if(c==='KeyN')note()});
+document.addEventListener('mousemove',wake);addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n)show(n-1)});
+fit();show((parseInt(location.hash.slice(1),10)||1)-1);wake();
+}
+</script></body></html>
