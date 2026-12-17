@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N1 Hacker Challenge</title>
+<meta name="claude:search" content="เกมภารกิจไซเบอร์ 3 ด่าน ธีมโปสเตอร์หนัง ได้โปรดอย่า HACK ฉัน ผู้เล่นช่วยหลวงพี่หยุดแฮกเกอร์ผมหยิก ด้วยการจับผิดข้อความหลอกลวง เรียงรหัสผ่าน และถอดรหัสเปิดกล่อง Backup จับเวลาและจัดอันดับ สีดำ เขียว และส้ม Cybersecurity quiz game, CTF, kiosk.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--g:#171c22;--gd:#050608;--gl:#1b2b20;--y:#efa63a;--ink:#f3f5f4;--mut:#b3bdb8;--red:#ff9a88;--line:#36423c;--w:#fff;--on:#14181a;--gr:#5cc46a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{font-size:17px}@media(min-width:1500px){html{font-size:21px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:hidden}
+h1,h2,h3,button,.k{font-family:Kanit,Thonburi,sans-serif}h1,h2,h3,p{margin:0}h1,h2{line-height:1.15}h2{font-size:1.8rem;font-weight:600}
+button{font-size:1.05rem;font-weight:600;min-height:48px;padding:.6rem 1.2rem;border:2px solid #4b8f55;border-radius:12px;background:#151b18;color:var(--ink);cursor:pointer}
+button:hover{background:var(--gl)}button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--y);border-color:var(--y);color:#241a00}button.p:hover{background:#ffc063}
+:focus-visible{outline:4px solid #8ec5ff;outline-offset:2px}
+.mono{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.mut{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto auto 1fr}main{grid-row:3}
+header{background:var(--g);color:#fff;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;grid-gap:1rem;padding:.6rem 4vw}
+header .k{font-weight:800;font-size:1.3rem}header #steps{font-size:.95rem}
+#clock{font:600 1.5rem Kanit,sans-serif;font-variant-numeric:tabular-nums}
+header button{background:transparent;color:#fff;border-color:#8dc0ab;padding:.3rem .9rem;min-height:44px;font-size:.95rem}header button:hover{background:var(--gd)}
+main{padding:2rem 4vw 3rem}.wrap{max-width:1180px;margin:0 auto;display:grid;grid-gap:1.4rem}
+main.home{padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero{background:var(--g);color:#fff;padding:3vw 4vw;display:grid;align-content:center;justify-items:center;text-align:center}
+.hero>svg{width:100%}.hero h1{font-weight:800;font-size:3rem}
+.form{padding:3vw 4vw;display:grid;align-content:center;grid-gap:1.2rem}
+label{font:600 1.05rem Kanit,sans-serif;display:block;margin-bottom:.4rem}
+input{width:100%;font:1.2rem Sarabun,sans-serif;padding:.7rem 1rem;min-height:52px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
+.lv{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}
+.lv button{text-align:left;padding:1rem;line-height:1.35}.lv b{display:block;font-size:1.5rem}.lv span{font:1rem Sarabun,sans-serif}
+.lv button[aria-pressed=true]{background:var(--g);color:#fff}
+@media(max-width:760px){main.home{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:2.1rem}header{grid-template-columns:auto 1fr auto;grid-gap:.5rem}header #steps{display:none}header #clock{text-align:right}}
+</style>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-gap:2rem;align-items:start}.two>.wrap{margin:0;width:100%}.acts .task{display:grid;place-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,max-content);grid-gap:.8rem}
+.phone{background:var(--gd);border-radius:30px;padding:14px;max-width:460px;width:100%;margin:0 auto}
+.scr{background:#eef3f0;border-radius:18px;padding:1.2rem;min-height:300px}.scr .from{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem;text-align:center;overflow-wrap:anywhere}
+.bub{background:#fff;border-radius:4px 18px 18px 18px;padding:.9rem 1.1rem;font-size:1.15rem;overflow-wrap:anywhere}
+.big{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}.big button{min-height:84px;font-size:1.4rem}
+.say{border-radius:14px;padding:1.1rem 1.3rem;background:var(--gl);font-size:1.1rem}.say.bad{background:#fbe3df}.say b{font-family:Kanit,sans-serif;font-size:1.25rem;display:block}
+.mail{border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.mail button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font:1.05rem/1.5 Sarabun,sans-serif;padding:.7rem 1rem;overflow-wrap:anywhere;opacity:1}
+.mail button:last-child{border:0}.mail i{font-style:normal;color:var(--mut);margin-right:.5em}
+.mail .hit{background:var(--y);color:#241a00;font-weight:700}.mail .miss{color:var(--mut);text-decoration:line-through}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.8rem}
+.pw button{min-height:104px;text-align:left;position:relative;padding-right:3.4rem}.pw .mono{display:block;font-size:1.15rem;font-weight:700}.pw small{font:.95rem Sarabun,sans-serif}
+.pw em{position:absolute;right:.7rem;top:.7rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--y);color:#241a00;font-style:normal;display:grid;place-items:center}
+@media(max-width:560px){.pw{grid-template-columns:minmax(0,1fr)}}
+.bar{margin-bottom:.9rem}.bar div{height:20px;background:var(--gl);border-radius:6px;overflow:hidden;margin-top:.2rem}.bar div i{display:block;height:100%;background:var(--g);animation:grow 1.2s ease-out}
+@keyframes grow{from{width:0}}
+.wheel{width:100%;max-width:430px;margin:0 auto;display:block}
+.let{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,3.6rem);grid-gap:.35rem}
+.let div{text-align:center;font:700 1.5rem Menlo,Consolas,monospace}.let span{display:block;border-radius:8px;padding:.35rem 0;background:var(--gd);color:#fff;margin-bottom:.3rem}
+.let u{display:block;text-decoration:none;height:2.9rem;line-height:2.8rem;border:2px solid var(--line);border-radius:8px}.let .cur u{border-color:#1668d6;background:#eaf2fd}.let .cur span{background:var(--y);color:#241a00}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,3.4rem);justify-content:center;grid-gap:.3rem;margin-bottom:.3rem}.row button{padding:0;min-height:48px;border-width:1px;border-radius:8px}.row .bk{background:var(--gl)}
+#keys{display:none;background:var(--gd);color:#fff;padding:.5rem 4vw;grid-template-columns:auto auto auto 1fr;grid-gap:.8rem;align-items:center}#keys.on{display:grid}
+#keys button{min-height:44px;padding:.2rem 1rem;background:var(--y);border-color:var(--y);color:#241a00;font-size:1.15rem}#keys button:disabled{background:transparent;border:2px dashed #8dc0ab;color:#cfe5da;opacity:1}
+#tm{justify-self:end;font:600 1.05rem Kanit,sans-serif;text-align:right}
+@media(max-width:760px){#keys{grid-template-columns:auto auto 1fr;grid-gap:.5rem;font-size:.9rem}#keys>span:first-child{display:none}#keys button{padding:.2rem .5rem;font-size:.95rem}#tm{font-size:.9rem}}
+.intro{max-width:760px;text-align:center;justify-items:center}.intro h2{font-size:2.6rem}.intro p{font-size:1.35rem}.intro .p,.modal .p{font-size:1.35rem;min-height:64px;padding:.6rem 2rem}
+.free{background:var(--gl);border-radius:12px;padding:.8rem 1.2rem;font:600 1.15rem Kanit,sans-serif;color:var(--gd)}
+.got{background:var(--y);color:#241a00;border-radius:18px;padding:1.2rem;text-align:center;font:600 1.5rem Kanit,sans-serif}.got b{display:block;font-size:4.5rem;line-height:1.1;font-weight:800}
+#modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,40,30,.88);display:none;place-items:center;padding:16px;z-index:7;overflow:auto}#modal.on{display:grid}
+.modal{background:#fff;border-radius:20px;padding:1.8rem;max-width:560px;width:100%;display:grid;grid-gap:1rem;text-align:center;justify-items:center}.modal p{font-size:1.25rem}
+.now1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-gap:2rem;align-items:stretch}@media(max-width:860px){.now1{grid-template-columns:minmax(0,1fr)}}
+.sit{background:var(--g);color:#fff;border-radius:20px;padding:2rem;display:grid;align-content:center;grid-gap:.6rem}.sit b{font:800 5rem/1 Kanit,sans-serif;color:var(--y)}.sit p{font-size:1.35rem}.sit svg{width:100%;margin-top:1rem}
+.fact{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);grid-gap:1.2rem;align-items:center;padding:1.2rem 0;border-bottom:2px solid var(--line)}.fact b{font:800 2.3rem/1.1 Kanit,sans-serif;color:var(--g)}.fact p{font-size:1.15rem}.fact span{color:var(--mut);font-size:1rem}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-gap:.8rem}.do div{background:var(--gl);border-radius:14px;padding:1rem 1.2rem;font-size:1.1rem}.do b{display:block;font:600 1.3rem Kanit,sans-serif}
+.qr{background:#fff;border-radius:12px;width:100%;display:block}.save{display:grid;grid-template-columns:150px minmax(0,1fr);grid-gap:1.2rem;align-items:center;background:var(--gl);border-radius:16px;padding:1rem;margin-top:1rem;font-size:1.1rem}.save b{display:block;font:600 1.35rem Kanit,sans-serif}
+.lrn{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);grid-gap:2.4rem;align-items:start}.scan{background:var(--g);color:#fff;border-radius:20px;padding:1.6rem;text-align:center}.scan p{font:600 1.4rem Kanit,sans-serif;margin-top:1rem}
+.site{display:grid;grid-template-columns:2.8rem minmax(0,1fr) auto;grid-gap:1rem;align-items:center;padding:.85rem 0;border-bottom:2px solid var(--line)}.site>i{font:800 1.5rem/2.8rem Kanit,sans-serif;background:var(--y);color:#241a00;border-radius:50%;text-align:center;height:2.8rem}.site b{font:600 1.3rem Kanit,sans-serif}.site p{font-size:1.05rem}.site code{color:var(--mut);font-size:.95rem}.site a{display:none;background:var(--g);color:#fff;border-radius:10px;padding:.65rem 1rem;font:600 1rem Kanit,sans-serif;text-decoration:none}
+.more{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem}
+@media(max-width:860px){.lrn{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.scan{display:none}.site a{display:block}}
+.task{border-radius:12px;padding:.8rem 1.1rem;font:600 1.25rem Kanit,sans-serif;background:#fff;border:2px solid var(--line);color:var(--mut)}.task.now{background:var(--gd);border-color:var(--gd);color:#fff}.task.ok{background:var(--gl);border-color:var(--gl);color:var(--gd)}
+.let .ok u{background:var(--gl);border-color:var(--g)}
+.turn{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;grid-gap:1rem}.turn button{font-size:1.5rem;min-width:64px}
+.clue{display:inline-block;background:var(--y);color:#241a00;border-radius:10px;padding:.4rem 1rem;font:600 1.2rem Kanit,sans-serif}
+.fin{font:800 4rem/1 Kanit,sans-serif;font-variant-numeric:tabular-nums}
+.path{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-gap:.5rem;text-align:center}.path div{background:var(--gl);border-radius:10px;padding:.7rem .3rem;font:600 1.1rem Kanit,sans-serif}.path .now{background:var(--y)}
+.stamp{border:4px dashed var(--g);border-radius:16px;padding:1rem;text-align:center;font:600 1.25rem Kanit,sans-serif;color:var(--gd)}
+ul{margin:0;padding-left:1.2rem}
+ol.bd{list-style:none;margin:0;padding:0}ol.bd li{display:grid;grid-template-columns:2.6rem 1fr auto;padding:.55rem .8rem;border-bottom:1px solid var(--line);font-size:1.25rem;align-items:center}ol.bd li:first-child{background:var(--y);border-radius:10px;font-weight:700;font-size:1.5rem}ol.bd li span:nth-child(2){overflow-wrap:anywhere}ol.bd li span:last-child{font-variant-numeric:tabular-nums}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font:600 1.3rem Kanit,sans-serif;border-radius:12px;padding:.5rem 1.4rem;visibility:hidden;z-index:5}
+#toast.on{visibility:visible}
+#idle{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,40,30,.88);color:#fff;display:none;place-items:center;text-align:center;z-index:9}#idle.on{display:grid}
+</style>
+<style>
+/* ธีม ได้โปรดอย่า HACK ฉัน: เขียว = แฮกเกอร์, ส้ม = ปุ่ม/หลวงพี่, ขาว = สิ่งที่ต้องทำตอนนี้ */
+header{border-bottom:2px solid var(--gr)}header button{border-color:#6d7a73}
+input{background:var(--gd);color:var(--ink);border-color:#4b8f55}
+.lv button[aria-pressed=true],.task.now{background:var(--w);border-color:var(--w);color:var(--on)}
+.phone{background:#000;border:2px solid var(--line)}.scr{color:#17231e}.mail .hit i{color:#4a3800}
+.say.bad{background:#5a2a22}.free{color:var(--ink)}.task{background:transparent}.task.ok{color:var(--ink)}
+.modal{background:#171c22;border:2px solid var(--gr)}.bar div i{background:var(--gr)}.stamp{border-color:var(--y);color:var(--ink)}.fact b{color:var(--gr)}
+.let .cur u{background:var(--w);border-color:var(--w);color:var(--on)}.path .now,ol.bd li:first-child{color:#241a00}.site a{background:var(--y);color:#241a00}.scan,.sit{border:2px solid var(--line)}
+#toast{background:#b3261e}.two .wrap{margin:0;width:100%}#modal,#idle{background:rgba(3,5,6,.88)}
+.hero{padding:0 0 1.5rem;align-content:start;background:var(--gd)}.hero>svg{max-width:none;display:block}.hero h1{font-size:2.9rem;line-height:1.05;margin-top:.8rem}.hero h1 span{font-size:4.6rem}
+.hk{background:linear-gradient(#a6e59a,#3f9f4d 55%,#2a7a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .q{font:600 1.35rem Kanit,sans-serif;color:var(--y);margin-top:.5rem;padding:0 1rem}
+.talk{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-gap:1.6rem;align-items:center;text-align:left;width:100%}
+.bubble{background:var(--w);color:var(--on);border-radius:22px;padding:1.2rem 1.6rem;position:relative}.bubble::before{content:"";position:absolute;left:-18px;top:50%;margin-top:-13px;border:13px solid transparent;border-left:0;border-right:19px solid var(--w)}
+.intro .bubble h2{font-size:2rem;margin:.4rem 0}.intro .bubble p{font-size:1.2rem}.bubble .quip{font-family:Kanit,sans-serif;color:#9a5600}
+.chr{display:block;width:100%}.modal .chr{width:130px;margin-bottom:-.4rem}.modal .quip{font:600 1.15rem Kanit,sans-serif;color:var(--gr)}
+.duo{display:grid;grid-template-columns:72px minmax(0,1fr);grid-gap:.8rem;align-items:center;background:#1d232b;border-radius:14px;padding:.7rem 1rem;font-size:1.08rem}
+@media(max-width:760px){header .k{font-size:1.05rem;line-height:1.2}.hero h1{font-size:2.1rem}.hero h1 span{font-size:3.3rem}}
+@media(max-width:560px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;grid-gap:1rem}.talk .chr{width:120px}.bubble::before{left:50%;top:-18px;margin:0 0 0 -13px;border:13px solid transparent;border-top:0;border-bottom:19px solid var(--w)}}
+</style>
+<div id="app"><header><div class="k">N1 Hacker Challenge</div><div id="steps"></div><div id="clock" aria-label="เวลา"></div><button id="nav"></button></header><div id="keys"><span class="k">กุญแจที่ได้</span><button id="k1"></button><button id="k2"></button><span id="tm"></span></div><main id="m"></main></div>
+<div id="toast" role="status"></div><div id="modal" role="dialog" aria-modal="true"></div>
+<div id="idle"><div><h2>ยังเล่นอยู่ไหม?</h2><p id="idleN" style="font-size:1.3rem;margin:1rem"></p><button class="p">เล่นต่อ</button></div></div>
+<script>
+/* ใส่ค่าจาก Supabase เพื่อรวมคะแนนทุกเครื่อง ถ้าเว้นว่าง คะแนนเก็บเฉพาะเครื่องนี้ */
+var CONFIG={url:'https://sqbtdvoqlckifpssuypk.supabase.co',key:'sb_publishable_HsWCGIrq-KsTK3bELxOHMQ__XKnDHmL'};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),M=$('#m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+('0'+Math.floor(t/10)%60).slice(-2)+'.'+t%10};
+
+/* ---------- คลังโจทย์ (แก้ไข/เพิ่มได้) ---------- */
+const SMS=[
+{f:'กฐินออนไลน์',t:'ร่วมบุญด่วน! โอนเข้าบัญชี นายเอก (ส่วนตัว) ภายในวันนี้ รับวัตถุมงคลฟรี',s:1,w:'บัญชีเป็นชื่อคน ไม่ใช่ชื่อวัด แถมเร่งเวลา โทรถามวัดก่อนโอนเสมอ'},
+{f:'ฝ่ายระบบวัด',t:'นมัสการหลวงพี่ ข้อมูลวัดจะถูกลบใน 1 ชั่วโมง กรอกรหัสผ่านที่ http://wat-backup.verify-now.test',s:1,w:'ขู่ให้รีบ ขอรหัสผ่าน และโดเมนจริงคือ verify-now.test'},
+{f:'QuickBox-TH',t:'ชุดสังฆทานที่สั่งไว้ตกค้าง จ่าย 25 บาทที่ http://quickb0x-pay.test',s:1,w:'ตัว o ในลิงก์ถูกเปลี่ยนเป็นเลข 0 ให้เช็กเลขพัสดุในแอปจริงแทน'},
+{f:'โยมแปลกหน้า',t:'หลวงพี่ครับ ผมกรอกเบอร์ผิด ช่วยส่งเลข OTP ที่เพิ่งเข้าเครื่องหลวงพี่มาให้ผมหน่อย',s:1,w:'OTP คือกุญแจเข้าบัญชีของเรา ห้ามส่งให้ใคร ไม่ว่าอ้างเหตุผลอะไร'},
+{f:'ดูดวงแม่นมาก',t:'ดูดวงฟรี! โหลดไฟล์ duang.apk จากลิงก์นี้ แล้วกดอนุญาตให้ควบคุมหน้าจอ',s:1,w:'แอปนอก Store ที่ขอควบคุมหน้าจอ อาจดูดเงินจากมือถือได้'},
+{f:'มรรคทายก',t:'พรุ่งนี้ตักบาตร 7 โมงเช้า ที่ศาลาหลังเดิมนะครับ',s:0,w:'แจ้งนัดธรรมดา ไม่มีลิงก์ ไม่ขอเงินหรือรหัส'},
+{f:'แม่',t:'วันอาทิตย์ไปทำบุญที่วัดกันนะ แม่เตรียมปิ่นโตไว้แล้ว',s:0,w:'ข้อความทั่วไป ไม่ได้ขอเงิน รหัส หรือให้กดลิงก์'},
+{f:'กลุ่มจิตอาสา',t:'เสาร์นี้มาช่วยกวาดลานวัด 8 โมงเช้า เจอกันหน้าประตูวัด',s:0,w:'นัดเจอกันที่วัดจริง ไม่มีอะไรให้กดหรือให้กรอก'},
+{f:'DemoBank',t:'รหัส OTP ของคุณคือ 482913 ห้ามบอกผู้อื่น (คุณเพิ่งกดขอรหัสเองในแอป)',s:0,w:'เรากดขอเอง และข้อความไม่ได้ให้ส่งรหัสต่อ ถ้าไม่ได้กดขอ แปลว่ามีคนพยายามเข้าบัญชี'}];
+const MAIL=[
+{d:'wat-demo.example',r:[['จาก','ระบบบริจาควัดเดโม <donate@wat-dem0.example>','ตัว o ใน demo ถูกแทนด้วยเลข 0 เป็นโดเมนเลียนแบบ'],['ตอบกลับไปที่','wat.donate@freemail.test','Reply-To เป็นอีเมลฟรี ไม่ใช่ของวัด'],['ถึง','luangpi@wat-demo.example'],['เรื่อง','สรุปยอดบริจาคประจำเดือน'],['','นมัสการหลวงพี่'],['','รายงานของเดือนนี้อยู่ในไฟล์แนบ'],['ไฟล์แนบ','ยอดบริจาค.xlsx.exe','นามสกุลจริงคือ .exe เป็นโปรแกรม ไม่ใช่ Excel'],['','ฝ่ายการเงิน วัดเดโม']]},
+{d:'cloudbox.example',r:[['จาก','CloudBox Backup <noreply@cloudbox.example>'],['ตอบกลับไปที่','cloudbox-help@freemail.test','ผู้ส่งดูถูกต้อง แต่คำตอบจะไปอีเมลฟรี ที่อยู่ผู้ส่งปลอมแปลงได้'],['ถึง','luangpi@wat-demo.example'],['เรื่อง','Backup ของท่านไม่สำเร็จ'],['','นมัสการหลวงพี่'],['','ใส่รหัสผ่านภายใน 30 นาที มิฉะนั้นข้อมูลทั้งหมดจะหาย','ขู่และเร่งเวลา เพื่อไม่ให้เรามีเวลาคิด'],['ลิงก์','https://cloudbox.example.restore-login.test/','อ่านโดเมนจากด้านขวา โดเมนจริงคือ restore-login.test'],['','ทีมงาน CloudBox']]},
+{d:'demobank.example',r:[['จาก','DemoBank <security@demobank-alert.test>','ชื่อผู้ส่งเขียนว่า DemoBank แต่ที่อยู่จริงเป็นคนละโดเมน'],['ถึง','luangpi@wat-demo.example'],['เรื่อง','แจ้งการเข้าสู่ระบบบัญชีวัด'],['','นมัสการหลวงพี่'],['','พบการเข้าสู่ระบบเมื่อ 16 ธ.ค. 2569 เวลา 09:12 น.'],['','กรุณาตอบกลับพร้อมรหัส OTP เพื่อยืนยันตัวตน','ธนาคารไม่ขอ OTP ทางอีเมล'],['ลิงก์','https://demobank.example.login-check.test/verify','อ่านโดเมนจากด้านขวา โดเมนจริงคือ login-check.test'],['','ฝ่ายบริการลูกค้า DemoBank']]}];
+const L8='สุ่ม 8 ตัว ผสมทุกแบบ',W5='คำที่สุ่มมา 5 คำ';
+const PWR=[
+[['12345678','ตัวเลขเรียง','โดนตั้งแต่ครั้งแรกๆ',2],['LuangPi2550','ชื่อ + ปี','ไม่ถึง 1 วินาที',6],['k9#Tq2!x',L8,'ประมาณ 8 วัน',52],['lotus-rocket-mango-drum-cloud',W5,'ประมาณ 90 ปี',100]],
+[['password','คำยอดฮิต','โดนตั้งแต่ครั้งแรกๆ',2],['WatDemo2569','ชื่อวัด + ปี','ไม่ถึง 1 วินาที',6],['W4!zp&7R',L8,'ประมาณ 8 วัน',52],['candle-robot-river-lemon-moon',W5,'ประมาณ 90 ปี',100]],
+[['qwerty','แถวบนคีย์บอร์ด','โดนตั้งแต่ครั้งแรกๆ',2],['Somchai2551','ชื่อ + ปีเกิด','ไม่ถึง 1 วินาที',6],['h$3Vn@8e',L8,'ประมาณ 8 วัน',52],['turtle-laptop-rice-comet-bell',W5,'ประมาณ 90 ปี',100]]];
+const CS={n:[10,'ตัวเลข 0-9'],l:[26,'a-z'],ln:[36,'a-z และ 0-9'],a:[62,'a-z A-Z 0-9'],x:[95,'ทุกแบบ รวมอักขระพิเศษ']};
+const PWP=[[['l',8,'qhzmwtke'],['n',12,'730518264905'],['x',8,'k9#Tq2!x'],['l',12,'vbxqjmzrtwhd']],[['n',10,'5082917364'],['ln',8,'x7qk2mz9'],['a',9,'Rt6Yq0ZbW'],['l',13,'mzqxvjwktrhdb']],[['l',9,'zkwqvhtxm'],['n',14,'40719365820147'],['x',8,'W4!zp&7R'],['a',10,'h8QzT2mVx5']]];
+const dur=s=>s<60?Math.round(s)+' วินาที':s<3600?Math.round(s/60)+' นาที':s<86400?Math.round(s/3600)+' ชั่วโมง':s<31536e3?Math.round(s/86400)+' วัน':(s/31536e3).toFixed(1)+' ปี';
+const WORD={r:['BACKUP','SERVER','ROUTER','LAPTOP','SECURE'],p:['FIREWALL','NETWORK','GATEWAY','MALWARE','RESTORE']};
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const caesar=(w,n)=>w.split('').map(c=>AZ[(AZ.indexOf(c)+n+26)%26]).join('');
+const SUBJ=['31908-2012 วิเคราะห์ความมั่นคงปลอดภัยระบบเครือข่ายและคอมพิวเตอร์','31908-2011 การบริหารจัดการความมั่นคงปลอดภัยเครือข่ายคอมพิวเตอร์','31908-2010 การทดสอบความมั่นคงปลอดภัยระบบคอมพิวเตอร์และเครือข่าย'];
+
+/* ---------- คะแนน ---------- */
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return mem(k,v)}return v};
+const MEM={},mem=(k,v)=>v===undefined?MEM[k]||[]:(MEM[k]=v);
+const online=()=>!!(CONFIG.url&&CONFIG.key);
+const api=(q,o)=>{o=o||{};o.headers={apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'};const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);o.signal=c.signal;return fetch(CONFIG.url+'/rest/v1/scores'+q,o).then(r=>{clearTimeout(t);return r},e=>{clearTimeout(t);throw e})};
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=Array.from(b,x=>('0'+x.toString(16)).slice(-2)).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')};
+let flushing=false;
+async function flush(){ // ส่งคะแนนที่ค้างอยู่ตอนเน็ตหลุด
+  if(!online()||flushing)return;flushing=true;
+  try{for(const s of ls('n1q')){const r=await api('',{method:'POST',body:JSON.stringify({id:s.id,name:s.name,level:s.level,ms:s.ms})});if(r.ok||r.status===409)ls('n1q',ls('n1q').filter(x=>x.id!==s.id))}}catch(e){}
+  flushing=false}
+async function save(s){ls('n1s',ls('n1s').concat(s));if(online()){ls('n1q',ls('n1q').concat(s));await flush()}}
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+async function top(level,today,under){
+  const local=()=>ls('n1s').filter(s=>s.level===level&&(!today||Date.parse(s.created_at)>=day0())&&(!under||s.ms<under)).sort((a,b)=>a.ms-b.ms);
+  if(online())try{const r=await api('?select=name,ms&level=eq.'+level+'&order=ms.asc&limit='+(under?1000:10)+(under?'&ms=lt.'+under:'')+(today?'&created_at=gte.'+new Date(day0()).toISOString():''));if(r.ok)return{rows:await r.json(),net:true}}catch(e){}
+  return{rows:local(),net:false}}
+setInterval(flush,15000);
+
+/* ---------- ตัวละคร: หลวงพี่ (worry/happy) และแฮกเกอร์ (smirk/white) ---------- */
+function monk(m){const S='#d79a68',D='#bd7f50',O='#e58a1c',O2='#bd6710',ok=m==='happy',eye=x=>ok?`<path d="M${x-15} 134q15-18 30 0" fill="none" stroke="#2c1a10" stroke-width="6" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="132" rx="18" ry="15" fill="#fff"/><circle cx="${x-8}" cy="133" r="8.500" fill="#2c1a10"/><circle cx="${x-11}" cy="130" r="2.500" fill="#fff"/>`;
+return`<svg class="chr" viewBox="0 0 300 330" role="img" aria-label="หลวงพี่"><path d="M18 330q4-92 90-108h84q86 16 90 108z" fill="${S}"/><path d="M118 190h64v40q-32 22-64 0z" fill="${D}"/><path d="M282 330q-4-92-84-108-40 64-146 108z" fill="${O}"/><path d="M282 330q-4-92-84-108l-12 18q56 18 60 90zM198 240q-30 60-104 90h22q66-32 92-84z" fill="${O2}"/>
+<ellipse cx="73" cy="142" rx="13" ry="22" fill="${D}"/><ellipse cx="227" cy="142" rx="13" ry="22" fill="${S}"/><path d="M74 118q0-80 76-80t76 80v30q0 68-76 68t-76-68z" fill="${S}"/><path d="M74 118q0-80 76-80t76 80q-12-38-34-46-42-14-84 0-22 8-34 46z" fill="#8f6246" opacity=".55"/>
+<path d="${ok?'M98 106q18-12 34-2M168 104q16-10 34 2':'M98 112q16-2 32-14M170 98q16 12 32 14'}" fill="none" stroke="#4a2c1a" stroke-width="6" stroke-linecap="round"/>${eye(117)}${eye(183)}<path d="M150 138q-12 24 2 26" fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"/>
+${ok?'<path d="M122 178q28 24 56 0z" fill="#fff" stroke="#5a2b1c" stroke-width="5" stroke-linejoin="round"/>':'<ellipse cx="148" cy="188" rx="13" ry="9" fill="#5a2b1c"/><path d="M216 64q14 20 0 26-14-6 0-26z" fill="#9fdcff"/>'}
+<path d="M150 216q-16 8-19 52l-15 62h34z" fill="#e6ae7d"/><path d="M150 216q16 8 19 52l15 62h-34z" fill="${S}"/><path d="M150 222v108" stroke="${D}" stroke-width="4"/></svg>`}
+function hk(m){const S='#e8b98f',D='#c99468',w=m==='white',h=[[84,96,24],[78,66,26],[96,42,27],[124,26,27],[156,22,28],[186,32,27],[210,52,27],[222,80,25],[216,104,20],[120,56,28],[152,52,30],[184,62,28]];
+return`<svg class="chr" viewBox="0 0 300 330" role="img" aria-label="แฮกเกอร์ผมหยิก"><ellipse cx="150" cy="214" rx="98" ry="52" fill="#12161b"/><path d="M16 330q4-90 88-106h92q84 16 88 106z" fill="#252c35"/><path d="M196 224q84 16 88 106h-44q0-70-44-106z" fill="#171c22"/><path d="M122 196h56v30q-28 22-56 0z" fill="${D}"/><path d="M104 224q46 40 92 0l10 10q-56 50-112 0z" fill="#12161b"/><path d="M122 246v44M178 246v44" stroke="#dfe7e2" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="82" cy="142" rx="11" ry="19" fill="${D}"/><ellipse cx="218" cy="142" rx="11" ry="19" fill="${S}"/><path d="M84 104h132v44q0 66-66 66t-66-66z" fill="${S}"/>${h.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#1f1a1c"/>`).join('')}${h.map(c=>`<path d="M${c[0]-10} ${c[1]-4}q10-12 18 0" fill="none" stroke="#453a3d" stroke-width="3" stroke-linecap="round"/>`).join('')}
+<g fill="#fff"><ellipse cx="118" cy="138" rx="15" ry="11"/><ellipse cx="184" cy="138" rx="15" ry="11"/></g><circle cx="${w?119:125}" cy="138" r="7.500" fill="#1b1512"/><circle cx="${w?185:191}" cy="138" r="7.500" fill="#1b1512"/><g fill="#7be07f" fill-opacity=".32" stroke="#e6ece8" stroke-width="4"><rect x="92" y="118" width="52" height="38" rx="9"/><rect x="158" y="118" width="52" height="38" rx="9"/></g><path d="M144 132h14" stroke="#e6ece8" stroke-width="4"/>
+<path d="${w?'M98 106q18-8 36 0M166 106q18-8 36 0':'M98 100l36 10M166 110l36-10'}" stroke="#1f1a1c" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M152 154q10 14-4 16" fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"/><path d="${w?'M124 184q26 22 52 0':'M128 190q26 10 50-10'}" fill="none" stroke="#7a3d2c" stroke-width="5" stroke-linecap="round"/>
+${w?'<g transform="rotate(-5 150 60)"><path d="M92 72q2-62 30-66 14-2 28 8 14-10 28-8 28 4 30 66z" fill="#fff"/><path d="M91 56q59 15 118 0l1 18q-60 13-120 0z" fill="#efa63a"/><path d="M40 76q110-22 220 0-10 18-110 18T40 76z" fill="#fff"/><path d="M44 82q106 16 212 0-18 12-106 12T44 82z" fill="#d5dfd9"/></g>':''}</svg>`}
+/* ฉากโปสเตอร์: แฮกลดลงทุกด่านที่ผ่าน 99 > 66 > 33 > 0 */
+function scene(n){const pc=[99,66,33,0][n],end=n===3,put=(v,x,y,w,h)=>v.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" `),ch=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-150l4 46q4 22 14 34 20 22 24 56l10 14H-52l10-14q4-34 24-56 10-12 14-34z" fill="${c}"/>`;let rain='';
+for(let i=0;i<17;i++)for(let j=0;j<(i*7)%9+5;j++)rain+=`<rect x="${10+i*19}" y="${8+((i*37)%60)+j*21}" width="${j%3?7:3}" height="11" rx="1.500" opacity="${.15+((i+j)%5)*.13}"/>`;
+return`<svg viewBox="0 0 640 400" role="img" aria-label="แฮกเกอร์กับหลวงพี่หน้าโน้ตบุ๊ก แฮกไปแล้ว ${pc} เปอร์เซ็นต์"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d3a1f"/><stop offset=".47" stop-color="#0a1a12"/><stop offset=".53" stop-color="#5b2408"/><stop offset="1" stop-color="#d8691a"/></linearGradient><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608" stop-opacity="0"/><stop offset="1" stop-color="#050608"/></linearGradient></defs><path d="M0 0h640v400H0z" fill="url(#sg)"/><g fill="#6fe07a">${rain}</g><circle cx="560" cy="92" r="44" fill="#ffd27a"/>${ch(372,262,1.05,'#8c3c0d')}${ch(610,262,1.35,'#7a320a')}${ch(470,262,.8,'#8c3c0d')}<path d="M0 260h640v140H0z" fill="url(#sb)"/>${put(hk(end?'white':'smirk'),18,48,300,330)}${put(monk(n?'happy':'worry'),322,48,300,330)}<path d="M0 340h640v60H0z" fill="#050608"/><rect x="150" y="304" width="340" height="96" rx="14" fill="#10141a" stroke="#5cc46a" stroke-width="3"/><g font-family="Menlo,Consolas,monospace" font-weight="700" font-size="19"><text x="176" y="342" fill="#8fe08f">${end?'HACK BLOCKED':'HACKING'}</text><text x="464" y="342" text-anchor="end" fill="#efa63a">${pc}%</text></g><rect x="176" y="358" width="288" height="14" rx="3" fill="#26302a"/><rect x="176" y="358" width="${288*pc/100}" height="14" rx="3" fill="#5cc46a"/></svg>`}
+
+/* ---------- หีบสมบัติ ---------- */
+function chest(n,open){const lock=(x,i)=>i<n?`<g transform="translate(${x} 168)"><path d="M-10-6v-12a10 10 0 0 1 19-5" fill="none" stroke="#8dc0ab" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#48a37f"/><path d="M-8 8l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g>`:`<g transform="translate(${x} 168)"><path d="M-10-6v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9eeeb" stroke-width="6"/><rect x="-17" y="-6" width="34" height="28" rx="6" fill="#e9eeeb"/><rect x="2" y="-6" width="15" height="28" rx="6" fill="#c5d0ca"/><circle cy="6" r="4.5" fill="#124536"/><path d="M0 6v8" stroke="#124536" stroke-width="4"/></g>`;
+const lid=`<g ${open?'transform="translate(0 -58) rotate(-7 60 140)"':''}><path d="M52 150v-40q0-56 60-56h176q60 0 60 56v40z" fill="#a8622f"/><path d="M270 54h18q60 0 60 56v40h-50v-40q0-48-28-56z" fill="#7e4520"/><path d="M112 54h176q30 0 46 14H66q16-14 46-14z" fill="#cc8347"/><path d="M96 56h26v94H96zM278 56h26v94h-26z" fill="#f2b632"/><path d="M52 136h296v14H52z" fill="#f2b632"/></g>`;
+const loot=open?`<path d="M70 160L20 10h360l-50 150z" fill="#ffe39a" opacity=".5"/><g fill="#ffd45e" stroke="#c98a10" stroke-width="3"><circle cx="110" cy="140" r="20"/><circle cx="150" cy="130" r="22"/><circle cx="200" cy="138" r="24"/><circle cx="246" cy="130" r="20"/><circle cx="288" cy="142" r="21"/></g><path d="M196 128V66" stroke="#fff" stroke-width="5"/><path d="M198 66h54l-12 15 12 15h-54z" fill="#48a37f"/>`:'';
+return`<svg viewBox="${open?'0 -50 400 340':'0 0 400 290'}" role="img" aria-label="หีบสมบัติ ปลดล็อกแล้ว ${n} จาก 3"><ellipse cx="205" cy="262" rx="180" ry="16" fill="#124536"/>${open?lid+loot:''}<rect x="58" y="146" width="284" height="114" rx="8" fill="#93522a"/><path d="M290 146h44q8 0 8 8v98q0 8-8 8h-44z" fill="#6f3b1b"/><path d="M58 184h284M58 222h284" stroke="#6f3b1b" stroke-width="4"/><path d="M96 146h26v114H96zM278 146h26v114h-26z" fill="#d99a1c"/>${open?'':lid}${[148,200,252].map(lock).join('')}</svg>`}
+
+/* ---------- เกม ---------- */
+const QR='<svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR ไปหน้าเว็บเรียนต่อเอง"><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM29 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM18 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z"/></svg>';
+let G=null,acc=0,run=0,last=Date.now(),keyH=null,mod=false,boardT=0;
+const elapsed=()=>acc+(run?performance.now()-run:0);
+const go=()=>{if(!run)run=performance.now()},pause=()=>{if(run){acc+=performance.now()-run;run=0}};
+const total=()=>elapsed()+(G?G.pen*5000:0);
+let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',1300)};
+const bad=()=>{G.pen++;toast('ยังไม่ใช่ +5 วินาที')};
+const tick=()=>{if(G&&!G.done){$('#clock').textContent=fmt(total());const t=run?'กำลังจับเวลา':'เวลาหยุดอยู่ อ่านได้เลย';if($('#tm').textContent!==t)$('#tm').textContent=t}};setInterval(tick,100);
+function keys(){const on=!!G&&!G.done;$('#keys').className=on?'on':'';if(!on)return;[1,2].forEach(i=>{const b=$('#k'+i),h=G.rec[i];b.disabled=!h;b.textContent=h?`กุญแจ ${i}: ${G['k'+i]}`:`กุญแจ ${i}: ยังไม่ได้`;b.setAttribute('aria-label',h?`กุญแจ ${i} คือเลข ${G['k'+i]} กดดูด่าน ${i} อีกครั้ง`:`กุญแจ ${i} ยังไม่ได้`)})}
+/* หน้าต่างอ่าน: เวลาหยุดจนกว่าจะกดปุ่ม */
+function modal(html,btn,cb,m){const was=run>0;pause();mod=true;$('#modal').innerHTML=`<div class="modal">${m?hk("smirk")+`<p class="quip">${m}</p>`:monk("happy")}${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><button class="p" id="mx">${btn}</button></div>`;$('#modal').className='on';$('#mx').onclick=()=>{shut();if(was)go();if(cb)cb();tick()};$('#mx').focus();tick()}
+const shut=()=>{mod=false;$('#modal').className='';$('#modal').innerHTML=''};
+const oops=(h,cb)=>{G.pen++;modal(`<h2>ยังไม่ใช่ <span style="color:var(--red)">+5 วินาที</span></h2><p>${h}</p>`,'ลองใหม่',cb,'“เกือบได้แล้ว… แต่ผมไวกว่า”')};
+[1,2].forEach(i=>{$('#k'+i).onclick=()=>{if(mod||!G||!G.rec[i])return;modal(`<h2>ด่าน ${i} ผ่านแล้ว</h2><div class="got" style="width:100%">กุญแจ ${i} คือเลข<b>${G['k'+i]}</b></div><div style="width:100%;text-align:left">${G.rec[i]}</div>`,'กลับไปเล่นต่อ')}});
+function intro(h,p,demo,cb){pause();view(`<div class="wrap intro"><div class="talk">${monk("worry")}<div class="bubble"><p class="quip">ด่าน ${G.m}: “${["","โยม… ช่วยดูให้อาตมาที","อาตมาควรตั้งรหัสแบบไหนดี","กล่อง Backup โดนล็อก ช่วยเปิดที"][G.m]}”</p><h2>${h}</h2><p>${p}</p></div></div>${demo}<p class="free">อ่านก่อนได้เลย เวลายังไม่เดินจนกว่าจะกดเริ่ม</p><button class="p" id="nx">พร้อมแล้ว เริ่ม</button></div>`);$('#nx').onclick=cb;$('#nx').focus()}
+function view(html,cls){keyH=null;$('#toast').className='';shut();keys();setTimeout(tick,0);clearInterval(boardT);M.className=cls||'';M.innerHTML=html;window.scrollTo(0,0);
+  $('#steps').textContent=G&&!G.done?`ด่าน ${G.m} จาก 3 · ${G.name}`:'';if(!G||G.done)$('#clock').textContent='';
+  $('#nav').textContent=G?'ออก':/^#(board|now|learn)$/.test(location.hash)?'กลับหน้าเกม':'ดูอันดับ'}
+$('#nav').onclick=()=>{if(mod)return;if(G&&!G.done){modal('<h2>ออกจากเกมไหม?</h2><button id="bye">ออก เริ่มใหม่</button>','เล่นต่อ',null,'“จะหนีแล้วเหรอ?”');$('#bye').onclick=home;return}if(G)return home();if(/^#(board|now|learn)$/.test(location.hash))location.hash='';else location.hash='board'};
+window.addEventListener('hashchange',()=>{if(G&&!G.done&&location.hash!=='#board')return;route()});
+const route=()=>location.hash==='#board'?board():location.hash==='#now'?now():location.hash==='#learn'?learn():home();
+
+function home(){G=null;acc=run=0;if(/^#(board|now|learn)$/.test(location.hash))location.hash='';let lv='';
+view(`<section class="hero">${scene(0)}<h1>ได้โปรดอย่า<br><span><span class="hk">HACK</span> ฉัน</span></h1><p class="q">“อย่า Hack เลยโยม… อาตมายังไม่ได้ Backup”</p><p>ผ่าน 3 ด่าน หยุดแฮกเกอร์ให้ทัน</p></section>
+<section class="form"><div><label for="nm">ชื่อเล่น</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"><p class="mut">ชื่อนี้จะขึ้นบนกระดานอันดับ</p></div>
+<div><label>เลือกระดับ</label><div class="lv"><button data-l="r" aria-pressed="false"><b>Rookie</b><span>ม.ต้น หรือยังไม่มีพื้นฐาน</span></button><button data-l="p" aria-pressed="false"><b>Pro</b><span>ปวช. หรือมีพื้นฐานคอม</span></button></div></div>
+<button class="p" id="st" disabled style="min-height:64px;font-size:1.4rem">เริ่มภารกิจ</button><p class="free">ไม่ต้องรีบอ่าน เวลาหยุดให้ทุกครั้งที่มีคำอธิบาย</p><div class="more"><button id="nw">สถานการณ์ไซเบอร์</button><button id="ln">เว็บเรียนต่อเอง</button></div></section>`,'home');$('#nw').onclick=()=>{location.hash='now'};$('#ln').onclick=()=>{location.hash='learn'};
+const ok=()=>{$('#st').disabled=!(lv&&$('#nm').value.trim())};
+$('#nm').oninput=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!$('#st').disabled)$('#st').click()};
+$$('.lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.l;$$('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));ok()});
+$('#st').onclick=()=>{const k1=1+rnd(4),k2=1+rnd(4);G={name:$('#nm').value.trim(),lv,m:1,pen:0,k1,k2,rec:{}};lv==='r'?sms():mail()}}
+
+function cleared(n,clue,html){pause();G.rec[n]=html;view(`<div class="wrap two"><div style="background:var(--g);border-radius:20px;overflow:hidden">${scene(n)}<p class="k" style="padding:1rem;text-align:center;font-size:1.25rem;color:var(--y)">${n===1?"“สาธุ โยมตาไวมาก”":"“อาตมาจะเปลี่ยนรหัสเดี๋ยวนี้”"}</p></div><div class="wrap"><h2>ผ่านด่าน ${n} แล้ว</h2><div class="got">ได้กุญแจ ${n} คือเลข<b>${clue}</b>เก็บไว้ให้ด้านบนแล้ว ไม่ต้องจำ</div>${html}<p class="free">เวลาหยุดอยู่ อ่านได้เลย</p><div><button class="p" id="nx">ไปด่าน ${n+1}</button></div><p class="mut" style="font-size:.95rem">เรียนต่อในวิชา ${SUBJ[n-1]}</p></div></div>`);
+$('#nx').onclick=()=>{G.m=n+1;n===1?pw():code()};$('#nx').focus()}
+
+function sms(){const q=shuf(shuf(SMS.filter(s=>s.s)).slice(0,3).concat(shuf(SMS.filter(s=>!s.s)).slice(0,2)));let i=0,good=0;
+const show=()=>{const s=q[i];view(`<div class="wrap two"><div class="phone"><div class="scr"><div class="from">${esc(s.f)}</div><div class="bub">${esc(s.t)}</div></div></div><div class="wrap"><h2>ข้อความนี้จริงหรือหลอก?</h2><p class="mut">ข้อความที่ ${i+1} จาก ${q.length}</p><div class="big"><button data-a="0">ของจริง</button><button data-a="1">หลอกลวง</button></div><div id="o"></div></div></div>`);go();
+$$('[data-a]').forEach(b=>b.onclick=()=>{pause();const r=+b.dataset.a===s.s;r?good++:bad();$$('[data-a]').forEach(x=>x.disabled=true);
+$('#o').innerHTML=`<div class="say${r?'':' bad'}"><b>${r?'ถูกต้อง':'พลาดแล้ว'} ข้อความนี้${s.s?'หลอกลวง':'ปกติ'}</b>${esc(s.w)}</div><p class="mut" style="margin-top:.6rem">เวลาหยุดอยู่ อ่านได้เลย</p><p style="margin-top:.6rem"><button class="p" id="nx">${i<q.length-1?'ข้อความต่อไป':'ไปต่อ'}</button></p>`;
+$('#nx').onclick=()=>{++i<q.length?show():cleared(1,G.k1,`<p style="font-size:1.15rem">ตอบถูก ${good} จาก ${q.length} ข้อ<br>เร่งให้รีบ ขอเงิน ขอรหัส ลิงก์แปลก = หยุดก่อน</p>`)};$('#nx').focus()})};intro('ข้อความไหนหลอกลวง?','อ่านข้อความ 5 อัน แล้วกดว่าจริงหรือหลอก','',show)}
+
+function mail(){const c=MAIL[rnd(MAIL.length)];let n=0;
+intro('อีเมลนี้มีพิรุธ 3 จุด','กดบรรทัดที่ดูผิดปกติให้ครบ 3 จุด<br>ดูที่อยู่อีเมล ลิงก์ ไฟล์แนบ และสิ่งที่เขาขอ','',()=>{view(`<div class="wrap two"><div class="mail">${c.r.map((r,i)=>`<button data-i="${i}">${r[0]?`<i>${r[0]}:</i>`:''}${esc(r[1])}</button>`).join('')}</div><div class="wrap"><h2>หาจุดผิดปกติ 3 จุด</h2><p style="font-size:1.15rem">กดบรรทัดที่น่าสงสัย<br>เว็บจริงขององค์กรนี้คือ <b class="mono">${c.d}</b></p><p class="k" id="c" style="font-size:1.4rem">เจอแล้ว 0 จาก 3</p><div id="o" class="wrap" style="grid-gap:.7rem"></div></div></div>`);go();
+$$('.mail button').forEach(b=>b.onclick=()=>{const r=c.r[b.dataset.i];b.disabled=true;if(!r[2]){b.className='miss';return bad()}
+b.className='hit';n++;$('#c').textContent=`เจอแล้ว ${n} จาก 3`;if(n===3){pause();$$('.mail button').forEach(x=>x.disabled=true);$('#o').innerHTML=c.r.filter(x=>x[2]).map(x=>`<div class="say">${esc(x[2])}</div>`).join('')+'<p class="mut">เวลาหยุดอยู่ อ่านได้เลย</p><p><button class="p" id="nx">ไปต่อ</button></p>';$('#nx').onclick=()=>cleared(1,G.k1,'<p style="font-size:1.15rem">เช็กทุกครั้ง: ผู้ส่ง Reply-To ลิงก์ ไฟล์แนบ</p>');$('#nx').focus()}})})}
+
+function pw(){const pro=G.lv==='p';let set;
+if(pro){set=PWP[rnd(PWP.length)].map(([c,n,t])=>{const s=Math.pow(CS[c][0],n)/1e10;return{t,d:`${CS[c][1]}<br>ยาว ${n} ตัว = ${CS[c][0]}<sup>${n}</sup> แบบ`,s,l:dur(s)}}).sort((a,b)=>a.s-b.s);const mx=Math.log(set[3].s+1);set.forEach(x=>x.w=Math.max(3,Math.log(x.s+1)/mx*100))}
+else set=PWR[rnd(PWR.length)].map(([t,d,l,w])=>({t,d,l,w}));
+const mix=shuf(set);let pick=[],tries=0;
+intro('รหัสไหนโดนเดาได้ก่อน?',pro?'กดเรียงจากเดาง่ายไปยาก<br>ยิ่งมีจำนวนแบบเยอะ ยิ่งเดานาน':'กดเรียงจากเดาง่ายไปยาก','<div class="acts" aria-hidden="true"><div class="task now">1 ง่ายสุด</div><div class="task">2</div><div class="task">3</div><div class="task">4 ยากสุด</div></div>',()=>{
+view(`<div class="wrap two"><div class="pw">${mix.map((p,i)=>`<button data-i="${i}"><span class="mono">${esc(p.t)}</span><small>${p.d}</small></button>`).join('')}</div><div class="wrap"><h2>เรียงจากเดาง่ายไปยาก</h2><div class="task now" id="ask"></div><div><button class="p" id="ck" disabled>ตรวจคำตอบ</button></div><p class="mut">กดรหัสเดิมซ้ำเพื่อยกเลิก</p></div></div>`);go();
+const draw=()=>{$$('.pw button').forEach(b=>{const k=pick.indexOf(+b.dataset.i),e=b.querySelector('em');if(e)e.remove();if(k>=0)b.insertAdjacentHTML('beforeend',`<em>${k+1}</em>`)});$('#ck').disabled=pick.length<4;$('#ask').textContent=['กดอันที่เดาง่ายที่สุด','กดอันที่ง่ายรองลงมา','กดอันดับ 3','กดอันที่เดายากที่สุด','ครบแล้ว กดตรวจคำตอบ'][pick.length]};draw();
+$$('.pw button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);k>=0?pick.splice(k,1):pick.push(i);draw()});
+$('#ck').onclick=()=>{const ok=pick.filter((x,i)=>mix[x]===set[i]).length;
+if(ok<4){tries++;oops(`ถูกตำแหน่ง ${ok} จาก 4<br>${pro?(tries<2?'ใบ้: ดูความยาวด้วย ไม่ใช่แค่ความซับซ้อน':`ใบ้: ง่ายสุดคือ <b class="mono">${esc(set[0].t)}</b><br>ยากสุดคือ <b class="mono">${esc(set[3].t)}</b>`):'ใบ้: รหัสยอดฮิตง่ายสุด รหัสยาวสุดยากสุด'}`);return}
+cleared(2,G.k2,`<p style="font-size:1.15rem"><b>${pro?'รหัสยาว ชนะรหัสซับซ้อนที่สั้นได้':'ยิ่งยาว ยิ่งเดายาก'}</b></p><div>${set.map(p=>`<div class="bar"><span class="mono">${esc(p.t)}</span> <b>${p.l}</b><div><i style="width:${p.w}%"></i></div></div>`).join('')}</div><p class="mut" style="font-size:.9rem">เวลาโดยประมาณ ถ้าเดา 1 หมื่นล้านครั้งต่อวินาที แท่งไม่ตามสัดส่วนจริง</p>`)}})}
+
+function wheel(n,cur){const P=(i,r)=>{const a=(i*360/26-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
+for(let i=0;i<26;i++){const a=P(i,172),b=P(i,130),on=AZ[i]===cur,[lx,ly]=P(i+.5,196),[mx,my]=P(i+.5,106);
+if(on)s+=`<circle cx="${a[0]}" cy="${a[1]}" r="18" fill="#f2b632"/><circle cx="${b[0]}" cy="${b[1]}" r="17" fill="#f2b632"/>`;
+s+=`<path d="M${mx} ${my}L${lx} ${ly}" stroke="#8dc0ab" opacity=".45"/><text x="${a[0]}" y="${a[1]+7}" fill="${on?'#241a00':'#fff'}">${AZ[i]}</text><text x="${b[0]}" y="${b[1]+7}" fill="${on?'#241a00':'#124536'}">${AZ[(i-n+26)%26]}</text>`}
+return`<circle cx="200" cy="200" r="198" fill="#1f6b52"/><circle cx="200" cy="200" r="150" fill="#dcefe5"/><g font-family="Menlo,Consolas,monospace" font-weight="700" font-size="20" text-anchor="middle">${s}</g><circle cx="200" cy="200" r="104" fill="#124536"/><g text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif"><text x="200" y="168" font-size="18">ถอยกลับ</text><text x="200" y="226" font-size="60" font-weight="800">${n}</text><text x="200" y="256" font-size="18">ตัว</text></g>`}
+
+function code(){const pro=G.lv==='p',w=WORD[G.lv][rnd(5)],key=G.k1+G.k2,c=caesar(w,key);
+if(!pro)return crack(w,c,key);
+const b=btoa(c);intro('ข้อความลับถูกห่อ 2 ชั้น','เลือกเครื่องมือแกะชั้นแรก แล้วถอดชั้นที่สองด้วยวงล้อ','',()=>{view(`<div class="wrap intro"><h2>แกะชั้นแรกด้วยอะไร?</h2><p class="mono" style="font-size:2.4rem;font-weight:700;background:var(--gd);color:#fff;border-radius:14px;padding:1.2rem 1.5rem;width:100%">${b}</p><div class="acts" style="grid-auto-columns:minmax(0,12rem)"><button data-t="Binary">Binary</button><button data-t="Hex">Hex</button><button data-t="">Base64</button></div></div>`);go();
+$$('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;if(t){x.disabled=true;oops(t==='Binary'?'Binary มีแค่เลข 0 กับ 1':'Hex มีแค่ 0-9 กับ A-F<br>ลองดูเครื่องหมาย = ตรงท้าย');return}pause();crack(w,c,key)})})}
+
+function crack(w,c,key){let n=0,tries=0;const ans=c.split('').map(()=>''),lock=ans.map(()=>false),cur=()=>ans.indexOf('');
+const eg=wheel(3,'D');
+intro(G.lv==='p'?'ได้ข้อความใหม่แล้ว ถอดด้วยวงล้อ':'ถอดรหัสด้วยวงล้อ','1. หมุนวงล้อให้ตรงกับกุญแจ 1 + กุญแจ 2<br>2. ดูตัววงนอก แล้วพิมพ์ตัววงใน',`<svg class="wheel" style="max-width:210px" viewBox="0 0 400 400" role="img" aria-label="ตัวอย่างวงล้อเลข 3 ตัว D วงนอกตรงกับ A วงใน">${eg}</svg><p class="task">ตัวอย่าง: วงนอก <b>D</b> ตรงกับวงใน <b>A</b> ให้พิมพ์ <b>A</b></p>`,()=>{
+view(`<div class="wrap two"><div class="wrap" style="grid-gap:.8rem"><svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="วงล้อถอดรหัส"></svg><div class="turn"><button id="dn" aria-label="ลดเลข">−</button><span class="k">หมุนวงล้อ</span><button id="up" aria-label="เพิ่มเลข">+</button></div></div>
+<div class="wrap" style="grid-gap:1rem"><div class="task" id="s1"></div><div class="task" id="s2"></div><div class="let" id="let"></div><div>${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div class="row">${r.split('').map(k=>k==='<'?'<button class="bk" data-k="<" aria-label="ลบ">ลบ</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div><div class="acts"><button class="p" id="ck">เปิดกล่อง</button><button id="hint">ขอคำใบ้ (+5 วินาที)</button></div></div></div>`);go();
+const draw=()=>{const i=cur(),ok=n===key;$('.wheel').innerHTML=wheel(n,c[i]);
+$('#s1').className='task '+(ok?'ok':'now');$('#s1').textContent=ok?`วงล้อถูกแล้ว ${G.k1} + ${G.k2} = ${key}`:`กด + หรือ − ให้เลขกลางวงล้อ = ${G.k1} + ${G.k2}`;
+$('#s2').className='task'+(ok?' now':'');$('#s2').innerHTML=i<0?'ครบแล้ว กดเปิดกล่อง':`วงนอก <b>${c[i]}</b> ตรงกับวงในตัวไหน? พิมพ์ตัวนั้น`;
+$('#let').innerHTML=c.split('').map((x,j)=>`<div class="${j===i?'cur':lock[j]?'ok':''}"><span>${x}</span><u>${ans[j]}</u></div>`).join('');$('#ck').disabled=i>=0};
+const type=k=>{if(k==='<'){for(let j=ans.length-1;j>=0;j--)if(ans[j]&&!lock[j]){ans[j]='';break}}else{const i=cur();if(i>=0)ans[i]=k}draw()};
+const give=()=>{const j=lock.indexOf(false);if(j<0)return'';ans[j]=w[j];lock[j]=true;draw();return`ตัวที่ ${j+1}: ${c[j]} ถอดได้เป็น <b>${w[j]}</b> ใส่ให้แล้ว`};
+$('#dn').onclick=()=>{n=(n+25)%26;draw()};$('#up').onclick=()=>{n=(n+1)%26;draw()};
+$$('[data-k]').forEach(b=>b.onclick=()=>type(b.dataset.k));
+const fix=()=>{n=key;draw();return`วงล้อต้องอยู่ที่ ${G.k1} + ${G.k2} = <b>${key}</b><br>หมุนให้แล้ว ลองอ่านตัววงในใหม่`};
+$('#hint').onclick=()=>{G.pen++;modal(`<h2>คำใบ้</h2><p>${n!==key?fix():give()}</p>`,'เล่นต่อ')};
+$('#ck').onclick=()=>{const a=ans.join('');if(a===w)return finish(w);tries++;let h;
+if(n!==key)h=fix();else if(a===caesar(c,key))h='อ่านสลับวง<br>ให้หาตัวที่ <b>วงนอก</b> แล้วพิมพ์ตัว <b>วงใน</b>';else h=`ถูก ${ans.filter((x,j)=>x===w[j]).length} จาก ${w.length} ตัว เก็บตัวที่ถูกไว้ให้แล้ว<br>แก้เฉพาะช่องที่ว่าง`;
+ans.forEach((x,j)=>{if(x===w[j])lock[j]=true;else ans[j]=''});if(tries>1&&lock.indexOf(false)>=0)h+='<br>'+give();draw();oops(h)};
+keyH=e=>{if(mod||e.metaKey||e.ctrlKey||e.altKey)return;const m=/^Key([A-Z])$/.exec(e.code);if(m){e.preventDefault();type(m[1])}else if(e.key==='Backspace'){e.preventDefault();type('<')}else if(e.key==='Enter'&&cur()<0){e.preventDefault();$('#ck').click()}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();$('#up').click()}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();$('#dn').click()}};draw()})}
+document.addEventListener('keydown',e=>{last=Date.now();if(keyH)keyH(e)});
+
+function finish(w){pause();const ms=Math.round(total());G.done=true;const r=G.lv==='r',lv=G.lv,me=G;
+view(`<div class="wrap two"><div><div style="background:var(--g);color:#fff;border-radius:20px;padding-bottom:1rem;overflow:hidden;text-align:center"><div style="max-width:330px;margin:0 auto">${scene(3)}</div><p class="fin" style="margin-top:.6rem">${fmt(ms)}</p><p style="font-size:1.2rem;margin-top:.6rem">${esc(G.name)} · ${r?'Rookie':'Pro'}${G.pen?` · รวมโทษ ${G.pen*5} วินาที`:' · ไม่พลาดเลย'}</p><p id="rk" class="k" style="font-size:1.6rem;margin-top:.4rem">&nbsp;</p></div><div class="save">${QR}<div><b>สนุกไหม? ไปต่อได้ฟรี</b>สแกนเก็บรายชื่อเว็บฝึกแฮกแบบถูกกฎหมายไว้ในมือถือ</div></div><div class="duo" style="margin-top:1rem">${monk("happy")}<div>“อาตมาจะ Backup สูตร <b>3-2-1</b>” มีข้อมูล 3 ชุด เก็บใน 2 สื่อ และแยกไว้ที่อื่น 1 ชุด</div></div></div>
+<div class="wrap"><h2>กู้ Backup สำเร็จ คำลับคือ ${w}</h2><div class="duo">${hk("white")}<div>“ผมแค่มาทดสอบระบบครับหลวงพี่ <b>ขออนุญาตแล้ว</b>” แบบนี้เรียกว่าแฮกเกอร์หมวกขาว</div></div><div class="stamp">โชว์หน้านี้ให้พี่ประจำด่าน รับแสตมป์สีเขียว 1 ดวง</div><h3>เส้นทางเรียนต่อสายนี้</h3><div class="path">${r?'<div class="now">ม.3</div><div>ปวช.</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>':'<div class="now">ปวช.3</div><div>ปวส.</div><div>ทำงาน / ป.ตรี</div>'}</div><p class="mut">เรียนเรื่องนี้ต่อในวิชา ${SUBJ[2]}</p><div class="acts"><button class="p" id="nx">คนต่อไป</button><button id="nw">สถานการณ์ไซเบอร์</button><button id="ln">เว็บเรียนต่อเอง</button></div></div></div>`);
+$('#nx').onclick=home;$('#nw').onclick=()=>{location.hash='now'};$('#ln').onclick=()=>{location.hash='learn'};
+save({id:uuid(),name:G.name,level:lv,ms,created_at:new Date().toISOString()}).then(()=>top(lv,true,ms)).then(t=>{if(G===me&&$('#rk'))$('#rk').textContent=(t.net?'อันดับวันนี้: ':'อันดับเครื่องนี้วันนี้: ')+(t.rows.length+1)})}
+
+const SITES=[['Cisco Networking Academy','คอร์สเบื้องต้น ประมาณ 6 ชั่วโมง · ฟรี · <strong>เลือกภาษาไทยได้</strong>','netacad.com','https://www.netacad.com/courses/introduction-to-cybersecurity'],
+['CyLab Security Academy (picoCTF)','โจทย์ CTF สำหรับมือใหม่ ของ Carnegie Mellon · ฟรี','cylabacademy.org','https://cylabacademy.org'],
+['OverTheWire: Bandit','เกมฝึกคำสั่ง Linux ทีละเลเวล · ฟรี','overthewire.org','https://overthewire.org/wargames/bandit/'],
+['TryHackMe','บทเรียนพาทำทีละขั้น · มีห้องฟรีหลายร้อยห้อง','tryhackme.com','https://tryhackme.com/free-rooms'],
+['PortSwigger Web Security Academy','ฝึกหาช่องโหว่เว็บ สำหรับคนมีพื้นฐาน · ฟรี','portswigger.net/web-security','https://portswigger.net/web-security']];
+function learn(){G=null;acc=run=0;view(`<div class="wrap"><h1 style="font-size:2.4rem">อยากเก่งต่อ เริ่มที่ไหนดี</h1><div class="lrn"><div class="scan">${QR}<p>สแกนเก็บไว้ในมือถือ</p></div><div><p style="font-size:1.15rem">ทำตามลำดับ 1 ถึง 5 ข้อ 2-5 เป็นภาษาอังกฤษ ใช้ตัวแปลในเบราว์เซอร์ช่วยได้</p>${SITES.map((x,i)=>`<div class="site"><i>${i+1}</i><div><b>${x[0]}</b><p>${x[1]}</p><code>${x[2]}</code></div><a href="${x[3]}" target="_blank" rel="noopener">เปิดเว็บ</a></div>`).join('')}</div></div><div class="do"><div><b>พร้อมแล้วลงแข่ง</b>Thailand Cyber Top Talent ของ สกมช. ติดตามรอบสมัครจากช่องทางของ สกมช.</div><div><b>กติกาของหมวกขาว</b>ฝึกในเว็บเหล่านี้หรือเครื่องตัวเองเท่านั้น ห้ามลองกับเว็บหรือบัญชีคนอื่น</div></div></div>`)}
+
+function now(){G=null;acc=run=0;const sch=(x,on)=>`<g transform="translate(${x} 0)"><path d="M8 130V70h30V130zM92 130V70h30V130z" fill="${on?'#d99a1c':'#17543f'}"/><path d="M34 130V52l31-24 31 24v78z" fill="${on?'#f2b632':'#2d8064'}"/><path d="M65 28V6h22l-5 6 5 6H67" fill="${on?'#fff':'#8dc0ab'}"/><path d="M57 130v-26h16v26z" fill="#124536"/><path d="M46 62h12v14H46zM72 62h12v14H72zM15 82h14v14H15zM101 82h14v14h-14z" fill="${on?'#fff3cf':'#8dc0ab'}"/></g>`;
+view(`<div class="wrap"><h1 style="font-size:2.4rem">ภัยไซเบอร์ใกล้ตัวกว่าที่คิด</h1><div class="now1"><div class="sit"><b>1 ใน 3</b><p>ของเหตุภัยไซเบอร์ในไทย เกิดกับ<strong>หน่วยงานการศึกษา</strong> มากที่สุดในทุกประเภทหน่วยงาน</p><svg viewBox="0 0 400 136" role="img" aria-label="โรงเรียนสามแห่ง หนึ่งแห่งถูกเน้นสีเหลือง">${sch(0,1)}${sch(135,0)}${sch(270,0)}<path d="M0 131h400" stroke="#124536" stroke-width="6"/></svg></div>
+<div><div class="fact"><b>1,000 คดี</b><p>คนไทยแจ้งความคดีออนไลน์เฉลี่ยต่อวัน เสียหายราววันละ 62 ล้านบาท<br><span>ด่าน 1: จับให้ได้ว่าอันไหนหลอก</span></p></div><div class="fact"><b>62%</b><p>ของข้อมูลรั่วไหลทั่วโลก มี "คน" เกี่ยวข้อง เช่น โดนหลอกหรือทำพลาด<br><span>ด่าน 2: รหัสผ่านที่ดีช่วยได้</span></p></div><div class="fact"><b>2 เท่ากว่า</b><p>เหตุมัลแวร์ในไทยเพิ่มจาก 73 เป็น 167 เหตุการณ์ในปีเดียว<br><span>เรียนสายนี้: เป็นคนที่หยุดมัน</span></p></div></div></div>
+<h2>เริ่มป้องกันตัวเองวันนี้</h2><div class="do"><div><b>หยุดก่อนกด</b>โดนเร่งหรือขู่ ให้เช็กกับช่องทางจริง</div><div><b>รหัสยาว ไม่ซ้ำกัน</b>เปิดยืนยันตัวตน 2 ชั้นด้วย</div><div><b>อัปเดตเครื่องเสมอ</b>ปิดช่องโหว่ก่อนคนร้ายใช้</div></div>
+<p class="mut" style="font-size:.85rem">ที่มา: สกมช. ม.ค.-ต.ค. 2569 (3,520 เหตุการณ์ เป็นการศึกษา 1,208) · ศูนย์ ACSC ตำรวจ ม.ค.-เม.ย. 2569 (121,921 คดี 7.48 พันล้านบาท หารเฉลี่ย 120 วัน) · Verizon DBIR 2026</p></div>`)}
+
+function board(){G=null;acc=run=0;let today=true,arm=0;
+view(`<div class="wrap" style="max-width:1400px"><div style="display:grid;grid-template-columns:1fr auto;grid-gap:1rem;align-items:center"><h1 style="font-size:2.6rem">หยุดแฮกเกอร์ไวที่สุด</h1><button id="td"></button></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><section><h2>Rookie</h2><ol class="bd" id="br"></ol></section><section><h2>Pro</h2><ol class="bd" id="bp"></ol></section></div><div class="mut" id="src"></div></div>`);
+const draw=async()=>{const t=today;const[a,b]=await Promise.all([top('r',t),top('p',t)]);if(!$('#br')||t!==today)return;
+[['#br',a],['#bp',b]].forEach(([q,d])=>{$(q).innerHTML=d.rows.slice(0,10).map((s,i)=>`<li><span>${i+1}</span><span>${esc(s.name)}</span><span>${fmt(+s.ms)}</span></li>`).join('')||'<p class="mut" style="padding:1rem 0">ยังไม่มีใครหยุดแฮกเกอร์ได้ มาเป็นคนแรกกัน</p>'});
+$('#td').textContent=today?'ดูทุกวัน':'ดูเฉพาะวันนี้';
+if(a.net&&b.net)$('#src').textContent='คะแนนรวมทุกเครื่อง อัปเดตทุก 5 วินาที';else if(!arm){$('#src').innerHTML=(online()?'ต่อเซิร์ฟเวอร์ไม่ได้ กำลังแสดง':'แสดง')+'คะแนนเฉพาะเครื่องนี้ '+(online()?'':'<button id="cl">ล้างคะแนนเครื่องนี้</button>');const c=$('#cl');if(c)c.onclick=()=>{if(arm){ls('n1s',[]);arm=0;draw()}else{arm=1;c.textContent='กดอีกครั้งเพื่อล้าง';setTimeout(()=>{if(arm){arm=0;draw()}},4000)}}}};
+$('#td').onclick=()=>{today=!today;draw()};draw();boardT=setInterval(draw,5000)}
+
+/* คืนหน้าแรกเองเมื่อไม่มีคนเล่น 90 วินาที */
+['mousemove','mousedown','touchstart','wheel'].forEach(e=>document.addEventListener(e,()=>{last=Date.now()},{passive:true}));
+$('#idle button').onclick=()=>{last=Date.now();$('#idle').className=''};
+setInterval(()=>{const s=(Date.now()-last)/1000,on=(!!G||/^#(now|learn)$/.test(location.hash)&&innerWidth>760)&&s>90;$('#idle').className=on?'on':'';if(on){$('#idleN').textContent=`จะกลับหน้าแรกใน ${Math.max(0,Math.ceil(110-s))} วินาที`;if(s>110){$('#idle').className='';home()}}},500);
+route();flush();
+}
+</script></body></html>
